@@ -177,6 +177,7 @@ h2{margin:0;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.16;lett
 .thumb img.bu{opacity:0;filter:blur(14px);transform:scale(1.06);transition:opacity .45s ease,filter .6s ease,transform .6s ease}
 .thumb img.bu.ok{opacity:1;filter:none;transform:none}
 /* bảng Tất cả: ảnh nhỏ (lo) nét dần trước, file 4K (hd) chồng lên khi tải xong */
+.thumb.hi img{position:absolute;inset:0}.thumb.hi img.hd{opacity:0;transition:opacity .35s}.thumb.hi img.hd.ok{opacity:1}
 /* lưới Tất cả: ảnh hiện bằng mờ dần (không nhòe, đỡ nặng trên iPhone/iPad), ô ngoài màn hình không vẽ (content-visibility), bóng nhẹ hơn */
 .gal .thumb img.bu{filter:none;transform:none;transition:opacity .3s ease}
 @media (prefers-reduced-motion:reduce){.thumb img.bu{filter:none;transform:none;transition:opacity .2s}}
@@ -1140,6 +1141,36 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   /* rails */
   var cardItem = new WeakMap();
   /* ảnh hiện mờ rồi nét dần: chỉ áp cho hình có màu nền ph */
+  /* Tải 4K cho lưới "Tất cả" (02/12/2026): trước đây mỗi ô tải 4K khi cuộn tới, cuộn hết 248 hình tốn ~280 MB và iPhone/iPad giật.
+     Giờ: đang vuốt thì không tải; ngừng cuộn ~0,25 giây thì tải 4K cho ô đang trên màn hình (tối đa 3 file cùng lúc);
+     ô trôi xa khỏi màn hình thì nhả 4K (giải phóng bộ nhớ, quay lại thì lấy từ bộ nhớ đệm); ngón tay chạm vào ô nào thì ô đó tải ngay. */
+  var HD = (function(){
+    var sheetEl = document.getElementById("sheet"), vis = new Set(), busy = 0, MAX = 3, t = 0, last = 0, near, far;
+    function scrolling(){ return Date.now() - last < 220; }
+    function kick(){ clearTimeout(t); t = setTimeout(pump, 260); }
+    function done(im){ return function(ok){ if (im._st !== 1) return; busy--; im._st = ok ? 2 : 0; if (ok) im.classList.add("ok"); pump(); }; }
+    function load(im){
+      if (im._st) return; im._st = 1; busy++;
+      var d = done(im); im.onload = function(){ d(true); }; im.onerror = function(){ d(false); };
+      im.src = im.dataset.hi; if (far) far.observe(im);
+    }
+    function unload(im){
+      if (!im._st) return; if (im._st === 1) busy--;
+      im._st = 0; im.onload = im.onerror = null; im.classList.remove("ok"); im.removeAttribute("src"); if (far) far.unobserve(im);
+    }
+    function pump(){
+      if (scrolling()){ kick(); return; }
+      vis.forEach(function(im){ if (busy < MAX && !im._st) load(im); });
+    }
+    if (window.IntersectionObserver){
+      near = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); kick(); }, { root: sheetEl, rootMargin: "40px 0px" });
+      far = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) unload(e.target); }); }, { root: sheetEl, rootMargin: "35% 0px" });
+    }
+    sheetEl.addEventListener("scroll", function(){ last = Date.now(); kick(); }, { passive: true });
+    /* chạm vào ô: tải 4K của ô đó ngay để nhấn giữ là ra bản 4K */
+    sheetEl.addEventListener("pointerdown", function(e){ var w = e.target.closest && e.target.closest(".wp"); var im = w && w.querySelector("img.hd"); if (im && !im._st) load(im); }, { passive: true });
+    return { watch: function(im){ if (near) near.observe(im); else im.src = im.dataset.hi; } };
+  })();
   function blurUp(img, it){ if (!it.ph) return; img.classList.add("bu"); img.addEventListener("load", function(){ img.classList.add("ok"); }); }
   /* chữ để tìm: tên + mô tả + chủ đề + kiểu, bỏ dấu (gõ "meo" vẫn ra "Mèo"), thêm vài từ đồng nghĩa */
   function fold(t){ return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); }
@@ -1162,10 +1193,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         if (it.thumb) c.getContext("2d").drawImage(it.thumb,0,0); else { K.render(c, it.spec, mk); it.thumb = c; }
         th.appendChild(c);
       } else {
-        /* Lưới và dải hình chỉ dùng ảnh nhỏ (540×960). Bản 4K chỉ tải trong trình xem: lưới 248 hình mà mỗi ô tải 4K thì cuộn hết bảng tốn ~280 MB và iPhone/iPad giật (02/12/2026). */
+        /* Bảng "Tất cả hình nền": ảnh nhỏ làm nền, thẻ <img class="hd"> phía trên là file 4K để nhấn giữ → Lưu vào Ảnh ra bản 4K.
+           4K không tải trong lúc vuốt: chỉ tải cho ô đang trên màn hình khi ngừng cuộn, ô trôi xa thì nhả ra (HD bên dưới). Dải hình ở trang chủ chỉ dùng ảnh nhỏ. */
         var im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
         if (it.ph){ var pc = it.ph.split(","); th.classList.add("ph"); th.style.setProperty("--p1", "#" + pc[0]); th.style.setProperty("--p2", "#" + pc[1]); th.style.setProperty("--p3", "#" + pc[2]); }
-        blurUp(im, it); im.src = it.src;
+        if (it.file && container.id === "gal"){
+          th.classList.add("hi");
+          var lo = document.createElement("img"); lo.alt = ""; lo.loading = "lazy"; lo.decoding = "async"; lo.className = "lo";
+          blurUp(lo, it); lo.src = it.src; th.appendChild(lo);
+          im.className = "hd"; im.dataset.hi = it.file + "_phone.jpg"; HD.watch(im);
+        } else { blurUp(im, it); im.src = it.src; }
         th.appendChild(im);
       }
       if (it.isNew){ var nb = document.createElement("span"); nb.className = "newb"; nb.textContent = "Mới"; th.appendChild(nb); }
