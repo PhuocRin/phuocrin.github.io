@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<base href="/rinnotch/">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="/css/menu.css?v=1">
+<link rel="stylesheet" href="/css/noel.css?v=3">
+<script src="/js/noel.js?v=3"></script>
+<title>RinNotch: biến tai thỏ MacBook thành khu tiện ích · Phước Rin</title>
+<meta name="description" content="RinNotch là app Mac miễn phí của Phước Rin: tai thỏ bung ra nhạc, kệ file, bộ nhớ tạm, Copy liên tục, dịch nhanh, xếp cửa sổ. Mac không tai thỏ vẫn dùng được.">
+<meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://phuocrin.com/rinnotch/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icon-pr-32.png?v=3">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phước Rin">
+<meta property="og:title" content="RinNotch: biến tai thỏ MacBook thành khu tiện ích · Phước Rin">
+<meta property="og:description" content="App Mac miễn phí: tai thỏ bung ra nhạc, kệ file, bộ nhớ tạm, dịch nhanh, xếp cửa sổ.">
+<meta property="og:url" content="https://phuocrin.com/rinnotch/">
+<meta property="og:image" content="https://phuocrin.com/img/og-rinnotch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RinNotch: tai thỏ MacBook bung ra thành khu tiện ích, tại phuocrin.com/rinnotch">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Trang RinNotch: cùng hệ kính mờ với trang chủ, firmware và RinDock. */
+:root{
+  --bg:#edf1f7; --ink:#0b1220; --muted:#5a6477; --accent:#2a6cf0;
+  --glass:rgba(255,255,255,.56); --glass-solid:rgba(255,255,255,.9); --glass-hi:rgba(255,255,255,.9); --glass-line:rgba(18,30,55,.09);
+  --spec:rgba(255,255,255,.55); --shadow:rgba(30,45,80,.28); --seg-on:#ffffff;
+  --aura-1:#8fd0ff; --aura-2:#c5b2ff; --aura-3:#ffcfe3; --aura-4:#9cecd2;
+  --lg-fill:rgba(255,255,255,.38); --lg-hi:rgba(255,255,255,.95); --lg-lo:rgba(20,30,60,.10); --lg-sheen:.9; --lg-rimop:.9;
+  --coffee-ink:#b2580c;
+  --ok:#14834a; --ok-bg:rgba(30,170,95,.14); --off:#6b7385; --off-bg:rgba(100,110,130,.12);
+  --beta:#6d3fd6; --beta-bg:rgba(120,80,240,.13); --rc:#b0570b; --rc-bg:rgba(255,150,60,.16);
+  --f-body:"Be Vietnam Pro",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#05070d; --ink:#eef2f9; --muted:#98a2b6; --accent:#8cc6ff;
+  --glass:rgba(255,255,255,.065); --glass-solid:rgba(22,26,36,.92); --glass-hi:rgba(255,255,255,.22); --glass-line:rgba(255,255,255,.1);
+  --spec:rgba(255,255,255,.14); --shadow:rgba(0,0,0,.7); --seg-on:rgba(255,255,255,.16);
+  --aura-1:#1f4fd6; --aura-2:#6d35d8; --aura-3:#b8226f; --aura-4:#0c8a78;
+  --lg-fill:rgba(255,255,255,.09); --lg-hi:rgba(255,255,255,.38); --lg-lo:rgba(0,0,0,.45); --lg-sheen:.45; --lg-rimop:.5; --coffee-ink:#ffb46e;
+  --ok:#5fe0a0; --ok-bg:rgba(60,220,140,.14); --off:#9aa3b5; --off-bg:rgba(255,255,255,.08);
+  --beta:#c3a8ff; --beta-bg:rgba(150,110,255,.18); --rc:#ffbf80; --rc-bg:rgba(255,160,80,.16); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#05070d; --ink:#eef2f9; --muted:#98a2b6; --accent:#8cc6ff;
+  --glass:rgba(255,255,255,.065); --glass-solid:rgba(22,26,36,.92); --glass-hi:rgba(255,255,255,.22); --glass-line:rgba(255,255,255,.1);
+  --spec:rgba(255,255,255,.14); --shadow:rgba(0,0,0,.7); --seg-on:rgba(255,255,255,.16);
+  --aura-1:#1f4fd6; --aura-2:#6d35d8; --aura-3:#b8226f; --aura-4:#0c8a78;
+  --lg-fill:rgba(255,255,255,.09); --lg-hi:rgba(255,255,255,.38); --lg-lo:rgba(0,0,0,.45); --lg-sheen:.45; --lg-rimop:.5; --coffee-ink:#ffb46e;
+  --ok:#5fe0a0; --ok-bg:rgba(60,220,140,.14); --off:#9aa3b5; --off-bg:rgba(255,255,255,.08);
+  --beta:#c3a8ff; --beta-bg:rgba(150,110,255,.18); --rc:#ffbf80; --rc-bg:rgba(255,160,80,.16); color-scheme:dark}
+
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+/* iOS 26+: Safari không vẽ phần tử fixed dưới thanh trạng thái và thanh địa chỉ nổi, làm nền màu bị cắt thành đường thẳng. Làm mờ dần hai mép trên dưới của lớp nền trên máy cảm ứng để không còn vết cắt. */
+@media (hover:none) and (pointer:coarse){.aura{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent)}}
+.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;animation:drift 28s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:radial-gradient(circle,var(--aura-1) 0%,transparent 62%);top:-30vmax;left:-20vmax}
+.aura i:nth-child(2){background:radial-gradient(circle,var(--aura-2) 0%,transparent 62%);top:-10vmax;right:-30vmax;animation-duration:34s}
+.aura i:nth-child(3){background:radial-gradient(circle,var(--aura-3) 0%,transparent 62%);bottom:-35vmax;left:10vmax;animation-duration:40s}
+.aura i:nth-child(4){background:radial-gradient(circle,var(--aura-4) 0%,transparent 62%);bottom:-20vmax;right:-25vmax;animation-duration:31s;opacity:.4}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+
+.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--glass-line);border-radius:30px;box-shadow:inset 0 1px 0 var(--glass-hi),0 24px 60px -30px var(--shadow)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,var(--spec),transparent 38%)}
+.glass>*{position:relative}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass-solid)}}
+
+.page{position:relative;z-index:1;max-width:920px;margin:0 auto;padding-inline:16px;padding-block:14px 56px;display:grid;gap:clamp(28px,5vw,44px)}
+.page>*{min-width:0}
+
+/* nav */
+
+
+/* head */
+.top{padding-top:clamp(12px,4vw,40px);display:grid;gap:14px}
+.kicker{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-weight:800;font-size:clamp(34px,7vw,58px);line-height:1.18;letter-spacing:-.04em;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(95deg,#3d8bff 0%,#8b6bff 45%,#ff6fb1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0;font-size:clamp(16px,2.2vw,18px);color:var(--muted);max-width:56ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.fact i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-bg);flex:none}
+.fact small{font:500 12px var(--f-mono);color:var(--muted)}
+.fact.warn-f i{background:var(--rc);box-shadow:0 0 0 4px var(--rc-bg)}
+.stale{margin:0;font-size:14px;padding:12px 16px;border-radius:18px;background:var(--rc-bg);color:var(--ink);max-width:62ch}
+.fact small{font:500 12px var(--f-mono);color:var(--muted)}
+
+/* picker */
+.pick{padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;gap:2px;background:var(--off-bg)}
+.seg button{appearance:none;border:0;background:transparent;color:var(--ink);font:600 14px var(--f-body);min-height:40px;padding:0 18px;border-radius:999px;cursor:pointer;opacity:.7;white-space:nowrap}
+.seg button[aria-selected="true"]{background:var(--seg-on);opacity:1;box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 14px -6px var(--shadow)}
+.seg button small{font:500 12px var(--f-mono);opacity:.7;margin-left:4px}
+.sel{position:relative;flex:1 1 240px;min-width:0}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;box-sizing:border-box;border-radius:16px;border:1px solid var(--glass-line);
+  background:var(--seg-on);color:var(--ink);font:600 16px var(--f-body);padding:0 44px 0 16px;box-shadow:inset 0 1px 0 var(--glass-hi);cursor:pointer;text-overflow:ellipsis}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.devid{font:500 12.5px var(--f-mono);color:var(--muted)}
+.legend{margin:0;font-size:13px;color:var(--muted)}
+
+/* list */
+.list{display:grid;gap:10px}
+.fw{padding:16px 18px;border-radius:24px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fw.off{opacity:.86}
+.fw-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fw-t b{font-size:18px;letter-spacing:-.01em;line-height:1.3}
+.tag{font:700 11px var(--f-body);letter-spacing:.03em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.tag.beta{color:var(--beta);background:var(--beta-bg)}.tag.rc{color:var(--rc);background:var(--rc-bg)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.on{color:var(--ok);background:var(--ok-bg)}.st.no{color:var(--off);background:var(--off-bg)}
+.meta{font:500 12.5px var(--f-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.via{font-size:12px;color:var(--muted)}
+.vids{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.vchip{display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;padding:4px 12px 4px 6px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--off-bg);box-shadow:inset 0 0 0 1px var(--glass-line)}
+.vchip i{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(145deg,#ff5a52,#d7192a);position:relative}
+.vchip i::before{content:"";position:absolute;left:9px;top:7px;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+@media (hover:hover){.vchip:hover{background:var(--seg-on)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media (max-width:620px){.fw{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+.more{justify-self:center}
+.empty{padding:22px;border-radius:24px;color:var(--muted);text-align:center}
+.skel{height:86px;border-radius:24px;background:linear-gradient(100deg,var(--off-bg) 30%,var(--glass) 50%,var(--off-bg) 70%);background-size:220% 100%;animation:sh 1.6s linear infinite}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* buttons (liquid glass) */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;min-height:44px;box-sizing:border-box;padding:0 18px;font:600 14.5px var(--f-body);
+  text-decoration:none;cursor:pointer;color:var(--ink);white-space:nowrap;
+  background:var(--lg-fill);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:0;isolation:isolate;
+  box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 -1px 2px var(--lg-lo),0 10px 26px -12px var(--shadow);transition:transform .2s cubic-bezier(.3,.7,.4,1.5),filter .2s}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:var(--lg-sheen);
+  background:radial-gradient(120% 75% at 28% 0%,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 62%),linear-gradient(180deg,transparent 62%,rgba(255,255,255,.2))}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:var(--lg-rimop);
+  background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 34%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.btn:active{transform:scale(.95);filter:brightness(1.1) saturate(1.15)}
+@media (hover:hover){.btn:hover{filter:brightness(1.06)}}
+.btn-solid{background:linear-gradient(135deg,rgba(64,132,255,.92),rgba(138,98,255,.9));color:#fff;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(20,10,80,.3),0 14px 32px -12px rgba(90,100,255,.75)}
+.btn-sm{min-height:44px;padding:0 14px;font-size:13.5px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* guide */
+.guide{padding:clamp(18px,4vw,32px);display:grid;gap:16px}
+h2{margin:0;font-weight:800;font-size:clamp(24px,4.4vw,34px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance}
+h3{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.guide p,.guide li{color:var(--muted);font-size:15px}
+.guide p{margin:0}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.guide b,.guide strong{color:var(--ink)}
+.path{font:500 13.5px var(--f-mono);color:var(--ink);background:var(--off-bg);padding:2px 8px;border-radius:8px;overflow-wrap:anywhere}
+.tips{display:grid;gap:10px}
+.tips details{padding:4px 16px;border-radius:20px;background:var(--off-bg)}
+.tips summary{cursor:pointer;font-weight:600;font-size:16px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:10px;min-height:48px}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;margin-top:-4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.tips details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.tips details ul{padding-bottom:14px}
+@media (prefers-reduced-motion:reduce){.tips summary::after{transition:none}}
+.step{display:grid;gap:8px;padding:16px;border-radius:20px;background:var(--off-bg)}
+.warn{display:grid;gap:6px;padding:14px 16px;border-radius:18px;background:var(--rc-bg)}
+.warn p{color:var(--ink)}
+.src{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.src a,.guide a{color:var(--accent)}
+.downst{font-size:15.5px!important;color:var(--ink)!important;padding:14px 16px;border-radius:18px;background:var(--off-bg)}
+.downst b{color:inherit}
+.downst.ok{background:var(--ok-bg)}
+.vid{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:var(--ink);padding:10px;border-radius:22px;background:var(--off-bg)}
+@media (max-width:480px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vth{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.play::before{content:"";position:absolute;left:19px;top:14px;border-left:14px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vtx{display:grid;gap:4px;min-width:0}
+.vtx small{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.vtx b{font-size:16px;line-height:1.35}
+.vtx span{font-size:13px;color:var(--muted)}
+.kv{display:grid;gap:4px;margin:8px 0;padding:12px 14px;border-radius:14px;background:var(--off-bg);font:500 13.5px var(--f-mono);color:var(--ink)}
+.kv b{color:var(--accent)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);padding-top:20px;border-top:1px solid var(--glass-line)}
+footer a{color:var(--muted)}
+/* mở trong app (TikTok, Facebook…): app không tải được file IPSW, hiện khung hướng dẫn mở bằng trình duyệt */
+.mnote{display:none}
+@media (hover:none) and (pointer:coarse){.mnote{display:block}}
+.iab{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(10,12,20,.45)}
+.iab[hidden]{display:none}
+.iab-card{width:min(420px,100%);box-sizing:border-box;display:grid;gap:12px;padding:20px;border-radius:26px}
+.iab-card h2{margin:0;font-size:19px;line-height:1.25}
+.iab-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.iab-card ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.iab-acts{display:flex;flex-wrap:wrap;gap:8px}
+.iab-acts .btn{flex:1 1 140px}
+/* nhắc mời cà phê sau khi bấm Tải app: không che nội dung, tự ẩn, tối đa 1 lần/ngày (chung khoá prCafe với trang chủ, firmware) */
+.cfn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:31;width:min(460px,calc(100% - 24px));box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:24px;font-size:14px;line-height:1.4;
+  transition:opacity .3s,transform .3s}
+.cfn[hidden]{display:none}
+.cfn.glass{background:var(--glass-solid);box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 44px -14px var(--shadow)}
+.cfn.out{opacity:0;transform:translate(-50%,12px)}
+.cfn .btn{min-height:44px;padding:0 14px;font-size:13.5px;color:var(--coffee-ink)}
+.cfn .x{appearance:none;border:0;background:transparent;color:var(--muted);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:420px){.cfn{grid-template-columns:minmax(0,1fr) auto;padding:10px 6px 10px 14px}.cfn .btn{grid-column:1;justify-self:start;grid-row:2}.cfn .x{grid-column:2;grid-row:1 / span 2}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600}
+
+
+/* App */
+.app{display:grid;gap:22px;align-items:center;padding-top:clamp(12px,4vw,40px)}
+@media (min-width:760px){.app{grid-template-columns:auto minmax(0,1fr);gap:32px}}
+.app-ic{width:clamp(112px,22vw,168px);height:auto;filter:drop-shadow(0 22px 40px rgba(80,70,200,.35))}
+.app-t{display:grid;gap:14px;min-width:0}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dl .btn-solid{min-height:52px;padding:0 24px;font-size:16px}
+.ver{font:500 12.5px var(--f-mono);color:var(--muted)}
+.feats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.feat{padding:18px;border-radius:24px;display:grid;gap:6px;align-content:start}
+.feat b{font-size:16px;line-height:1.35}
+.feat span{font-size:14.5px;color:var(--muted)}
+.feat i{font-style:normal;font-size:22px;line-height:1}
+.tbl{display:grid;gap:8px}
+.tbl div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:16px;background:var(--off-bg);font-size:14.5px}
+.tbl div b{color:var(--ink)}
+@media (max-width:480px){.tbl div{grid-template-columns:minmax(0,1fr)}}
+.fwcard{display:grid;gap:18px;align-items:center;padding:clamp(20px,4vw,32px)}
+@media (min-width:760px){.fwcard{grid-template-columns:minmax(0,1fr) auto}}
+.fwcard h3{margin:8px 0 0;font-size:clamp(22px,3.6vw,28px);line-height:1.2;letter-spacing:-.025em}
+.fwcard p{margin:8px 0 0;color:var(--muted);max-width:56ch}
+.fwcard .btn{justify-self:start}
+
+
+/* minh hoạ 24 giây, 6 cảnh: nhạc gọn → nhạc bung → kéo file vào kệ → tai nghe → cắm sạc → hẹn giờ (CSS thuần) */
+.demo{padding:clamp(16px,3vw,26px);display:grid;gap:14px;justify-items:center}
+.scene{position:relative;width:100%;max-width:640px;aspect-ratio:16/10;border-radius:22px;overflow:hidden;container-type:inline-size;
+  background:radial-gradient(60% 70% at 18% 20%,var(--aura-1),transparent 70%),radial-gradient(55% 65% at 85% 25%,var(--aura-2),transparent 70%),radial-gradient(60% 70% at 60% 95%,var(--aura-4),transparent 70%),var(--bg);
+  box-shadow:inset 0 0 0 1px var(--glass-line)}
+.mbar{position:absolute;left:0;right:0;top:0;height:6.4%;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mbar::before,.mbar::after{content:"";position:absolute;top:35%;height:30%;border-radius:4px;background:var(--ink);opacity:.25}
+.mbar::before{left:3%;width:14%}.mbar::after{right:3%;width:10%}
+.desk{position:absolute;left:8%;bottom:10%;display:grid;gap:3cqw;justify-items:center}
+.desk i{display:block;width:7cqw;height:8.5cqw;border-radius:1cqw;background:linear-gradient(160deg,#fff,#dfe6f5);box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.desk i:nth-child(2){background:linear-gradient(160deg,#9ec5ff,#5b7cfa)}
+.nt{position:absolute;left:50%;top:0;width:22%;height:6.4%;transform:translateX(-50%);background:#000;border-radius:0 0 2.4cqw 2.4cqw;overflow:hidden;color:#fff;
+  box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.6);animation:ntBox 24s cubic-bezier(.32,1.2,.5,1) infinite}
+.ly{position:absolute;inset:0;opacity:0;animation:24s ease infinite}
+.ly.l1{animation-name:v1}.ly.l2{animation-name:v2}.ly.l3{animation-name:v3}.ly.l4{animation-name:v4}.ly.l5{animation-name:v5}.ly.l6{animation-name:v6}
+/* nhạc gọn */
+.l1 .art{position:absolute;left:5%;top:18%;height:64%;aspect-ratio:1;border-radius:22%;background:linear-gradient(135deg,#ffb547,#ff4f8b)}
+.eq{position:absolute;right:5%;top:22%;height:56%;display:flex;gap:2px;align-items:center}
+.eq s{display:block;width:3px;border-radius:2px;background:#fff;animation:eq .5s ease-in-out infinite alternate}
+.eq s:nth-child(1){height:50%}.eq s:nth-child(2){height:90%;animation-delay:-.2s}.eq s:nth-child(3){height:60%;animation-delay:-.35s}.eq s:nth-child(4){height:80%;animation-delay:-.1s}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+/* thanh mục khi bung */
+.tabs{position:absolute;left:5%;top:15%;display:flex;gap:1.4cqw;align-items:center}
+.tabs i{display:block;height:3.2cqw;width:4.6cqw;border-radius:999px;background:rgba(255,255,255,.12)}
+.tabs i.on{width:11cqw;background:rgba(255,255,255,.3)}
+/* nhạc bung */
+.l2 .big{position:absolute;left:5%;top:34%;width:21%;aspect-ratio:1;border-radius:16%;background:linear-gradient(135deg,#ffb547,#ff4f8b);box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
+.ln{position:absolute;height:3.4%;border-radius:999px;background:#fff}
+.l2 .ln.a{left:31%;top:38%;width:30%}.l2 .ln.b{left:31%;top:48%;width:19%;background:rgba(255,255,255,.45)}
+.l2 .bar{position:absolute;left:31%;top:62%;width:60%;height:3%;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}
+.l2 .bar::after{content:"";position:absolute;inset:0;width:30%;background:#fff;border-radius:inherit;animation:prog 24s linear infinite}
+@keyframes prog{0%,17%{width:30%}33%,100%{width:46%}}
+.l2 .ctl{position:absolute;left:46%;top:72%;width:30%;display:flex;justify-content:space-between;font-size:3cqw;line-height:1}
+/* kệ file */
+.l3 .drop{position:absolute;left:5%;right:5%;top:32%;bottom:12%;border:2px dashed rgba(255,255,255,.35);border-radius:3cqw}
+.l3 .th{position:absolute;top:40%;width:13%;aspect-ratio:4/5;border-radius:1.4cqw;background:linear-gradient(160deg,#fff,#dfe6f5)}
+.l3 .th.t1{left:10%}.l3 .th.t2{left:27%;background:linear-gradient(160deg,#9ec5ff,#5b7cfa);animation:pop 24s ease infinite}
+.l3 .cap2{position:absolute;left:45%;top:48%;width:40%;height:3.4%;border-radius:999px;background:rgba(255,255,255,.35)}
+@keyframes pop{0%,40%{transform:scale(.4);opacity:0}42%{transform:scale(1.08);opacity:1}44%,100%{transform:none;opacity:1}}
+.fly{position:absolute;width:7cqw;height:8.5cqw;border-radius:1cqw;background:linear-gradient(160deg,#9ec5ff,#5b7cfa);box-shadow:0 10px 20px -8px rgba(0,0,0,.5);opacity:0;animation:fly 24s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes fly{0%,34%{left:8%;top:72%;opacity:0}35%{opacity:1}40%{left:46.5%;top:3%;opacity:1;transform:scale(.7)}41%,100%{left:46.5%;top:3%;opacity:0;transform:scale(.5)}}
+/* banner tai nghe */
+.l4 .pods{position:absolute;left:7%;top:38%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 40%,#fff 0 18%,transparent 19%),radial-gradient(circle at 65% 40%,#fff 0 18%,transparent 19%),linear-gradient(#fff,#fff) 38% 75%/7% 40% no-repeat,linear-gradient(#fff,#fff) 62% 75%/7% 40% no-repeat}
+.l4 .ln.a{left:25%;top:42%;width:42%}
+.l4 .chips{position:absolute;left:25%;top:62%;display:flex;gap:2cqw}
+.l4 .chips i{display:block;width:8cqw;height:2.6cqw;border-radius:999px;background:rgba(48,209,88,.85)}
+.l4 .chips i:last-child{width:10cqw;background:rgba(48,209,88,.55)}
+/* banner sạc */
+.l5 .bat{position:absolute;left:7%;top:42%;width:16%;height:28%;border:2px solid rgba(255,255,255,.55);border-radius:1.4cqw;box-sizing:border-box;padding:3px}
+.l5 .bat::after{content:"";display:block;height:100%;border-radius:.8cqw;background:#30d158;animation:fill 24s ease infinite}
+@keyframes fill{0%,69%{width:8%}76%,100%{width:72%}}
+.l5 .ln.a{left:28%;top:44%;width:24%;background:#30d158}
+.l5 .ln.b{left:28%;top:58%;width:30%;background:rgba(255,255,255,.4)}
+.l5 .pct{position:absolute;right:7%;top:38%;font:700 6cqw/1 var(--f-body);color:#30d158}
+/* hẹn giờ gọn */
+.l6 .tm{position:absolute;left:6%;top:20%;font:700 2.6cqw/1 var(--f-mono);color:#ff9f0a;display:flex;align-items:center;gap:1cqw;height:60%}
+.l6 .ring{position:absolute;right:6%;top:20%;height:60%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ff9f0a 0 72%,rgba(255,255,255,.18) 72% 100%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%);mask:radial-gradient(circle,transparent 52%,#000 54%)}
+.cur{position:absolute;width:clamp(16px,3.4cqw,24px);left:0;top:0;transform-origin:20% 10%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:cur 24s cubic-bezier(.45,0,.25,1) infinite;z-index:3}
+@keyframes ntBox{
+  0%{width:22%;height:6.4%;border-radius:0 0 2.4cqw 2.4cqw}
+  2.5%,15.5%{width:44%;height:6.4%;border-radius:0 0 2.6cqw 2.6cqw}
+  18%,31.5%{width:76%;height:56%;border-radius:0 0 5cqw 5cqw}
+  33.5%,39%{width:22%;height:6.4%;border-radius:0 0 2.4cqw 2.4cqw}
+  40.5%,48.5%{width:76%;height:56%;border-radius:0 0 5cqw 5cqw}
+  50%{width:22%;height:6.4%;border-radius:0 0 2.4cqw 2.4cqw}
+  52%,64.5%{width:56%;height:24%;border-radius:0 0 4.5cqw 4.5cqw}
+  66.5%{width:22%;height:6.4%;border-radius:0 0 2.4cqw 2.4cqw}
+  68.5%,81.5%{width:56%;height:24%;border-radius:0 0 4.5cqw 4.5cqw}
+  83.5%{width:22%;height:6.4%;border-radius:0 0 2.4cqw 2.4cqw}
+  85.5%,98%{width:44%;height:6.4%;border-radius:0 0 2.6cqw 2.6cqw}
+  100%{width:22%;height:6.4%;border-radius:0 0 2.4cqw 2.4cqw}}
+@keyframes v1{0%,3%{opacity:0}5%,15%{opacity:1}16.5%,100%{opacity:0}}
+@keyframes v2{0%,19%{opacity:0}21%,31%{opacity:1}32.5%,100%{opacity:0}}
+@keyframes v3{0%,40.5%{opacity:0}42%,48%{opacity:1}49.5%,100%{opacity:0}}
+@keyframes v4{0%,53%{opacity:0}55%,64%{opacity:1}65.5%,100%{opacity:0}}
+@keyframes v5{0%,69.5%{opacity:0}71.5%,81%{opacity:1}82.5%,100%{opacity:0}}
+@keyframes v6{0%,86%{opacity:0}88%,97.5%{opacity:1}99%,100%{opacity:0}}
+@keyframes cur{
+  0%,8%{left:74%;top:70%}
+  16%{left:53%;top:4%}
+  20%,24%{left:58%;top:30%}
+  27%{left:61%;top:42%}29%{transform:scale(.85)}30%{transform:none}
+  34%{left:9%;top:74%}
+  40%{left:49%;top:6%}
+  46%{left:55%;top:36%}
+  52%,100%{left:74%;top:70%}}
+.feat-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:640px}
+.feat-strip span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--muted);background:var(--off-bg);animation:chip 24s linear infinite}
+.feat-strip span:nth-child(2){animation-delay:-20s}.feat-strip span:nth-child(3){animation-delay:-16s}
+.feat-strip span:nth-child(4){animation-delay:-12s}.feat-strip span:nth-child(5){animation-delay:-8s}.feat-strip span:nth-child(6){animation-delay:-4s}
+@keyframes chip{0%,16%{color:#fff;background:linear-gradient(135deg,#4084ff,#8a62ff)}16.7%,100%{color:var(--muted);background:var(--off-bg)}}
+@media (prefers-reduced-motion:reduce){
+  .nt,.ly,.cur,.fly,.eq s,.l2 .bar::after,.l3 .th.t2,.l5 .bat::after,.feat-strip span{animation:none}
+  .nt{width:76%;height:56%;border-radius:0 0 5cqw 5cqw}.ly.l2{opacity:1}.cur{left:58%;top:30%}}
+
+.shots{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:sh}
+.shots li{display:grid;gap:10px;color:var(--muted);counter-increment:sh;align-items:start}
+.shots li p{margin:0;position:relative;padding-left:32px}
+.shots li p::before{content:counter(sh);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--f-body);color:#fff;background:linear-gradient(135deg,#4084ff,#8a62ff)}
+@media (min-width:760px){.shots li{grid-template-columns:minmax(0,1fr) 280px;gap:20px}.shots li:has(img.wide){grid-template-columns:minmax(0,1fr)}.shots li:has(img.wide) img{margin-left:32px}}
+.shots img{display:block;width:100%;max-width:280px;height:auto;filter:drop-shadow(0 14px 26px rgba(20,25,50,.22))}
+.shots img.wide{max-width:560px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--glass-line)}
+.note-sm{font-size:13px!important}
+.shot-wide{display:block;width:100%;max-width:560px;height:auto;border-radius:14px;box-shadow:inset 0 0 0 1px var(--glass-line),0 14px 26px -14px rgba(20,25,50,.3)}
+.clips{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.clip{margin:0;padding:10px;border-radius:24px;display:grid;gap:8px}
+.clip video{width:100%;height:auto;border-radius:16px;background:#000;display:block}
+@media (min-width:700px){.clips .clip:first-child{grid-column:1/-1}.clips .clip:first-child figcaption b{font-size:18px}}
+.feat em.new{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,#5b7cff,#a56bff);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.tips details>p{margin:0;padding:0 18px 16px;color:var(--muted);font-size:15px}
+.clip figcaption{display:grid;gap:2px;padding:0 6px 4px}
+.clip figcaption b{font-size:15.5px}
+.clip figcaption span{font-size:14px;color:var(--muted)}
+.chap{display:grid;gap:14px;justify-items:center;text-align:center;padding:clamp(24px,6vw,72px) 0 8px}
+.chap h2{font-size:clamp(32px,6.2vw,58px);line-height:1.15;letter-spacing:-.04em}
+.chap h2 em{font-style:normal;background:linear-gradient(95deg,#3d8bff 0%,#8b6bff 45%,#ff6fb1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap .lede{max-width:60ch;margin:0 auto}
+.reel{width:100%;max-width:920px;margin:14px auto 0;display:grid;gap:14px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px;scroll-padding-inline:2px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;gap:12px;min-width:0}
+.screen{border-radius:clamp(18px,3vw,28px);padding:clamp(8px,1.4vw,14px);background:linear-gradient(160deg,#1b2233,#0a0d16);box-shadow:0 30px 60px -30px rgba(20,30,70,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.screen video{width:100%;height:auto;display:block;border-radius:clamp(10px,2vw,18px);background:#000}
+.slide figcaption{display:grid;gap:2px;max-width:60ch;margin:0 auto}
+.slide figcaption b{font-size:16px}
+.slide figcaption span{font-size:14.5px;color:var(--muted)}
+.reel-nav{display:flex;justify-content:center;align-items:center;gap:8px}
+.reel-nav .dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--muted);opacity:.35;transition:width .3s,opacity .3s;cursor:pointer}
+.reel-nav .dot.on{width:26px;opacity:.9;background:var(--accent)}
+.reel-nav .rn{width:44px;height:44px;border-radius:99px;border:1px solid rgba(127,140,170,.3);background:var(--off-bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.chap.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.chap.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.chap.rv{opacity:1;transform:none}}
+.ytp,.screen iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;padding:0;border-radius:clamp(10px,2vw,18px);background:#000;overflow:hidden}
+.ytp{position:relative;cursor:pointer}
+.ytp img{width:100%;height:100%;object-fit:cover;display:block}
+.ytp .ytplay{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:grid;place-items:center;border-radius:99px;background:rgba(14,17,26,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.18,.45,1)}
+.ytp .ytplay svg{width:34px;height:34px;margin-left:4px;fill:#fff;display:block}
+.ytp:hover .ytplay,.ytp:focus-visible .ytplay{transform:scale(1.1)}
+@media (max-width:600px){.ytp .ytplay{width:58px;height:58px;top:76%;margin:-29px 0 0 -29px}.ytp .ytplay svg{width:26px;height:26px;margin-left:3px}}
+.slide figcaption a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="page">
+  <nav class="nav" aria-label="Mục chính">
+    <div class="glass">
+      <a class="brand" href="/xem-thu/"><span class="orb" aria-hidden="true"></span><span>Phước Rin</span></a>
+      <div class="nsc">
+        <a class="lnk" href="/xem-thu/#hinh-nen">Hình nền</a>
+        <a class="lnk lnk-cf" href="/xem-thu/#cafe" aria-label="Mời Phước ly cà phê"><span aria-hidden="true">☕</span><span class="t"> <span class="tl">Mời cà phê</span><span class="ts">Cà phê</span></span></a>
+        <a class="lnk" href="/xem-thu/#video">Video</a>
+        <a class="lnk" href="/xem-thu/firmware/">Firmware</a>
+        <a class="lnk" href="/xem-thu/phimtat/">Phím tắt</a>
+        <a class="lnk" href="/xem-thu/ung-dung/" aria-current="page">Ứng dụng</a>
+        <a class="lnk" href="/xem-thu/#do-dung">Đồ dùng</a>
+        <a class="lnk" href="/xem-thu/#hop-tac">Hợp tác</a>
+      </div>
+    </div>
+  </nav>
+  <script src="/js/menu.js?v=1"></script>
+
+  <header class="app">
+    <img class="app-ic" src="../img/rinnotch-icon.png" srcset="../img/rinnotch-icon.png 1x, ../img/rinnotch-icon@2x.png 2x" width="168" height="168" alt="Icon RinNotch">
+    <div class="app-t">
+      <span class="kicker">App Mac miễn phí</span>
+      <h1>RinNotch: tai thỏ MacBook <em>bung ra</em> thành khu tiện ích</h1>
+      <p class="lede">Rê chuột lên tai thỏ hoặc bấm phím tắt là bung ra nhạc đang phát, kệ file, bộ nhớ tạm, ghi chú, hẹn giờ, dịch nhanh, xếp cửa sổ. Cắm sạc, kết nối AirPods hay mất mạng thì tai thỏ thả xuống báo. Mac không có tai thỏ vẫn dùng được. Mình làm app này để cái tai thỏ trên MacBook có việc để làm.</p>
+      <div class="dl">
+        <a class="btn btn-solid" id="dl" href="https://github.com/PhuocRin/RinNotch/releases/latest">Tải RinNotch cho Mac</a>
+        <a class="btn" href="https://github.com/PhuocRin/RinNotch" target="_blank" rel="noopener">Mã nguồn trên GitHub ↗</a>
+      </div>
+      <span class="ver" id="ver">macOS 14 trở lên · Mac chip Apple và Intel · Miễn phí, công khai mã nguồn</span>
+      <p class="ver" style="margin:0">✓ Không quảng cáo · ✓ Không cần tài khoản · ✓ Dữ liệu nằm trong máy bạn</p>
+      <p class="legend mnote"><b>Đang xem trên điện thoại?</b> RinNotch là app cho Mac, các bạn mở trang này trên Mac để tải nha.</p>
+    </div>
+  </header>
+
+  <section class="chap" id="video" aria-labelledby="h-video">
+    <span class="kicker">Video</span>
+    <h2 id="h-video">Ứng dụng RinNotch<br>mình <em>tự làm</em>.</h2>
+    <p class="lede">Chưa muốn cài thì xem video trước nha.</p>
+    <div class="reel"><div class="track"><figure class="slide"><div class="screen"><button class="ytp" type="button" data-id="PtdDrlqckAo" aria-label="Phát video: Ứng dụng RinNotch mình tự làm"><img src="https://i.ytimg.com/vi/PtdDrlqckAo/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/PtdDrlqckAo/hqdefault.jpg'" width="1280" height="720" loading="lazy" alt=""><span class="ytplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><figcaption><span><a href="https://www.youtube.com/watch?v=PtdDrlqckAo" target="_blank" rel="noopener">Xem trên YouTube ↗</a></span></figcaption></figure></div></div>
+  </section>
+
+  <section class="chap" id="c-nhac" aria-labelledby="h-nhac">
+    <span class="kicker">Nhạc</span>
+    <h2 id="h-nhac">Đang nghe gì.<br><em>Liếc lên</em> là thấy.</h2>
+    <p class="lede">Ảnh bìa, tên bài, thanh thời lượng bấm để tua, nút phát / dừng ngay trên tai thỏ. YouTube dừng mà Apple Music hay Spotify vẫn chạy thì tự chuyển qua.</p>
+    <div class="reel"><div class="track"><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/nhac.webp" width="1040" height="576" aria-label="Quay màn hình: Nhạc và video"><source src="../img/rinnotch/clip/nhac.mp4" type="video/mp4"></video></div><figcaption><b>Nhạc và video</b><span>Rê chuột lên là thấy bài đang phát, bấm phát / dừng ngay trên tai thỏ.</span></figcaption></figure></div></div>
+  </section>
+  <section class="chap" id="c-clip" aria-labelledby="h-clip">
+    <span class="kicker">Bộ nhớ tạm</span>
+    <h2 id="h-clip">Copy gì cũng giữ lại.<br>Ngay trên <em>tai thỏ</em>.</h2>
+    <p class="lede">Chữ, link, ảnh, mã màu, code đều thành thẻ có xem trước. Tìm không cần dấu, ghim thứ hay dùng, cất thứ riêng tư sau vân tay.</p>
+    <div class="reel multi"><div class="track"><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/bo-nho-tam.webp" width="1040" height="576" aria-label="Quay màn hình: Bộ nhớ tạm"><source src="../img/rinnotch/clip/bo-nho-tam.mp4" type="video/mp4"></video></div><figcaption><b>Bộ nhớ tạm</b><span>Thẻ có ảnh xem trước. Gõ @link là ra link, @image là ra ảnh, tìm chữ không cần dấu.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/copy-lien-tuc.webp" width="1040" height="576" aria-label="Quay màn hình: Copy liên tục"><source src="../img/rinnotch/clip/copy-lien-tuc.mp4" type="video/mp4"></video></div><figcaption><b>Copy liên tục</b><span>Nhấn ⌃ hai lần, copy nhiều thứ, rồi ⌘V dán lần lượt theo thứ tự.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/rieng-tu.webp" width="1040" height="576" aria-label="Quay màn hình: Mục riêng tư"><source src="../img/rinnotch/clip/rieng-tu.mp4" type="video/mp4"></video></div><figcaption><b>Mục riêng tư</b><span>Thẻ riêng tư bị làm mờ, mở bằng vân tay, khoá lại bằng chuột phải.</span></figcaption></figure></div><div class="reel-nav"><button class="rn prev" type="button" aria-label="Clip trước">‹</button><button class="dot" type="button" aria-label="Clip 1"></button><button class="dot" type="button" aria-label="Clip 2"></button><button class="dot" type="button" aria-label="Clip 3"></button><button class="rn next" type="button" aria-label="Clip sau">›</button></div></div>
+  </section>
+  <section class="chap" id="c-ke" aria-labelledby="h-ke">
+    <span class="kicker">Kệ file</span>
+    <h2 id="h-ke">Kéo vào giữ tạm.<br><em>Xử lý</em> ngay tại chỗ.</h2>
+    <p class="lede">Thả file lên tai thỏ, chọn nhiều file, kéo ra là sao chép. Đang tải file thì tai thỏ hiện % và tốc độ. Chuột phải để đổi ảnh sang JPG / PNG / HEIC, nén, xoá nền, gộp PDF.</p>
+    <div class="reel multi"><div class="track"><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/ke-file.webp" width="1040" height="576" aria-label="Quay màn hình: Kệ file và Xử lý"><source src="../img/rinnotch/clip/ke-file.mp4" type="video/mp4"></video></div><figcaption><b>Kệ file và Xử lý</b><span>Chuột phải một file → Xử lý → đổi sang PNG, file mới nằm ngay cạnh.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/tai-ve.webp" width="1040" height="576" aria-label="Quay màn hình: Tiến trình tải về"><source src="../img/rinnotch/clip/tai-ve.mp4" type="video/mp4"></video></div><figcaption><b>Tiến trình tải về</b><span>Tải bằng Safari, Chrome hay nhận AirDrop thì hai bên tai thỏ hiện % và tốc độ, mở ra là thấy thẻ đang tải trên Kệ.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/bang-lon.webp" width="1040" height="676" aria-label="Quay màn hình: Bảng lớn"><source src="../img/rinnotch/clip/bang-lon.mp4" type="video/mp4"></video></div><figcaption><b>Bảng lớn</b><span>Bấm ⤢ trên tai thỏ hoặc ⌃⇧0 là mở cửa sổ kính lớn chứa hết Kệ file, Bộ nhớ tạm, Ghi chú và Dịch.</span></figcaption></figure></div><div class="reel-nav"><button class="rn prev" type="button" aria-label="Clip trước">‹</button><button class="dot" type="button" aria-label="Clip 1"></button><button class="dot" type="button" aria-label="Clip 2"></button><button class="dot" type="button" aria-label="Clip 3"></button><button class="rn next" type="button" aria-label="Clip sau">›</button></div></div>
+  </section>
+  <section class="chap" id="c-cua-so" aria-labelledby="h-cua-so">
+    <span class="kicker">Cửa sổ và dịch</span>
+    <h2 id="h-cua-so">Xếp cửa sổ, dịch chữ.<br><em>Một phím</em> là xong.</h2>
+    <p class="lede"><b>⌃⇧9</b> xếp cửa sổ nửa màn hình, 4 góc hay nhiều cửa sổ cùng lúc. Bôi đen chữ rồi <b>⌃⇧8</b> là có bản dịch, dịch ngay trên máy.</p>
+    <div class="reel multi"><div class="track"><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/cua-so.webp" width="1040" height="676" aria-label="Quay màn hình: Xếp cửa sổ"><source src="../img/rinnotch/clip/cua-so.mp4" type="video/mp4"></video></div><figcaption><b>Xếp cửa sổ</b><span>Đưa cửa sổ sang nửa màn hình, 4 góc, hoặc xếp nhiều cửa sổ cùng lúc.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/dich-nhanh.webp" width="1040" height="576" aria-label="Quay màn hình: Dịch nhanh"><source src="../img/rinnotch/clip/dich-nhanh.mp4" type="video/mp4"></video></div><figcaption><b>Dịch nhanh</b><span>Bôi đen đoạn tiếng Anh, bấm ⌃⇧8 là có bản dịch tiếng Việt.</span></figcaption></figure></div><div class="reel-nav"><button class="rn prev" type="button" aria-label="Clip trước">‹</button><button class="dot" type="button" aria-label="Clip 1"></button><button class="dot" type="button" aria-label="Clip 2"></button><button class="rn next" type="button" aria-label="Clip sau">›</button></div></div>
+  </section>
+  <section class="chap" id="c-mac" aria-labelledby="h-mac">
+    <span class="kicker">Mac nào cũng dùng</span>
+    <h2 id="h-mac">Có tai thỏ hay không.<br><em>Vẫn</em> dùng được.</h2>
+    <p class="lede">MacBook đời cũ, màn hình rời, iPad làm màn hình phụ, Mac mini, iMac: RinNotch hiện viên thuốc nhỏ giữa thanh menu, cỡ và khoảng cách y như Dynamic Island của MacBook Pro mới, hoặc kiểu dính sát mép trên giống tai thỏ MacBook Air. Nhiều màn hình thì đi theo màn hình có chuột.</p>
+    <div class="reel multi"><div class="track"><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/vien-thuoc.webp" width="1040" height="598" aria-label="Quay màn hình: Viên thuốc như Dynamic Island"><source src="../img/rinnotch/clip/vien-thuoc.mp4" type="video/mp4"></video></div><figcaption><b>Viên thuốc như Dynamic Island</b><span>Quay trên iPad làm màn hình phụ: rê chuột lên viên thuốc là bung ra. Mở app toàn màn hình thì viên thuốc tự ẩn, rê lên giữa mép trên dừng một chút là mở lại.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/kieu-hien-thi.webp" width="1040" height="780" aria-label="Quay màn hình: Chọn kiểu hiển thị"><source src="../img/rinnotch/clip/kieu-hien-thi.mp4" type="video/mp4"></video></div><figcaption><b>Chọn kiểu hiển thị</b><span>Cài đặt → Kiểu: Viên thuốc nổi, hoặc Liền mép trên dính sát mép màn hình giống tai thỏ MacBook Air, có cỡ Nhỏ và Vừa.</span></figcaption></figure></div><div class="reel-nav"><button class="rn prev" type="button" aria-label="Clip trước">‹</button><button class="dot" type="button" aria-label="Clip 1"></button><button class="dot" type="button" aria-label="Clip 2"></button><button class="rn next" type="button" aria-label="Clip sau">›</button></div></div>
+  </section>
+  <section class="chap" id="c-tien-ich" aria-labelledby="h-tien-ich">
+    <span class="kicker">Thông báo và tiện ích</span>
+    <h2 id="h-tien-ich">Những việc nhỏ.<br>Dùng <em>mỗi ngày</em>.</h2>
+    <p class="lede">AirPods kết nối kèm % pin, cắm hay rút sạc, mất mạng. Lấy mã màu, giữ máy thức, khoá bàn phím để lau, bấm giờ tới phần trăm giây.</p>
+    <div class="reel multi"><div class="track"><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/thong-bao.webp" width="840" height="466" aria-label="Quay màn hình: Thông báo thả xuống"><source src="../img/rinnotch/clip/thong-bao.mp4" type="video/mp4"></video></div><figcaption><b>Thông báo thả xuống</b><span>Kết nối AirPods hiện % pin hai bên và hộp sạc, cắm hay rút sạc là tai thỏ thả xuống báo.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/cong-cu.webp" width="1040" height="576" aria-label="Quay màn hình: Công cụ"><source src="../img/rinnotch/clip/cong-cu.mp4" type="video/mp4"></video></div><figcaption><b>Công cụ</b><span>Lấy mã màu, giữ máy thức, khoá bàn phím để lau.</span></figcaption></figure><figure class="slide"><div class="screen"><video muted loop playsinline preload="none" poster="../img/rinnotch/clip/hen-gio-he-thong.webp" width="1040" height="576" aria-label="Quay màn hình: Hẹn giờ và Hệ thống"><source src="../img/rinnotch/clip/hen-gio-he-thong.mp4" type="video/mp4"></video></div><figcaption><b>Hẹn giờ và Hệ thống</b><span>Bấm giờ tới phần trăm giây, đếm ngược, xem CPU, RAM, pin.</span></figcaption></figure></div><div class="reel-nav"><button class="rn prev" type="button" aria-label="Clip trước">‹</button><button class="dot" type="button" aria-label="Clip 1"></button><button class="dot" type="button" aria-label="Clip 2"></button><button class="dot" type="button" aria-label="Clip 3"></button><button class="rn next" type="button" aria-label="Clip sau">›</button></div></div>
+  </section>
+
+  <section aria-labelledby="t-feat" style="display:grid;gap:16px">
+    <h2 id="t-feat">RinNotch làm được gì</h2>
+    <div class="feats">
+      <div class="feat glass"><i aria-hidden="true">📋</i><b>Bộ nhớ tạm dạng thẻ</b><span>Giữ 20 tới 200 thứ bạn copy, có ảnh xem trước, ô màu cho mã màu, tên trang cho link. Lọc theo loại hoặc theo app đã copy, tìm không cần dấu, ghim để giữ lâu dài.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🔁</i><b>Copy liên tục</b><span>Nhấn <b>⌃</b> hai lần, copy nhiều thứ liên tiếp, rồi mỗi lần <b>⌘V</b> dán lần lượt từng thứ theo đúng thứ tự. Dán hết là tự tắt.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🔒</i><b>Mục riêng tư</b><span>Kéo thẻ vào nút Riêng tư để cất. Chưa mở khoá thì chỉ thấy thẻ mờ, mở bằng vân tay, tự khoá lại sau 3 phút hoặc khi máy ngủ.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🗂️</i><b>Kệ file<em class="new">Mới</em></b><span>Kéo file thả lên tai thỏ để giữ tạm, lọc theo loại, chọn nhiều file, kéo ra là sao chép. File đã chuyển đi hay bị xoá thì tự rời kệ, đổi tên thì kệ đổi theo. Chuột phải để đổi tên, đổi ảnh sang JPG / PNG / HEIC, nén, thu nhỏ, xoá nền, gộp PDF, nén ZIP.</span></div>
+      <div class="feat glass"><i aria-hidden="true">⬇️</i><b>Tiến trình tải về</b><span>Tải bằng Safari, Chrome hay nhận AirDrop thì hai bên tai thỏ hiện % và tốc độ. Tải xong file tự nằm trên Kệ.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🪟</i><b>Xếp cửa sổ<em class="new">Mới</em></b><span>Đưa cửa sổ sang nửa màn hình, 4 góc, ⅓, ⅔, hoặc xếp nhiều cửa sổ cùng lúc: 2 cạnh nhau, 1 lớn 2 nhỏ, 3 cột, 4 góc. Thu nhỏ hết cửa sổ trên màn hình đang dùng. Nút Trả lại đưa về như cũ.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🌐</i><b>Dịch nhanh</b><span>Bôi đen chữ ở app bất kỳ rồi bấm <b>⌃⇧8</b>, tai thỏ hiện bản dịch Việt ⇄ Anh hoặc 10 ngôn ngữ khác. Dịch ngay trên máy bằng bộ dịch của macOS.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🎵</i><b>Nhạc và video</b><span>Ảnh bìa, tên bài, thanh thời lượng bấm để tua, nút lùi / phát / tới. Đang dừng YouTube mà Apple Music hay Spotify vẫn chạy thì tự chuyển qua bài đó.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🧰</i><b>Công cụ</b><span>Lấy mã màu ở bất kỳ điểm nào trên màn hình, giữ máy thức tới 4 giờ, khoá bàn phím 2 phút để lau.</span></div>
+      <div class="feat glass"><i aria-hidden="true">✍️</i><b>Ghi chú và hẹn giờ</b><span>Gõ ý tưởng ngay trên tai thỏ, ⌘ Enter là lưu vào app Notes. Danh sách gần đây xoá được từng dòng, tự dọn sau 30 ngày. Bấm giờ tới phần trăm giây hoặc đếm ngược, hết giờ có chuông.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🔔</i><b>Thông báo thả xuống</b><span>Kết nối AirPods kèm % pin hai bên và hộp sạc, cắm và rút sạc, pin yếu 20% và 10%, mất mạng và có mạng lại.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🖥️</i><b>Mac nào cũng dùng được</b><span>Mac không có tai thỏ thì hiện viên thuốc nhỏ như Dynamic Island của MacBook Pro mới, hoặc kiểu Liền mép trên giống tai thỏ MacBook Air. Icon thanh menu nằm sát bên vẫn bấm được.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🎬</i><b>Tự ẩn khi toàn màn hình</b><span>Xem video, mở Safari hay Brave toàn màn hình thì tai thỏ tự ẩn cho khỏi che nội dung. Rê chuột lên giữa mép trên, dừng một chút là mở lại.</span></div>
+      <div class="feat glass"><i aria-hidden="true">🌏</i><b>Tiếng Việt và tiếng Anh</b><span>Giao diện tự theo ngôn ngữ máy: máy tiếng Việt hiện tiếng Việt, máy ngôn ngữ khác hiện tiếng Anh.</span></div>
+    </div>
+  </section>
+
+  <section class="guide glass" id="cai-dat" aria-labelledby="t-install">
+    <span class="kicker">Cài đặt</span>
+    <h2 id="t-install">Cài RinNotch trong 3 bước</h2>
+    <div class="step">
+      <h3>1. Kéo vào Applications</h3>
+      <p>Tải file <b>.dmg</b> ở nút phía trên, mở ra rồi kéo icon RinNotch vào thư mục <b>Applications</b>.</p>
+    </div>
+    <div class="step">
+      <h3>2. Mở lần đầu</h3>
+      <p>RinNotch chưa được Apple công chứng nên lần đầu mở macOS sẽ chặn. Đây là bình thường với app miễn phí ngoài App Store, chỉ làm một lần:</p>
+      <ol>
+        <li>Hộp thoại hiện lên: bấm <b>Xong</b>. <b>Đừng bấm Chuyển vào Thùng rác.</b></li>
+        <li>Mở <span class="path">Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</span>, kéo xuống phần <b>Bảo mật</b>, bấm <b>Vẫn mở</b> cạnh dòng RinNotch.</li>
+        <li>Hộp thoại hỏi lại: bấm <b>Vẫn mở</b>, rồi xác nhận bằng <b>Touch ID</b> hoặc mật khẩu máy.</li>
+      </ol>
+      <p class="note-sm">Các bước giống hệt RinDock, các bạn xem <a href="../rindock/#cai-dat">ảnh chụp từng bước ở trang RinDock</a>.</p>
+    </div>
+    <div class="step">
+      <h3>3. Cho phép khi được hỏi</h3>
+      <p>macOS chỉ hỏi từng quyền đúng lúc bạn dùng tới tính năng đó:</p>
+      <div class="tbl">
+        <div><b>Trợ năng</b><span>Cho Dịch nhanh, Copy liên tục, Xếp cửa sổ, khoá bàn phím để lau, và nhận ra chính xác app nào đang toàn màn hình. Trên macOS 27 mục này tên là <b>Điều khiển thiết bị và truy cập dữ liệu</b>.</span></div>
+        <div><b>Micro</b><span>Để vẽ sóng âm khi có app đang ghi âm.</span></div>
+        <div><b>Notes</b><span>Để lưu ghi chú nhanh vào app Notes.</span></div>
+        <div><b>Music, Spotify</b><span>Để hiện và điều khiển bài đang phát của hai app này.</span></div>
+        <div><b>Bluetooth</b><span>Để đọc % pin AirPods khi kết nối.</span></div>
+      </div>
+      <p class="note-sm">Bật quyền Trợ năng: <span class="path">Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Trợ năng</span> (macOS 27: <span class="path">Điều khiển thiết bị và truy cập dữ liệu</span>) → bật công tắc RinNotch.</p>
+      <p>Không dùng tính năng nào thì không bao giờ bị hỏi quyền đó. Các bản cập nhật sau RinNotch tự cài, không phải làm lại.</p>
+    </div>
+  </section>
+
+  <section class="guide glass" id="meo-dung" aria-labelledby="t-tips">
+    <span class="kicker">Mẹo dùng</span>
+    <h2 id="t-tips">Mấy thao tác nên biết</h2>
+    <p>Lần đầu mở app, cửa sổ <b>Chào mừng</b> chỉ cách mở tai thỏ và có nút Xem mẹo dùng. Trong app cũng có sẵn phần này: bấm icon RinNotch trên thanh menu → <b>Mẹo dùng</b>, hoặc bấm nút <b>?</b> trên tai thỏ để xem đúng mục đang mở.</p>
+    <div class="tips">
+      <details open>
+        <summary><span aria-hidden="true">✨</span>Bắt đầu</summary>
+        <ul>
+          <li>Rê chuột lên tai thỏ để mở, rê ra ngoài là tự thu lại. Mac không có tai thỏ thì rê lên viên thuốc giữa thanh menu.</li>
+          <li>Kéo file thả lên tai thỏ là mở ngay Kệ file.</li>
+          <li>App đang toàn màn hình thì tai thỏ tự ẩn. Rê chuột lên giữa mép trên rồi dừng khoảng nửa giây là mở, kéo file lên đó là mở Kệ file. Tắt trong <span class="path">Cài đặt… → Khi app toàn màn hình</span>.</li>
+          <li>Mac không có tai thỏ: chọn kiểu Viên thuốc nổi hoặc Liền mép trên trong <span class="path">Cài đặt… → Nhiều màn hình</span>.</li>
+          <li>Muốn mở bằng phím thay vì rê chuột: <span class="path">icon RinNotch → Cài đặt… → Cách mở tai thỏ</span>.</li>
+          <li>Bấm nút bánh răng trên tai thỏ để mở Cài đặt, nút <b>?</b> để xem mẹo của mục đang mở.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">⌨️</span>Phím tắt</summary>
+        <div class="tbl">
+          <div><b>⌃⇧1 → ⌃⇧9</b><span>Mở thẳng Nhạc, Kệ file, Bộ nhớ tạm, Ghi chú, Hẹn giờ, Hệ thống, Công cụ, Dịch nhanh, Cửa sổ. Bấm lại để đóng.</span></div>
+          <div><b>⌃⇧0</b><span>Mở bảng lớn chứa hết Bộ nhớ tạm, Kệ file, Ghi chú, Dịch.</span></div>
+          <div><b>1 → 9</b><span>Tai thỏ đang mở thì bấm số để chuyển mục.</span></div>
+          <div><b>⌃ hai lần</b><span>Bật / tắt Copy liên tục.</span></div>
+          <div><b>⌥⌘N · Esc</b><span>Ẩn / hiện RinNotch · thu tai thỏ lại.</span></div>
+        </div>
+        <p class="note-sm">Đổi hoặc tắt từng phím trong Cài đặt. Bộ ⌃⇧ + số được chọn vì không trùng phím của Final Cut Pro, Finder và phím mặc định của macOS.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">📋</span>Bộ nhớ tạm</summary>
+        <ul>
+          <li>Bấm một thẻ là chép lại. Mở bằng <b>⌃⇧3</b> thì dùng mũi tên để chọn, <b>Enter</b> để chép.</li>
+          <li>Tìm không cần dấu, gõ <b>@link</b>, <b>@image</b>, <b>@color</b>, <b>@code</b>, <b>@file</b> hoặc <b>@tên-app</b> để lọc.</li>
+          <li>Chuột phải để Ghim, Đặt tên, sửa nhanh chữ (viết hoa, bỏ dấu, nối dòng, xoá dòng trùng…), Dịch.</li>
+          <li>Kéo khung ở chỗ trống bất kỳ (cả lề quanh hàng thẻ) hoặc <b>⌘A</b> để chọn nhiều thẻ, rồi Chép gộp, Ghim hay Xoá một lần.</li>
+          <li><b>Riêng tư</b>: kéo thẻ vào nút Riêng tư để cất, chuột phải nút đó để khoá ngay.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🗂️</span>Kệ file</summary>
+        <ul>
+          <li>Kéo file ra là <b>sao chép</b>. Giữ <b>⌘</b> rồi mới kéo là <b>chuyển file</b>, chuyển xong file tự rời kệ.</li>
+          <li>File trên kệ bị chuyển sang thư mục khác, bỏ vào Thùng rác hay bị xoá thì tự rời kệ, khỏi phải bấm Xoá kệ. Chỉ đổi tên (trên kệ hay trong Finder) thì kệ đổi theo tên mới. Tắt trong <span class="path">Cài đặt… → Kệ file</span>.</li>
+          <li>Bấm vòng tròn góc thẻ, kéo khung ở chỗ trống bất kỳ (lề trái, lề phải, dải chữ dưới cùng) hoặc <b>⌘A</b> để chọn nhiều file, rồi kéo cả nhóm ra cùng lúc.</li>
+          <li>Chuột phải: Đổi tên file, <b>Xử lý</b> (đổi định dạng ảnh, nén, thu nhỏ, xoá nền, gộp PDF, nén ZIP), AirDrop, Hiện trong Finder. File mới nằm cạnh file gốc, file gốc giữ nguyên.</li>
+          <li>RinNotch chỉ nhớ vị trí file, không sao chép thêm bản nào nên không tốn dung lượng.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🪟</span>Cửa sổ và công cụ</summary>
+        <ul>
+          <li>Mục Cửa sổ (<b>⌃⇧9</b>): bên trái chỉnh cửa sổ app đang dùng, bên phải xếp nhiều cửa sổ cùng lúc. <b>Thu nhỏ hết</b> cất mọi cửa sổ trên màn hình đang mở tai thỏ xuống Dock, chuột phải nút này để thu nhỏ trên mọi màn hình. Bấm <b>Trả lại</b> để về như cũ.</li>
+          <li>Dịch nhanh: bôi đen chữ rồi bấm <b>⌃⇧8</b>. Lần đầu cần bật quyền Trợ năng; chưa tải gói ngôn ngữ thì vào <span class="path">Cài đặt hệ thống → Chung → Ngôn ngữ &amp; Vùng → Ngôn ngữ dịch</span>.</li>
+          <li>Khoá bàn phím để lau: nhấn <b>Esc</b> 5 lần để mở sớm.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🎵</span>Nhạc, thông báo và hẹn giờ</summary>
+        <ul>
+          <li>Bấm vào thanh thời lượng để tua tới chỗ đó.</li>
+          <li>macOS chỉ chọn một app "Đang phát". App đó dừng mà Apple Music hoặc Spotify đang phát thì RinNotch tự chuyển qua.</li>
+          <li>Ghi chú: <b>Enter</b> xuống dòng, <b>⌘ Enter</b> lưu vào app Notes, thư mục RinNotch.</li>
+          <li>Rê chuột vào một ghi chú trong danh sách <b>Gần đây</b> rồi bấm <b>✕</b> (hoặc chuột phải) để xoá khỏi danh sách, lỡ tay thì bấm <b>Hoàn tác</b>. Ghi chú đã lưu tự rời danh sách sau 30 ngày, đổi 7 / 90 ngày hoặc tắt trong <span class="path">Cài đặt… → Ghi chú</span>.</li>
+          <li>Tai nghe, sạc, pin yếu, mất mạng, hết giờ đếm ngược đều thả xuống từ tai thỏ. Bật / tắt từng loại trong <span class="path">icon RinNotch → Cài đặt…</span></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="guide glass" aria-labelledby="t-safe">
+    <span class="kicker">An toàn</span>
+    <h2 id="t-safe">RinNotch có an toàn không?</h2>
+    <ul>
+      <li>RinNotch <b>không</b> chụp màn hình, <b>không</b> ghi lại bàn phím. Phím tắt đăng ký với macOS nên app chỉ biết khi đúng phím đó được bấm.</li>
+      <li>Quyền Trợ năng (nếu bạn cấp) chỉ dùng khi: Dịch nhanh đọc chữ đang bôi đen; khoá bàn phím để lau; Xếp cửa sổ đặt vị trí cửa sổ khi bạn bấm nút; Copy liên tục nghe phím ⌃ và ⌘C / ⌘V để dán lần lượt; tự ẩn khi toàn màn hình chỉ hỏi cửa sổ phía trước có đang toàn màn hình không, không đọc nội dung. Không lưu phím nào, không gửi đi đâu.</li>
+      <li>Mục Riêng tư được mã hoá, khoá đọc nằm trong chip bảo mật của Mac, chỉ mở được sau khi quét vân tay hoặc nhập mật khẩu máy.</li>
+      <li>Micro chỉ dùng để vẽ sóng âm lúc có app khác đang ghi âm. RinNotch <b>không lưu, không gửi</b> âm thanh đi đâu.</li>
+      <li>Bộ nhớ tạm, mục ghim và kệ file chỉ nằm trong máy bạn. Dịch nhanh dùng bộ dịch trên máy của macOS.</li>
+      <li>Kết nối mạng: hỏi GitHub có bản mới không và tải bản mới; tải ảnh bìa bài hát từ máy chủ ảnh của Spotify khi bạn nghe Spotify. Không gửi thông tin gì của bạn.</li>
+      <li>Phần đọc bài đang phát dùng cách cộng đồng tìm ra (chạy qua <span class="path">/usr/bin/perl</span> của macOS), vì từ macOS 15.4 Apple chặn app bên thứ ba đọc thẳng. Apple có thể chặn tiếp cách này ở bản macOS sau.</li>
+      <li>Mỗi bản cập nhật đều được ký số, RinNotch kiểm tra chữ ký trước khi cài, sai là không cài.</li>
+      <li>Mã nguồn công khai trên <a href="https://github.com/PhuocRin/RinNotch" target="_blank" rel="noopener">GitHub</a>, ai cũng xem được.</li>
+    </ul>
+    <p>Gặp lỗi thì bấm icon RinNotch trên thanh menu → <b>Báo lỗi…</b>, app điền sẵn thông tin máy và nhật ký để mình sửa nhanh hơn.</p>
+  </section>
+
+  <section class="guide glass" id="hoi-dap" aria-labelledby="t-faq">
+    <span class="kicker">Hỏi đáp</span>
+    <h2 id="t-faq">Câu hỏi hay gặp</h2>
+    <div class="tips">
+      <details open>
+        <summary><span aria-hidden="true">💻</span>Mac của mình không có tai thỏ thì sao?</summary>
+        <p>Vẫn dùng được. Màn hình không có tai thỏ (MacBook đời cũ, Mac mini, iMac, màn hình rời, iPad làm màn hình phụ) thì RinNotch hiện viên thuốc nhỏ giữa thanh menu, cỡ như Dynamic Island của MacBook Pro mới, hoặc kiểu Liền mép trên giống tai thỏ MacBook Air (chọn trong Cài đặt). Rê chuột vào dừng một chút là mở, đủ các mục như trên MacBook.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🔋</span>Chạy suốt ngày có tốn pin không?</summary>
+        <p>RinNotch chỉ làm việc khi có chuyện xảy ra (đổi bài, cắm sạc, copy…), mục Hệ thống chỉ đo khi các bạn mở nó. Muốn tự kiểm tra: mở <span class="path">Activity Monitor → Energy</span>, để máy yên vài phút, cột Energy Impact của RinNotch gần bằng 0.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🔑</span>Copy mật khẩu thì RinNotch có lưu lại không?</summary>
+        <p>Không. Mật khẩu copy từ trình quản lý mật khẩu được đánh dấu riêng và RinNotch bỏ qua. Các bạn cũng chọn được app nào không cho lưu trong Cài đặt, còn thứ cần giữ kín thì cất vào mục Riêng tư.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">⌨️</span>Phím tắt có đụng phím của app khác không?</summary>
+        <p>Bộ ⌃⇧ + số được chọn để không trùng phím của Final Cut Pro, Finder và phím mặc định của macOS. Trùng với app các bạn hay dùng thì đổi hoặc tắt từng phím trong Cài đặt.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🌏</span>RinNotch có tiếng Anh không?</summary>
+        <p>Có. Giao diện tự theo ngôn ngữ máy: máy tiếng Việt hiện tiếng Việt, máy ngôn ngữ khác hiện tiếng Anh. Không cần chỉnh gì.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">📝</span>Xoá ghi chú trên RinNotch có mất trong app Notes không?</summary>
+        <p>Không. Danh sách Gần đây chỉ là bản nhớ trong RinNotch: xoá ở đây không đụng tới app Notes, và xoá trong app Notes cũng không làm mất dòng ở đây. Ghi chú chưa lưu được vào Notes thì RinNotch không tự xoá, để các bạn khỏi mất chữ.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">🆕</span>Có bản mới thì sao?</summary>
+        <p>RinNotch tự kiểm tra mỗi ngày, có bản mới thì hiện cửa sổ hỏi, bấm Cập nhật ngay là xong. Gói cập nhật được ký số, sai chữ ký là không cài.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="fwcard glass" aria-labelledby="t-cf">
+    <div>
+      <span class="kicker">Ủng hộ</span>
+      <h3 id="t-cf">RinNotch miễn phí</h3>
+      <p>Thấy app có ích thì các bạn ủng hộ mình một ly cà phê để mình có thêm động lực làm tiếp. Không ủng hộ vẫn dùng đầy đủ, không khoá tính năng nào.</p>
+    </div>
+    <a class="btn btn-solid" href="../#cafe">☕ Mời Phước ly cà phê</a>
+  </section>
+
+  <footer>
+    <span>© 2026 Phước Rin · RinNotch miễn phí, công khai mã nguồn (PolyForm Shield 1.0.0; bản 1.6 trở về trước theo MIT). Tên RinNotch và logo thuộc Phước Rin. Không thuộc Apple.</span>
+    <a href="../ung-dung/">← Các app của mình</a>
+  </footer>
+</div>
+
+<script>
+/* Lấy bản mới nhất từ GitHub để nút Tải trỏ thẳng file .dmg. Lỗi thì giữ link trang phát hành. */
+(function(){
+  var btn = document.getElementById("dl"), ver = document.getElementById("ver");
+  fetch("https://api.github.com/repos/PhuocRin/RinNotch/releases/latest", {headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(function(rel){
+      var dmg = (rel.assets || []).filter(function(a){ return /\.dmg$/i.test(a.name); })[0];
+      if (!dmg || !/^https:\/\/github\.com\//.test(dmg.browser_download_url)) return;
+      btn.href = dmg.browser_download_url;
+      var v = String(rel.tag_name || "").replace(/^v/, "");
+      var mb = (dmg.size / 1048576).toFixed(1).replace(".", ",");
+      btn.textContent = "Tải RinNotch " + v + " cho Mac";
+      ver.textContent = "Bản " + v + " · " + mb + " MB · macOS 14 trở lên · Mac chip Apple và Intel · Miễn phí, công khai mã nguồn";
+    })
+    .catch(function(){});
+})();
+</script>
+<script>
+/* THỐNG KÊ: cùng Umami với trang chủ (không cookie). Đếm lượt tải RinNotch. */
+(function(){
+  var ID = "";
+  var s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.setAttribute("data-website-id", ID);
+  document.head.appendChild(s);
+  function track(name, data){ try { if (window.umami) window.umami.track(name, data); } catch(e){} }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("a") : null; if (!el) return;
+    if (el.id === "dl") track("Tải RinNotch", {ban: el.textContent});
+    else if (/github\.com\/PhuocRin\/RinNotch/.test(el.href)) track("RinNotch GitHub");
+    else if (el.id !== "cfnGo" && /#cafe$/.test(el.getAttribute("href") || "")) track("RinNotch → Cà phê");
+    else if (/youtube\.com\/watch/.test(el.href)) track("RinNotch → YouTube");
+  }, true);
+  /* Video YouTube: chỉ tải trình phát khi bấm, trang nhẹ và không gửi gì cho YouTube trước đó. */
+  document.querySelectorAll(".ytp").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-id") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = b.getAttribute("aria-label").replace(/^Phát video: /, "");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.width = 1280; f.height = 720;
+      b.replaceWith(f); f.focus && f.focus();
+      track("RinNotch video");
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vs=document.querySelectorAll('.chap video');
+  if(still||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}else v.pause()})},{threshold:.55});
+    vs.forEach(function(v){io.observe(v)});
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.chap').forEach(function(c){c.classList.add('rv');ro.observe(c)});
+  }
+  document.querySelectorAll('.reel.multi').forEach(function(r){
+    var t=r.querySelector('.track'),ss=t.children,ds=r.querySelectorAll('.dot');
+    function cur(){return Math.round(t.scrollLeft/t.clientWidth)}
+    function go(i){i=(i+ss.length)%ss.length;t.scrollTo({left:ss[i].offsetLeft-t.offsetLeft,behavior:still?'auto':'smooth'})}
+    function mark(){var i=cur();ds.forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-current',k===i?'true':'false')})}
+    ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
+    r.querySelector('.prev').addEventListener('click',function(){go(cur()-1)});
+    r.querySelector('.next').addEventListener('click',function(){go(cur()+1)});
+    var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(mark,80)},{passive:true});mark();
+    if(!still)[].forEach.call(ss,function(sl,k){var v=sl.querySelector('video');if(!v)return;v.loop=false;
+      v.addEventListener('ended',function(){go(k+1)})});
+  });
+})();
+</script>
+<div class="cfn glass" id="cfn" hidden role="status"><span>Thấy app có ích thì mời mình ly cà phê nha, không bắt buộc đâu.</span><a class="btn" href="../#cafe" id="cfnGo">☕ Mời cà phê</a><button type="button" class="x" id="cfnX" aria-label="Đóng">×</button></div>
+<script>
+/* Bấm Tải app xong (trang không chuyển đi) thì nhắc mời cà phê, mỗi người tối đa 1 lần/ngày */
+(function(){
+  var box = document.getElementById("cfn"), t;
+  function hide(){ box.classList.add("out"); setTimeout(function(){ box.hidden = true; box.classList.remove("out"); }, 300); }
+  function track(n, d){ try { if (window.umami) window.umami.track(n, d); } catch(e){} }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("a") : null; if (!el || el.id !== "dl") return;
+    var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    try { if (localStorage.getItem("prCafe") === k) return; localStorage.setItem("prCafe", k); } catch(x){ if (box.dataset.on) return; }
+    box.dataset.on = 1;
+    setTimeout(function(){ box.hidden = false; track("Nhắc cà phê hiện", {tu: "rinnotch"}); clearTimeout(t); t = setTimeout(hide, 12000); }, 900);
+  });
+  document.getElementById("cfnX").addEventListener("click", function(){ clearTimeout(t); hide(); });
+  document.getElementById("cfnGo").addEventListener("click", function(){ track("Nhắc cà phê → Cà phê", {tu: "rinnotch"}); });
+})();
+</script>
+</body>
+</html>
