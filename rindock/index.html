@@ -205,6 +205,16 @@ footer a{color:var(--muted)}
 .iab-card ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .iab-acts{display:flex;flex-wrap:wrap;gap:8px}
 .iab-acts .btn{flex:1 1 140px}
+/* nhắc mời cà phê sau khi bấm Tải app: không che nội dung, tự ẩn, tối đa 1 lần/ngày (chung khoá prCafe với trang chủ, firmware) */
+.cfn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:31;width:min(460px,calc(100% - 24px));box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:24px;font-size:14px;line-height:1.4;
+  transition:opacity .3s,transform .3s}
+.cfn[hidden]{display:none}
+.cfn.glass{background:var(--glass-solid);box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 44px -14px var(--shadow)}
+.cfn.out{opacity:0;transform:translate(-50%,12px)}
+.cfn .btn{min-height:44px;padding:0 14px;font-size:13.5px;color:var(--coffee-ink)}
+.cfn .x{appearance:none;border:0;background:transparent;color:var(--muted);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:420px){.cfn{grid-template-columns:minmax(0,1fr) auto;padding:10px 6px 10px 14px}.cfn .btn{grid-column:1;justify-self:start;grid-row:2}.cfn .x{grid-column:2;grid-row:1 / span 2}}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600}
 
 /* thanh menu: 6 mục, máy hẹp thì gọn lại (Hợp tác ẩn dưới 720px, "Mời cà phê" thành "Cà phê" dưới 520px) */
@@ -429,8 +439,26 @@ footer a{color:var(--muted)}
     var el = e.target.closest ? e.target.closest("a") : null; if (!el) return;
     if (el.id === "dl") track("Tải RinDock", {ban: el.textContent});
     else if (/github\.com\/PhuocRin\/RinDock/.test(el.href)) track("RinDock GitHub");
-    else if (/#cafe$/.test(el.getAttribute("href") || "")) track("RinDock → Cà phê");
+    else if (el.id !== "cfnGo" && /#cafe$/.test(el.getAttribute("href") || "")) track("RinDock → Cà phê");
   }, true);
+})();
+</script>
+<div class="cfn glass" id="cfn" hidden role="status"><span>Thấy app có ích thì mời mình ly cà phê nha, không bắt buộc đâu.</span><a class="btn" href="../#cafe" id="cfnGo">☕ Mời cà phê</a><button type="button" class="x" id="cfnX" aria-label="Đóng">×</button></div>
+<script>
+/* Bấm Tải app xong (trang không chuyển đi) thì nhắc mời cà phê, mỗi người tối đa 1 lần/ngày */
+(function(){
+  var box = document.getElementById("cfn"), t;
+  function hide(){ box.classList.add("out"); setTimeout(function(){ box.hidden = true; box.classList.remove("out"); }, 300); }
+  function track(n, d){ try { if (window.umami) window.umami.track(n, d); } catch(e){} }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("a") : null; if (!el || el.id !== "dl") return;
+    var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    try { if (localStorage.getItem("prCafe") === k) return; localStorage.setItem("prCafe", k); } catch(x){ if (box.dataset.on) return; }
+    box.dataset.on = 1;
+    setTimeout(function(){ box.hidden = false; track("Nhắc cà phê hiện", {tu: "rindock"}); clearTimeout(t); t = setTimeout(hide, 12000); }, 900);
+  });
+  document.getElementById("cfnX").addEventListener("click", function(){ clearTimeout(t); hide(); });
+  document.getElementById("cfnGo").addEventListener("click", function(){ track("Nhắc cà phê → Cà phê", {tu: "rindock"}); });
 })();
 </script>
 </body>
