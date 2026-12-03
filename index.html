@@ -526,7 +526,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
     </div>
   </nav>
-  <script src="/js/menu.js?v=1"></script>
+  <script src="/js/menu.js?v=2"></script>
 
   <header class="hero" id="top">
     <div>
@@ -1540,9 +1540,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   function markNav(a){ navLinks.forEach(function(x){ x.classList.toggle("on", x === a); }); navLens.set(a); if (a && window.RinMenu) RinMenu.center(a); }
   function lockTo(a){
     spyLock = true; markNav(a);
+    var h = a.getAttribute("href") || "", t = h.charAt(0) === "#" ? document.querySelector(h) : null;
+    goal = t ? {el: t, tries: 0} : null; userMoved = false;
     clearTimeout(idleTimer); idleTimer = setTimeout(release, 900);
   }
-  function release(){ spyLock = false; spy(); }
+  /* phần phía trên (video, ảnh) tải xong trong lúc trượt làm trang dài thêm, trang dừng hụt:
+     tới nơi thì kiểm lại, hụt thì trượt nốt (tối đa 3 lần) và vẫn giữ sáng mục vừa bấm.
+     Người xem tự cuộn thì thôi, để mục theo trang. */
+  var goal = null, userMoved = false;
+  function markUser(){ if (goal) userMoved = true; }
+  window.addEventListener("touchstart", function(e){ if (!(e.target.closest && e.target.closest(".nav"))) markUser(); }, {passive:true});
+  window.addEventListener("wheel", markUser, {passive:true});
+  window.addEventListener("keydown", function(e){ if (/^(Arrow|Page|Home|End| )/.test(e.key)) markUser(); });
+  function release(){
+    if (goal && !userMoved){
+      var want = parseFloat(getComputedStyle(goal.el).scrollMarginTop) || 0;
+      var off = goal.el.getBoundingClientRect().top - want;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (Math.abs(off) > 6 && !(off > 0 && atEnd) && goal.tries < 3){
+        goal.tries++;
+        goal.el.scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+        clearTimeout(idleTimer); idleTimer = setTimeout(release, 600);
+        return;
+      }
+    }
+    goal = null; spyLock = false; spy();
+  }
   var navLens = Lens(navBox, "a.lnk", function(a){
     lockTo(a);
     var h = a.getAttribute("href") || "";
@@ -1557,7 +1580,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   var spyIds = ["hinh-nen","cafe","video","do-dung","hop-tac"];
   function spy(){
     if (spyLock) return;
-    var line = navBox.getBoundingClientRect().bottom + 48, active = null;
+    /* vạch xét mục: dưới thanh menu 48px, nhưng không cao hơn 30% màn hình, để trang lệch vài chục px (ảnh, video tải xong) không làm sáng nhầm mục trước */
+    var line = Math.max(navBox.getBoundingClientRect().bottom + 48, window.innerHeight * 0.3), active = null;
     spyIds.forEach(function(id){ var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) active = id; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = spyIds[spyIds.length - 1];
     var link = null; navLinks.forEach(function(x){ if (active && x.getAttribute("href") === "#" + active) link = x; });
@@ -1566,7 +1590,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   }
   var spyRaf = 0;
   window.addEventListener("scroll", function(){
-    if (spyLock){ clearTimeout(idleTimer); idleTimer = setTimeout(release, 160); return; }
+    /* Safari trượt mượt có khoảng nghỉ ~200ms giữa các nhịp: chờ 350ms không cuộn mới coi là dừng */
+    if (spyLock){ clearTimeout(idleTimer); idleTimer = setTimeout(release, 350); return; }
     if (!spyRaf) spyRaf = requestAnimationFrame(function(){ spyRaf = 0; spy(); });
   }, {passive:true});
   spy();
