@@ -21,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="/css/menu.css?v=1">
 <link rel="stylesheet" href="/css/noel.css?v=3">
 <script src="/js/noel.js?v=3"></script>
 <title>Phước Rin · Review iPhone, iPad, Mac, iOS, macOS · Hình nền 4K, firmware, app Mac</title>
@@ -100,19 +101,6 @@ section,#top{scroll-margin-top:96px;scroll-margin-top:calc(env(safe-area-inset-t
 .page>*,.hero>*,.collab>*,.head>*{min-width:0}
 
 /* nav */
-.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;justify-content:center}
-.nav .glass{display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;max-width:100%}
-.brand{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.orb{width:26px;height:26px;border-radius:50%;flex:none;background:url(img/logo-96.png) center/cover no-repeat;box-shadow:0 4px 14px -4px rgba(90,140,255,.7)}
-.nav a.lnk{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 13px;border-radius:999px;white-space:nowrap;opacity:.82;transition:background .2s,opacity .2s}
-.nav a.lnk:hover{opacity:1}
-.nav a.lnk.on{opacity:1}
-.lnk-cf{opacity:1!important}
-.nav .glass{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.nav a.lnk,.nav .brand{position:relative;z-index:1;-webkit-user-drag:none}
-@media (max-width:440px){.nav .lnk-hide{display:none}}
-@media (max-width:520px){.brand span:not(.orb){display:none}.brand{padding:6px}.nav a.lnk{font-size:13px;padding:8px 8px}}
-@media (max-width:390px){.nav .glass{gap:0;padding:5px}.nav a.lnk{font-size:12.5px;padding:7px 6px}.orb{width:22px;height:22px}}
 
 /* hero */
 .hero{display:grid;gap:40px;align-items:center;padding-top:clamp(20px,6vw,64px)}
@@ -310,7 +298,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .btn-solid{background:linear-gradient(135deg,rgba(64,132,255,.9),rgba(138,98,255,.88));color:#fff;
   box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(20,10,80,.3),0 14px 32px -12px rgba(90,100,255,.75)}
 .btn-glass{color:var(--ink)}
-.nav a.lnk-cf{color:var(--coffee-ink);font-weight:600}
 /* sliding glass lens (nav + segmented controls) */
 .seg{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .seg button{position:relative;z-index:1}
@@ -414,8 +401,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .lens.drag::after,.lens.drag .lens-inner{opacity:1}
 .lens.drag .lens-inner{transition:opacity .12s}
 .lens.drag .lens-fringe{opacity:.7}
-.nav a.lnk.on{color:var(--accent)}
-.nav a.lnk-cf.on{color:var(--coffee-ink)}
 .seg>button[aria-selected="true"],.seg>button[aria-pressed="true"]{color:var(--accent)}
 /* creator pill + portrait */
 .me{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:999px;width:fit-content;max-width:100%}
@@ -468,21 +453,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .coffee p.cf-note+p.cf-note{margin-top:4px}
 .aib{position:absolute;right:8px;top:8px;z-index:1;font:600 10.5px var(--f-body);color:#fff;padding:3px 8px;border-radius:999px;background:rgba(20,24,34,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 /* vùng chạm tối thiểu 44px cho nút trên điện thoại (chỉ nới chiều cao, không đổi kiểu) */
-.nav a.lnk,.nav .brand{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
 .seg button,.soc,.gl,.chip-b,.pp{min-height:44px;box-sizing:border-box}
 /* thẻ đồ dùng trên máy hẹp: nút Shopee không lố ra ngoài thẻ */
 @media (max-width:400px){.gear-links .gl{min-width:0;white-space:normal;text-align:center;line-height:1.25;padding:8px 8px;font-size:12.5px}}
 .seg button{display:inline-flex;align-items:center;justify-content:center}
 
-/* thanh menu: 6 mục, máy hẹp thì gọn lại (Hợp tác ẩn dưới 720px, "Mời cà phê" thành "Cà phê" dưới 520px) */
-.lnk-cf .ts{display:none}
-@media (max-width:820px){.nav a.lnk-hide{display:none}}
-@media (max-width:720px){.brand span:not(.orb){display:none}.brand{padding:6px}}
-@media (max-width:640px){.lnk-cf .tl{display:none}.lnk-cf .ts{display:inline}.nav .glass{gap:0;padding:5px}.nav a.lnk{font-size:13px;padding:0 7px}.brand{padding:4px}}
-@media (max-width:400px){.nav a.lnk{font-size:12.5px;padding:0 5px}.orb{width:22px;height:22px}}
-@media (max-width:350px){.nav a.lnk{font-size:12px;padding:0 4px}.nav a.lnk-vid{display:none}}
-/* thanh menu chật trên điện thoại: ẩn "Đồ dùng" (mục này vẫn nằm trên trang khi cuộn) */
-@media (max-width:520px){.nav a.lnk-gear{display:none}}
 /* thẻ App Mac của mình */
 .applist{display:grid;gap:10px;margin-top:14px}
 .applist a{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:20px;background:var(--lg-fill);box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 -1px 2px var(--lg-lo);color:var(--ink);text-decoration:none;min-height:44px}
@@ -491,8 +466,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .applist b{font-size:16px}
 .applist small{font-size:13.5px;color:var(--muted);line-height:1.4}
 @media (hover:hover){.applist a:hover{background:var(--seg-on)}}
-/* "Ứng dụng" dài hơn "RinDock": gọn thêm ở máy rất hẹp */
-@media (max-width:380px){.nav a.lnk{font-size:12px;padding:0 4px}}
 @media (max-width:360px){.me>span{min-width:0}.me small{font-size:11px;letter-spacing:0}}
 
 /* Spatial Scene: nhãn trên thẻ + lớp chủ thể đè lên đồng hồ trong trình xem */
@@ -541,15 +514,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <nav class="nav" aria-label="Mục chính">
     <div class="glass">
       <a class="brand" href="#top"><span class="orb" aria-hidden="true"></span><span>Phước Rin</span></a>
-      <a class="lnk" href="#hinh-nen">Hình nền</a>
-      <a class="lnk lnk-cf" href="#cafe" aria-label="Mời Phước ly cà phê"><span aria-hidden="true">☕</span><span class="t"> <span class="tl">Mời cà phê</span><span class="ts">Cà phê</span></span></a>
-      <a class="lnk lnk-vid" href="#video">Video</a>
-      <a class="lnk lnk-gear" href="#do-dung">Đồ dùng</a>
-      <a class="lnk lnk-fw" href="firmware/">Firmware</a>
-      <a class="lnk lnk-rd" href="ung-dung/">Ứng dụng</a>
-      <a class="lnk lnk-hide" href="#hop-tac">Hợp tác</a>
+      <div class="nsc">
+        <a class="lnk" href="#hinh-nen">Hình nền</a>
+        <a class="lnk lnk-cf" href="#cafe" aria-label="Mời Phước ly cà phê"><span aria-hidden="true">☕</span><span class="t"> <span class="tl">Mời cà phê</span><span class="ts">Cà phê</span></span></a>
+        <a class="lnk" href="#video">Video</a>
+        <a class="lnk" href="firmware/">Firmware</a>
+        <a class="lnk" href="phimtat/">Phím tắt</a>
+        <a class="lnk" href="ung-dung/">Ứng dụng</a>
+        <a class="lnk" href="#do-dung">Đồ dùng</a>
+        <a class="lnk" href="#hop-tac">Hợp tác</a>
+      </div>
     </div>
   </nav>
+  <script src="/js/menu.js?v=1"></script>
 
   <header class="hero" id="top">
     <div>
@@ -1556,11 +1533,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
   /* nav lens + scroll spy. One source drives the lens at a time:
      a tap or drag owns it until the page stops scrolling, then the spy takes over again. */
-  var navBox = document.querySelector(".nav .glass");
+  var navBox = document.querySelector(".nav .nsc");
   navBox.querySelectorAll("a").forEach(function(a){ a.setAttribute("draggable","false"); });
   var navLinks = Array.prototype.slice.call(navBox.querySelectorAll(":scope > a.lnk"));
   var spyLock = false, idleTimer = 0;
-  function markNav(a){ navLinks.forEach(function(x){ x.classList.toggle("on", x === a); }); navLens.set(a); }
+  function markNav(a){ navLinks.forEach(function(x){ x.classList.toggle("on", x === a); }); navLens.set(a); if (a && window.RinMenu) RinMenu.center(a); }
   function lockTo(a){
     spyLock = true; markNav(a);
     clearTimeout(idleTimer); idleTimer = setTimeout(release, 900);
