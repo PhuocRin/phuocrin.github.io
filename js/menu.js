@@ -13,16 +13,18 @@
   function edges(){ var m = max(); sc.classList.toggle("fl", sc.scrollLeft > 2); sc.classList.toggle("fr", m > 2 && sc.scrollLeft < m - 2); }
   function target(el){ return Math.max(0, Math.min(max(), Math.round(el.offsetLeft - (sc.clientWidth - el.offsetWidth) / 2))); }
   function inView(el){ var l = el.offsetLeft, r = l + el.offsetWidth; return l >= sc.scrollLeft + 20 && r <= sc.scrollLeft + sc.clientWidth - 28; }
+  var anim = null; /* đích của lần lướt đang chạy */
   function go(left, smooth){
-    if (Math.abs(left - sc.scrollLeft) < 2) return;
-    if (smooth && !RM){ try { sc.scrollTo({left: left, behavior: "smooth"}); return; } catch(e){} }
-    sc.scrollLeft = left;
+    if (Math.abs(left - sc.scrollLeft) < 2){ if (anim !== null){ anim = null; sc.scrollLeft = left; } return; }
+    if (smooth && !RM){ try { anim = left; sc.scrollTo({left: left, behavior: "smooth"}); return; } catch(e){} }
+    anim = null; sc.scrollLeft = left;
   }
   /* đưa mục vào giữa; không giành thanh khi người xem đang vuốt nó */
   function center(el, smooth, force){
     if (!el || el.offsetParent === null || max() < 2) return;
     if (touching || Date.now() - userAt < 1500) return;
-    if (!force && inView(el)) return;
+    /* mục đã nằm trong thanh: thôi, nhưng nếu thanh đang lướt về mục khác (vừa sáng nhầm) thì dừng lại ở mục này */
+    if (!force && inView(el)){ if (anim !== null && Math.abs(anim - sc.scrollLeft) > 2) go(target(el), smooth); return; }
     go(target(el), smooth);
   }
 
@@ -32,7 +34,11 @@
   window.addEventListener("pointerup", function(){ if (touching){ touching = false; if (swiped) userAt = Date.now(); } }, {passive:true});
   window.addEventListener("pointercancel", function(){ if (touching){ touching = false; userAt = Date.now(); } }, {passive:true});
   sc.addEventListener("wheel", function(){ touched = true; userAt = Date.now(); }, {passive:true});
-  sc.addEventListener("scroll", function(){ if (touching){ swiped = true; userAt = Date.now(); } edges(); }, {passive:true});
+  sc.addEventListener("scroll", function(){
+    if (touching){ swiped = true; userAt = Date.now(); anim = null; }
+    if (anim !== null && Math.abs(anim - sc.scrollLeft) < 2) anim = null;
+    edges();
+  }, {passive:true});
 
   var cur = sc.querySelector('[aria-current="page"]');
   var saved = null;

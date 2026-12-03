@@ -357,7 +357,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
   </nav>
-  <script src="/js/menu.js?v=1"></script>
+  <script src="/js/menu.js?v=2"></script>
 
   <header class="app">
     <img class="app-ic" src="../img/rinkeys-icon.png" srcset="../img/rinkeys-icon.png 1x, ../img/rinkeys-icon@2x.png 2x" width="168" height="168" alt="Icon RinKeys">
@@ -531,7 +531,7 @@ footer a{color:var(--muted)}
 /* THỐNG KÊ: cùng Umami với trang chủ (không cookie). Đếm lượt tải RinKeys. */
 (function(){
   var ID = "";
-  var s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.setAttribute("data-website-id", ID);
+  return; var s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.setAttribute("data-website-id", ID);
   document.head.appendChild(s);
   function track(name, data){ try { if (window.umami) window.umami.track(name, data); } catch(e){} }
   document.addEventListener("click", function(e){

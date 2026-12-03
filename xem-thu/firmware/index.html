@@ -245,7 +245,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
   </nav>
-  <script src="/js/menu.js?v=1"></script>
+  <script src="/js/menu.js?v=2"></script>
 
   <header class="top">
     <span class="kicker">Firmware</span>
@@ -600,7 +600,7 @@ footer a{color:var(--muted)}
 (function(){
   var ID = "";
   if (!ID) return;
-  var s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.setAttribute("data-website-id", ID);
+  return; var s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.setAttribute("data-website-id", ID);
   document.head.appendChild(s);
   function track(name, data){ try { if (window.umami) window.umami.track(name, data); } catch(e){} }
   function dev(){ var o = (document.getElementById("dev") || {}).selectedOptions; return o && o[0] ? o[0].textContent : ""; }
