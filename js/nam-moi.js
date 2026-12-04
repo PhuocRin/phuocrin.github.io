@@ -28,7 +28,7 @@
     return "Còn " + pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) + " nữa là sang";
   }
   function bar() {
-    var m = document.querySelectorAll('meta[name="theme-color"]'), c = kieu === "a" ? ["#060816", "#eef0f8"] : ["#0e0b07", "#f7f2e8"];
+    var m = document.querySelectorAll('meta[name="theme-color"]'), c = kieu === "a" ? ["#060816", "#f8f2e6"] : ["#0e0b07", "#f7f2e8"];
     for (var i = 0; i < m.length; i++) m[i].setAttribute("content", /dark/.test(m[i].getAttribute("media") || "") ? c[0] : c[1]);
   }
   /* Sao kim tuyến treo hai bên iPhone đầu trang chủ */
@@ -71,7 +71,7 @@
     if (hero && st) {
       /* Bảng chào năm mới ở khoảng trống đầu trang chủ */
       var bn = document.createElement("div"); bn.className = "nm-bang"; bn.setAttribute("aria-hidden", "true");
-      bn.innerHTML = '<span class="nm-bd">' + sao("nmB1", MAU.v[0], MAU.v[1], 26) + '</span><span class="nm-bt"><small></small><b>' + Y + '</b></span><span class="nm-bd nm-bd-r">' + sao("nmB2", MAU.b[0], MAU.b[1], 40) + '</span>';
+      bn.innerHTML = '<span class="nm-bd">' + sao("nmB1", MAU.v[0], MAU.v[1], 26) + '</span><span class="nm-bt"><small></small><b>' + Y + '</b>' + (kieu === "a" ? '<i class="nm-day"></i>' : '') + '</span><span class="nm-bd nm-bd-r">' + sao("nmB2", MAU.b[0], MAU.b[1], 40) + '</span>';
       var sm = bn.querySelector("small");
       (function tick() { sm.textContent = loi(); if (GIAO - now() > 0 && GIAO - now() < 864e5) setTimeout(tick, 1000 - now() % 1000); })();
       hero.insertBefore(bn, hero.firstChild);
@@ -86,6 +86,83 @@
       }
     }
     if (kieu === "b" && !calm) sparkles();
+    if (kieu === "a") { if (!calm) kimtuyen(); chum(); }
+  }
+  /* Chùm sao kim tuyến nhỏ ở góc mọi nút, ô kính, ô hình nền (vàng, bạc xen kẽ). Chừa thanh menu, trình xem hình nền,
+     bảng Xem tất cả, nút có thanh %, phần tử có overflow khác visible, phần tử quá nhỏ; mục Đồ dùng chỉ cài ở thẻ. */
+  function chum() {
+    var SEL = ".btn, .glass, .wp", dem = 0;
+    function want(el) {
+      if (el.closest(".nav, .viewer, .sheet, .vdl, .lens, .lens-inner, .me, .xt, .nm-nhanh")) return false;
+      if (el.classList.contains("btn") && el.closest("#do-dung")) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.overflow !== "visible" && cs.overflowY !== "visible") return false;
+      return el.offsetWidth >= 60;
+    }
+    function gan(el) {
+      if (el._nm) { if (el._nm.parentNode !== el) el.appendChild(el._nm); return; }
+      if (!want(el)) return;
+      var c = document.createElement("i"); c.setAttribute("aria-hidden", "true");
+      c.className = "nm-nhanh" + (dem++ % 2 ? " bac" : "") + (el.offsetWidth > 420 ? " lon" : "");
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      el._nm = c; el.appendChild(c);
+    }
+    function quet(r) {
+      if (r.nodeType !== 1 || r.classList.contains("nm-nhanh")) return;
+      if (r.matches(SEL)) gan(r);
+      var l = r.querySelectorAll(SEL); for (var i = 0; i < l.length; i++) gan(l[i]);
+    }
+    quet(document.body);
+    if (!window.MutationObserver) return;
+    var q = [], raf = 0;
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i]; if (m.target.nodeType === 1 && m.target._nm) q.push(m.target);
+        for (var j = 0; j < m.addedNodes.length; j++) q.push(m.addedNodes[j]);
+      }
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; var l = q; q = []; for (var k = 0; k < l.length; k++) if (l[k].isConnected) quet(l[k]); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  /* Kim tuyến rơi thưa (dải vàng, bạc, hồng và sao nhỏ), nằm sau nội dung */
+  function kimtuyen() {
+    var cv = document.createElement("canvas"); cv.className = "nm-kt"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d"); if (!ctx) return;
+    function dai(c0, c1) { var s = document.createElement("canvas"); s.width = 12; s.height = 36; var x = s.getContext("2d"), g = x.createLinearGradient(0, 0, 12, 36);
+      g.addColorStop(0, c0); g.addColorStop(.5, "#fff"); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(1, 1, 10, 34); return s; }
+    function sao(c0) { var s = document.createElement("canvas"); s.width = s.height = 32; var x = s.getContext("2d");
+      x.fillStyle = c0; x.beginPath(); x.moveTo(16, 1); x.quadraticCurveTo(16, 16, 31, 16); x.quadraticCurveTo(16, 16, 16, 31); x.quadraticCurveTo(16, 16, 1, 16); x.quadraticCurveTo(16, 16, 16, 1); x.fill(); return s; }
+    var IMG = [dai("#f2c94c", "#b8860b"), dai("#dfe5f5", "#8e9ac4"), dai("#ffb3a0", "#d9776a"), sao("#f2c037"), dai("#f2c94c", "#c28f1a")];
+    var W = 0, H = 0, R = 1, ps = [], run = true, last = 0;
+    function make(y) { var r = Math.random(), im = IMG[Math.random() * IMG.length | 0];
+      return { x: Math.random() * W, y: y == null ? Math.random() * H : y, s: im.width === 32 ? 9 + r * 5 : 4 + r * 2.5, v: 30 + r * 34, w: Math.random() * 6.28,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * 4, fl: Math.random() * 6.28, img: im, a: .6 + Math.random() * .35 }; }
+    function size() {
+      R = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * R); cv.height = Math.round(H * R);
+      var n = Math.min(24, Math.max(10, Math.round(W * H / 38000)));
+      while (ps.length < n) ps.push(make()); ps.length = n;
+    }
+    function frame(t) {
+      if (!run) return;
+      requestAnimationFrame(frame);
+      var dt = last ? Math.min((t - last) / 1000, .05) : .016; last = t;
+      ctx.setTransform(R, 0, 0, R, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (root.style.overflow === "hidden") return;
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        p.y += p.v * dt; p.w += dt * 1.3; p.x += Math.sin(p.w) * 18 * dt; p.rot += p.vr * dt; p.fl += dt * 3;
+        if (p.y > H + 20) { ps[i] = make(-20); continue; }
+        var sx = Math.cos(p.fl), h = p.img.width === 32 ? p.s : p.s * 3;
+        ctx.setTransform(R * Math.cos(p.rot) * sx, R * Math.sin(p.rot) * sx, -R * Math.sin(p.rot), R * Math.cos(p.rot), R * p.x, R * p.y);
+        ctx.globalAlpha = p.a * (.45 + .55 * Math.abs(sx));
+        ctx.drawImage(p.img, -p.s / 2, -h / 2, p.s, h);
+      }
+      ctx.globalAlpha = 1;
+    }
+    size(); addEventListener("resize", size);
+    document.addEventListener("visibilitychange", function () { run = !document.hidden; last = 0; if (run) requestAnimationFrame(frame); });
+    requestAnimationFrame(frame);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decor); else decor();
 
@@ -121,7 +198,7 @@
       if (!seen || document.hidden || root.style.overflow === "hidden") { last = 0; return; }
       raf = requestAnimationFrame(frame);
       var dt = last ? Math.min((t - last) / 1000, .05) : .016; last = t;
-      next -= dt * 1000; if (next <= 0) { burst(); next = 1100 + Math.random() * 1200; }
+      next -= dt * 1000; if (next <= 0) { burst(); next = (GIAO - now() < 864e5 && now() - GIAO < 864e5 ? 650 : 1100) + Math.random() * 1200; /* đêm 31/12 và ngày 1/1 nổ dày hơn */ }
       ctx.clearRect(0, 0, W, H);
       var dk = dark(); ctx.globalCompositeOperation = dk ? "lighter" : "source-over";
       for (var i = parts.length - 1; i >= 0; i--) {
