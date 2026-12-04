@@ -5,6 +5,7 @@
   var d = new Date(), md = ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   var q = /[?&]noel=([01])/.exec(location.search);
   var on = q ? q[1] === "1" : (md >= TU && md <= DEN);
+  if (/[?&]tet=(1|\d\d-\d\d)/.test(location.search)) on = false; /* đang xem thử giao diện Tết */
   if (!on) return;
   var root = document.documentElement;
   root.classList.add("noel");
