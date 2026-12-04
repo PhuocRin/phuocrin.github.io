@@ -3,7 +3,7 @@
 <head>
 <base href="/">
 <meta name="robots" content="noindex, nofollow">
-<script>if(!/[?&]giaodien=/.test(location.search))history.replaceState(null,"","?giaodien=duong&kieu=a&ngay=2026-12-28"+location.hash)</script>
+<script>if(!/[?&]giaodien=/.test(location.search))history.replaceState(null,"","?giaodien=duong&kieu=a&ngay=2026-12-28"+location.hash);window.XT_Q=location.search</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Phước Rin review iPhone, iPad, Mac, iOS, iPadOS, macOS bằng trải nghiệm và số đo thật. Hình nền 4K, firmware IPSW và app Mac miễn phí: RinKeys, RinNotch, RinDock.">
@@ -2037,7 +2037,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="xt" id="xt"><div class="r r0" id="xt0"></div><div class="r" id="xt1"></div><div class="r" id="xt2"></div></div>
 <script>
 (function(){
-  var P=new URLSearchParams(location.search), g=P.get("giaodien")||"duong", k=P.get("kieu")||"a", n=P.get("ngay")||"";
+  var P=new URLSearchParams(window.XT_Q||location.search), g=P.get("giaodien")||"duong", k=P.get("kieu")||"a", n=P.get("ngay")||"";
   var path=location.pathname.indexOf("/firmware/")>=0?"firmware":"chu";
   var D0={duong:"2026-12-28",am:"2027-01-04",noel:"2026-12-20"};
   function url(o){var q=new URLSearchParams();q.set("giaodien",o.g);if(o.g==="duong"||o.g==="am")q.set("kieu",o.k);if(o.n||D0[o.g])q.set("ngay",o.n&&o.g===g?o.n:D0[o.g]||"");
