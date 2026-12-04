@@ -162,6 +162,41 @@
       }
     }
     if (kieu === "a" && !calm) petals();
+    if (kieu === "a") nhanh();
+  }
+  /* Nhành mai / đào nhỏ ở góc mọi nút, ô kính và ô hình nền. Chừa thanh menu, trình xem hình nền, bảng Xem tất cả,
+     nút có thanh % và phần tử có overflow khác visible (sẽ cắt mất hoa), phần tử quá nhỏ. */
+  function nhanh() {
+    var SEL = ".btn, .glass, .wp", dem = 0;
+    function want(el) {
+      if (el.closest(".nav, .viewer, .sheet, .vdl, .lens, .lens-inner, .me, .xt, .tet-nhanh")) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.overflow !== "visible" && cs.overflowY !== "visible") return false;
+      return el.offsetWidth >= 60;
+    }
+    function gan(el) {
+      if (el._tn) { if (el._tn.parentNode !== el) el.appendChild(el._tn); return; }
+      if (!want(el)) return;
+      var c = document.createElement("i"); c.setAttribute("aria-hidden", "true");
+      c.className = "tet-nhanh" + (dem++ % 2 ? " dao" : "") + (el.offsetWidth > 420 ? " lon" : "") + (el.id === "cafe" ? " trai" : ""); /* thẻ cà phê: cài bên trái, chừa góc phải cho bao lì xì */
+      if (getComputedStyle(el).position === "static") el.style.position = "relative"; /* để nhành hoa bám đúng góc nút */
+      el._tn = c; el.appendChild(c);
+    }
+    function quet(r) {
+      if (r.nodeType !== 1 || r.classList.contains("tet-nhanh")) return;
+      if (r.matches(SEL)) gan(r);
+      var l = r.querySelectorAll(SEL); for (var i = 0; i < l.length; i++) gan(l[i]);
+    }
+    quet(document.body);
+    if (!window.MutationObserver) return;
+    var q = [], raf = 0;
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i]; if (m.target.nodeType === 1 && m.target._tn) q.push(m.target);
+        for (var j = 0; j < m.addedNodes.length; j++) q.push(m.addedNodes[j]);
+      }
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; var l = q; q = []; for (var k = 0; k < l.length; k++) if (l[k].isConnected) quet(l[k]); });
+    }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decor); else decor();
 
