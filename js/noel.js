@@ -1,14 +1,7 @@
-/* Giao diện Noel: tự bật trong khoảng TU → DEN theo giờ Việt Nam, ngoài khoảng đó web giữ giao diện thường.
-   Ba giao diện theo mùa nối liền nhau, cùng một cách bật: Noel (file này) → Tết Dương lịch (js/nam-moi.js) → Tết Nguyên Đán (js/tet.js).
-   Xem thử: ?giaodien=noel | duong | am | thuong, giả như đang ở một ngày: ?ngay=2026-12-31. Link cũ ?noel=1 / ?noel=0 vẫn chạy.
-   Tắt gấp: đổi TAT thành true (link xem thử ?giaodien=noel vẫn hiện). Đổi ngày: sửa TU, DEN (tháng-ngày). */
+/* Giao diện Noel. Lịch, công tắc tắt gấp và link xem thử nằm ở js/mua.js; file này chỉ được tải khi mua.js chọn Noel. */
 (function () {
-  var TAT = false;
-  var TU = "11-20", DEN = "12-27";
-  var P = location.search, G = (/[?&]giaodien=([a-z]+)/.exec(P) || [])[1];
-  var NGAY = (/[?&]ngay=(\d{4}-\d\d-\d\d)/.exec(P) || [])[1] || new Date(Date.now() + 252e5).toISOString().slice(0, 10); /* giờ VN = UTC+7 */
-  var md = NGAY.slice(5), q = /[?&]noel=([01])/.exec(P);
-  var on = G ? G === "noel" : q ? q[1] === "1" : !TAT && md >= TU && md <= DEN;
+  var M = window.RinMua;
+  var on = !!M && M.ten === "noel";
   if (!on) return;
   var root = document.documentElement;
   root.classList.add("noel");

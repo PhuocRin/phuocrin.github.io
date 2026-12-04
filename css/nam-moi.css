@@ -1,23 +1,16 @@
 /* Giao diện Tết Dương lịch. Mọi quy tắc nằm dưới html.nam-moi (do js/nam-moi.js bật theo ngày), ngoài mùa không ảnh hưởng gì.
-   Hướng A (nm-a) "Đêm giao thừa": xanh đêm + vàng, pháo hoa thưa quanh iPhone đầu trang.
-   Hướng B (nm-b) "Champagne": vàng champagne + bạc, vài ngôi sao kim tuyến nhấp nháy. Không đổi bố cục. */
+   Hướng đã chốt (class nm-a): Sáng nền champagne, Tối xanh đêm; "2027" bóng bay vàng đếm ngược, dây kim tuyến, sao treo,
+   pháo hoa thưa quanh iPhone, kim tuyến rơi, chùm sao cài góc nút và ô. Không đổi bố cục.
 
 /* ---------- Màu ---------- */
 :root.nm-a{--bg:#f8f2e6;--accent:#2c3a9c;--aura-1:#f3cf86;--aura-2:#d9c7ff;--aura-3:#ffc9b0;--aura-4:#b9c8ff;
   --nm-em:linear-gradient(95deg,#1d2b8f 0%,#5a48d6 45%,#c98a00 100%);--nm-gold:#9a6a00;
   --nm-btn:linear-gradient(135deg,#2c3a9c,#141c5a);--nm-btn-fg:#fff}
-:root.nm-b{--bg:#f7f2e8;--accent:#8a5a00;--aura-1:#f3d6a0;--aura-2:#eae2d2;--aura-3:#f4c8b6;--aura-4:#dcd6ec;
-  --nm-em:linear-gradient(95deg,#8a5a00 0%,#c08a1e 50%,#7a5a2a 100%);--nm-gold:#8a5a00;
-  --nm-btn:linear-gradient(135deg,#e9c46a,#c18f28);--nm-btn-fg:#231702}
 @media (prefers-color-scheme:dark){
   :root.nm-a:not([data-theme="light"]){--bg:#060816;--accent:#ffd76a;--aura-1:#1b2a8a;--aura-2:#6a4a00;--aura-3:#3b1f7a;--aura-4:#0f3a6e;
-    --nm-em:linear-gradient(95deg,#fff3c4 0%,#ffd15a 50%,#c9d4ff 100%);--nm-gold:#ffd76a;--nm-btn:linear-gradient(135deg,#ffd76a,#d9a21e);--nm-btn-fg:#14110a}
-  :root.nm-b:not([data-theme="light"]){--bg:#0e0b07;--accent:#f0cf7c;--aura-1:#6b4e12;--aura-2:#3a3326;--aura-3:#6e3b2c;--aura-4:#2c2a40;
-    --nm-em:linear-gradient(95deg,#fff1c8 0%,#e9c46a 55%,#c99a3a 100%);--nm-gold:#f0cf7c}}
+    --nm-em:linear-gradient(95deg,#fff3c4 0%,#ffd15a 50%,#c9d4ff 100%);--nm-gold:#ffd76a;--nm-btn:linear-gradient(135deg,#ffd76a,#d9a21e);--nm-btn-fg:#14110a}}
 :root.nm-a[data-theme="dark"]{--bg:#060816;--accent:#ffd76a;--aura-1:#1b2a8a;--aura-2:#6a4a00;--aura-3:#3b1f7a;--aura-4:#0f3a6e;
   --nm-em:linear-gradient(95deg,#fff3c4 0%,#ffd15a 50%,#c9d4ff 100%);--nm-gold:#ffd76a;--nm-btn:linear-gradient(135deg,#ffd76a,#d9a21e);--nm-btn-fg:#14110a}
-:root.nm-b[data-theme="dark"]{--bg:#0e0b07;--accent:#f0cf7c;--aura-1:#6b4e12;--aura-2:#3a3326;--aura-3:#6e3b2c;--aura-4:#2c2a40;
-  --nm-em:linear-gradient(95deg,#fff1c8 0%,#e9c46a 55%,#c99a3a 100%);--nm-gold:#f0cf7c}
 
 .nam-moi h1 em{background:var(--nm-em);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nam-moi .btn-solid{background:var(--nm-btn);color:var(--nm-btn-fg);
@@ -27,8 +20,6 @@
 .nam-moi .orb::after{content:"";position:absolute;width:12px;height:12px;right:-4px;top:-4px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(120,80,0,.4));
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10Q0 0 10 0 0 0 0 10 0 0-10 0 0 0 0-10Z' fill='%23ffc93d' stroke='%23fff3c4' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat}
 
-/* Hướng B: viền vàng mảnh cho mọi tấm kính */
-.nm-b .glass{outline:1px solid rgba(201,149,42,.32);outline-offset:-1px}
 
 /* Hướng A: trời sao tĩnh rất nhạt sau toàn trang (chỉ CSS, không chạy gì) */
 .nm-a body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
@@ -47,8 +38,6 @@
 .nm-bang small{font-weight:700;font-size:clamp(11px,2.8vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--nm-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nm-bang b{font-weight:800;font-size:clamp(36px,8vw,64px);line-height:1;letter-spacing:-.03em;background:var(--nm-em);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 14px rgba(120,90,20,.22))}
-@media (prefers-color-scheme:dark){:root.nam-moi:not([data-theme="light"]) .nm-bang b{background:linear-gradient(180deg,#fff6d6 0%,#ffd15a 55%,#c98a00 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,200,80,.35))}}
-:root.nam-moi[data-theme="dark"] .nm-bang b{background:linear-gradient(180deg,#fff6d6 0%,#ffd15a 55%,#c98a00 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,200,80,.35))}
 
 /* Sao kim tuyến treo hai bên iPhone (trang chủ) */
 .nm-sao{--pw:min(290px,64vw);position:absolute;z-index:0;top:-14px;width:clamp(24px,6.4vw,34px);pointer-events:none;transform-origin:50% 0;animation:nmLac 6s ease-in-out infinite alternate;filter:drop-shadow(0 8px 12px rgba(150,110,20,.35))}
@@ -71,7 +60,7 @@
 @media (max-width:520px){.nm-bd{display:none}}
 
 
-/* ---------- Hướng A bản đậm: chùm sao kim tuyến ở góc mọi nút, ô kính, ô hình nền (js/nam-moi.js chèn <i class="nm-nhanh">) ---------- */
+/* ---------- Chùm sao kim tuyến ở góc mọi nút, ô kính, ô hình nền (js/nam-moi.js chèn <i class="nm-nhanh">) ---------- */
 .nm-a .wp{position:relative}
 .nm-a .rail{padding-top:14px}
 :root .nm-nhanh{display:block;margin:0;border:0;border-radius:0;box-shadow:none;animation:none;background-color:transparent;position:absolute;z-index:3;right:-8px;top:-14px;width:36px;height:25px;pointer-events:none;
@@ -98,6 +87,4 @@
 
 /* ---------- Lớp chạy ---------- */
 .nm-sky{position:absolute;z-index:0;left:-16px;top:-90px;width:calc(100% + 32px);height:calc(100% + 90px);pointer-events:none}
-.nm-lap{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-@media (hover:none) and (pointer:coarse){.nm-lap{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent)}}
-@media print{.nm-sky,.nm-lap{display:none}}
+@media print{.nm-sky,.nm-kt,.nm-gocs{display:none}}
