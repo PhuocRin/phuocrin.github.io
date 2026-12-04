@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<base href="/firmware/">
+<meta name="robots" content="noindex, nofollow">
+<script>if(!/[?&]giaodien=/.test(location.search))history.replaceState(null,"","?giaodien=duong&kieu=a&ngay=2026-12-28"+location.hash)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="/css/menu.css?v=1">
+<link rel="stylesheet" href="/css/noel.css?v=5">
+<script src="/js/noel.js?v=5"></script>
+<link rel="stylesheet" href="/css/nam-moi.css?v=1">
+<script src="/js/nam-moi.js?v=1"></script>
+<link rel="stylesheet" href="/css/tet.css?v=3">
+<script src="/js/tet.js?v=3"></script>
+<title>Tải firmware iOS, iPadOS, macOS (IPSW): chính thức, beta, RC · Phước Rin</title>
+<meta name="description" content="Tải file IPSW iOS, iPadOS, macOS cho iPhone, iPad và Mac chip Apple: bản chính thức, beta và RC. File tải thẳng từ server Apple, trạng thái còn ký kiểm tra thẳng với Apple.">
+<meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://phuocrin.com/firmware/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icon-pr-32.png?v=3">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phước Rin">
+<meta property="og:title" content="Tải firmware iOS, iPadOS, macOS · Phước Rin">
+<meta property="og:description" content="Bản chính thức, beta, RC cho iPhone, iPad, Mac chip Apple. File tải thẳng từ server Apple.">
+<meta property="og:url" content="https://phuocrin.com/firmware/">
+<meta property="og:image" content="https://phuocrin.com/img/og-firmware.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tải firmware iOS, iPadOS: chính thức, beta, RC tại phuocrin.com/firmware">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Trang firmware: cùng hệ kính mờ với trang chủ. Chọn máy → danh sách bản → tải thẳng từ server Apple. */
+:root{
+  --bg:#edf1f7; --ink:#0b1220; --muted:#5a6477; --accent:#2a6cf0;
+  --glass:rgba(255,255,255,.56); --glass-solid:rgba(255,255,255,.9); --glass-hi:rgba(255,255,255,.9); --glass-line:rgba(18,30,55,.09);
+  --spec:rgba(255,255,255,.55); --shadow:rgba(30,45,80,.28); --seg-on:#ffffff;
+  --aura-1:#8fd0ff; --aura-2:#c5b2ff; --aura-3:#ffcfe3; --aura-4:#9cecd2;
+  --lg-fill:rgba(255,255,255,.38); --lg-hi:rgba(255,255,255,.95); --lg-lo:rgba(20,30,60,.10); --lg-sheen:.9; --lg-rimop:.9;
+  --coffee-ink:#b2580c;
+  --ok:#14834a; --ok-bg:rgba(30,170,95,.14); --off:#6b7385; --off-bg:rgba(100,110,130,.12);
+  --beta:#6d3fd6; --beta-bg:rgba(120,80,240,.13); --rc:#b0570b; --rc-bg:rgba(255,150,60,.16);
+  --f-body:"Be Vietnam Pro",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#05070d; --ink:#eef2f9; --muted:#98a2b6; --accent:#8cc6ff;
+  --glass:rgba(255,255,255,.065); --glass-solid:rgba(22,26,36,.92); --glass-hi:rgba(255,255,255,.22); --glass-line:rgba(255,255,255,.1);
+  --spec:rgba(255,255,255,.14); --shadow:rgba(0,0,0,.7); --seg-on:rgba(255,255,255,.16);
+  --aura-1:#1f4fd6; --aura-2:#6d35d8; --aura-3:#b8226f; --aura-4:#0c8a78;
+  --lg-fill:rgba(255,255,255,.09); --lg-hi:rgba(255,255,255,.38); --lg-lo:rgba(0,0,0,.45); --lg-sheen:.45; --lg-rimop:.5; --coffee-ink:#ffb46e;
+  --ok:#5fe0a0; --ok-bg:rgba(60,220,140,.14); --off:#9aa3b5; --off-bg:rgba(255,255,255,.08);
+  --beta:#c3a8ff; --beta-bg:rgba(150,110,255,.18); --rc:#ffbf80; --rc-bg:rgba(255,160,80,.16); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#05070d; --ink:#eef2f9; --muted:#98a2b6; --accent:#8cc6ff;
+  --glass:rgba(255,255,255,.065); --glass-solid:rgba(22,26,36,.92); --glass-hi:rgba(255,255,255,.22); --glass-line:rgba(255,255,255,.1);
+  --spec:rgba(255,255,255,.14); --shadow:rgba(0,0,0,.7); --seg-on:rgba(255,255,255,.16);
+  --aura-1:#1f4fd6; --aura-2:#6d35d8; --aura-3:#b8226f; --aura-4:#0c8a78;
+  --lg-fill:rgba(255,255,255,.09); --lg-hi:rgba(255,255,255,.38); --lg-lo:rgba(0,0,0,.45); --lg-sheen:.45; --lg-rimop:.5; --coffee-ink:#ffb46e;
+  --ok:#5fe0a0; --ok-bg:rgba(60,220,140,.14); --off:#9aa3b5; --off-bg:rgba(255,255,255,.08);
+  --beta:#c3a8ff; --beta-bg:rgba(150,110,255,.18); --rc:#ffbf80; --rc-bg:rgba(255,160,80,.16); color-scheme:dark}
+
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+/* iOS 26+: Safari không vẽ phần tử fixed dưới thanh trạng thái và thanh địa chỉ nổi, làm nền màu bị cắt thành đường thẳng. Làm mờ dần hai mép trên dưới của lớp nền trên máy cảm ứng để không còn vết cắt. */
+@media (hover:none) and (pointer:coarse){.aura{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent)}}
+.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;animation:drift 28s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:radial-gradient(circle,var(--aura-1) 0%,transparent 62%);top:-30vmax;left:-20vmax}
+.aura i:nth-child(2){background:radial-gradient(circle,var(--aura-2) 0%,transparent 62%);top:-10vmax;right:-30vmax;animation-duration:34s}
+.aura i:nth-child(3){background:radial-gradient(circle,var(--aura-3) 0%,transparent 62%);bottom:-35vmax;left:10vmax;animation-duration:40s}
+.aura i:nth-child(4){background:radial-gradient(circle,var(--aura-4) 0%,transparent 62%);bottom:-20vmax;right:-25vmax;animation-duration:31s;opacity:.4}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+
+.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--glass-line);border-radius:30px;box-shadow:inset 0 1px 0 var(--glass-hi),0 24px 60px -30px var(--shadow)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,var(--spec),transparent 38%)}
+.glass>*{position:relative}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass-solid)}}
+
+.page{position:relative;z-index:1;max-width:920px;margin:0 auto;padding-inline:16px;padding-block:14px 56px;display:grid;gap:clamp(28px,5vw,44px)}
+.page>*{min-width:0}
+
+/* nav */
+
+
+/* head */
+.top{padding-top:clamp(12px,4vw,40px);display:grid;gap:14px}
+.kicker{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-weight:800;font-size:clamp(34px,7vw,58px);line-height:1.18;letter-spacing:-.04em;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(95deg,#3d8bff 0%,#8b6bff 45%,#ff6fb1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0;font-size:clamp(16px,2.2vw,18px);color:var(--muted);max-width:56ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.fact i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-bg);flex:none}
+.fact small{font:500 12px var(--f-mono);color:var(--muted)}
+.fact.warn-f i{background:var(--rc);box-shadow:0 0 0 4px var(--rc-bg)}
+.stale{margin:0;font-size:14px;padding:12px 16px;border-radius:18px;background:var(--rc-bg);color:var(--ink);max-width:62ch}
+/* bản Apple vừa công bố, chưa có link tải (bot đọc trang Releases của Apple Developer) */
+.news{display:grid;gap:10px;padding:14px 16px;border-radius:20px;max-width:62ch;box-sizing:border-box}
+.news .nk{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--beta)}
+.news .nk i{width:8px;height:8px;border-radius:50%;background:var(--beta);box-shadow:0 0 0 4px var(--beta-bg);animation:nPulse 2s ease-in-out infinite}
+@keyframes nPulse{50%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.news .nk i{animation:none}}
+.news ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.news li{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.news li .nd{font-size:13px;color:var(--muted)}
+.news li code{font:500 12.5px var(--f-mono);color:var(--muted)}
+.news li a{font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--accent);text-decoration:none}
+.news li a:hover{text-decoration:underline}
+.news p{margin:0;font-size:13px;color:var(--muted)}
+.fact small{font:500 12px var(--f-mono);color:var(--muted)}
+
+/* picker */
+.pick{padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;gap:2px;background:var(--off-bg)}
+.seg button{appearance:none;border:0;background:transparent;color:var(--ink);font:600 14px var(--f-body);min-height:40px;padding:0 18px;border-radius:999px;cursor:pointer;opacity:.7;white-space:nowrap}
+.seg button[aria-selected="true"]{background:var(--seg-on);opacity:1;box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 14px -6px var(--shadow)}
+.seg button small{font:500 12px var(--f-mono);opacity:.7;margin-left:4px}
+.sel{position:relative;flex:1 1 240px;min-width:0}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;box-sizing:border-box;border-radius:16px;border:1px solid var(--glass-line);
+  background:var(--seg-on);color:var(--ink);font:600 16px var(--f-body);padding:0 44px 0 16px;box-shadow:inset 0 1px 0 var(--glass-hi);cursor:pointer;text-overflow:ellipsis}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.devid{font:500 12.5px var(--f-mono);color:var(--muted)}
+.legend{margin:0;font-size:13px;color:var(--muted)}
+
+/* list */
+.list{display:grid;gap:10px}
+.fw{padding:16px 18px;border-radius:24px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fw.off{opacity:.86}
+.fw-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fw-t b{font-size:18px;letter-spacing:-.01em;line-height:1.3}
+.tag{font:700 11px var(--f-body);letter-spacing:.03em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.tag.beta{color:var(--beta);background:var(--beta-bg)}.tag.rc{color:var(--rc);background:var(--rc-bg)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.on{color:var(--ok);background:var(--ok-bg)}.st.no{color:var(--off);background:var(--off-bg)}
+.meta{font:500 12.5px var(--f-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.via{font-size:12px;color:var(--muted)}
+.vids{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.vchip{display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;padding:4px 12px 4px 6px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--off-bg);box-shadow:inset 0 0 0 1px var(--glass-line)}
+.vchip i{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(145deg,#ff5a52,#d7192a);position:relative}
+.vchip i::before{content:"";position:absolute;left:9px;top:7px;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+@media (hover:hover){.vchip:hover{background:var(--seg-on)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media (max-width:620px){.fw{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+.more{justify-self:center}
+.empty{padding:22px;border-radius:24px;color:var(--muted);text-align:center}
+.skel{height:86px;border-radius:24px;background:linear-gradient(100deg,var(--off-bg) 30%,var(--glass) 50%,var(--off-bg) 70%);background-size:220% 100%;animation:sh 1.6s linear infinite}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* buttons (liquid glass) */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;min-height:44px;box-sizing:border-box;padding:0 18px;font:600 14.5px var(--f-body);
+  text-decoration:none;cursor:pointer;color:var(--ink);white-space:nowrap;
+  background:var(--lg-fill);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:0;isolation:isolate;
+  box-shadow:inset 0 1px 1px var(--lg-hi),inset 0 -1px 2px var(--lg-lo),0 10px 26px -12px var(--shadow);transition:transform .2s cubic-bezier(.3,.7,.4,1.5),filter .2s}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:var(--lg-sheen);
+  background:radial-gradient(120% 75% at 28% 0%,rgba(255,255,255,.75),rgba(255,255,255,.12) 46%,transparent 62%),linear-gradient(180deg,transparent 62%,rgba(255,255,255,.2))}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:var(--lg-rimop);
+  background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 34%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.btn:active{transform:scale(.95);filter:brightness(1.1) saturate(1.15)}
+@media (hover:hover){.btn:hover{filter:brightness(1.06)}}
+.btn-solid{background:linear-gradient(135deg,rgba(64,132,255,.92),rgba(138,98,255,.9));color:#fff;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(20,10,80,.3),0 14px 32px -12px rgba(90,100,255,.75)}
+.btn-sm{min-height:44px;padding:0 14px;font-size:13.5px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* guide */
+.guide{padding:clamp(18px,4vw,32px);display:grid;gap:16px}
+h2{margin:0;font-weight:800;font-size:clamp(24px,4.4vw,34px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance}
+h3{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.guide p,.guide li{color:var(--muted);font-size:15px}
+.guide p{margin:0}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.guide b,.guide strong{color:var(--ink)}
+.path{font:500 13.5px var(--f-mono);color:var(--ink);background:var(--off-bg);padding:2px 8px;border-radius:8px;overflow-wrap:anywhere}
+.step{display:grid;gap:8px;padding:16px;border-radius:20px;background:var(--off-bg)}
+.warn{display:grid;gap:6px;padding:14px 16px;border-radius:18px;background:var(--rc-bg)}
+.warn p{color:var(--ink)}
+.src{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.src a,.guide a{color:var(--accent)}
+.downst{font-size:15.5px!important;color:var(--ink)!important;padding:14px 16px;border-radius:18px;background:var(--off-bg)}
+.downst b{color:inherit}
+.downst.ok{background:var(--ok-bg)}
+.vid{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:var(--ink);padding:10px;border-radius:22px;background:var(--off-bg)}
+@media (max-width:480px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vth{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.play::before{content:"";position:absolute;left:19px;top:14px;border-left:14px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vtx{display:grid;gap:4px;min-width:0}
+.vtx small{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.vtx b{font-size:16px;line-height:1.35}
+.vtx span{font-size:13px;color:var(--muted)}
+.kv{display:grid;gap:4px;margin:8px 0;padding:12px 14px;border-radius:14px;background:var(--off-bg);font:500 13.5px var(--f-mono);color:var(--ink)}
+.kv b{color:var(--accent)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);padding-top:20px;border-top:1px solid var(--glass-line)}
+footer a{color:var(--muted)}
+/* mở trong app (TikTok, Facebook…): app không tải được file IPSW, hiện khung hướng dẫn mở bằng trình duyệt */
+.mnote{display:none}
+@media (hover:none) and (pointer:coarse){.mnote{display:block}}
+.iab{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(10,12,20,.45)}
+.iab[hidden]{display:none}
+.iab-card{width:min(420px,100%);box-sizing:border-box;display:grid;gap:12px;padding:20px;border-radius:26px}
+.iab-card h2{margin:0;font-size:19px;line-height:1.25}
+.iab-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.iab-card ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.iab-acts{display:flex;flex-wrap:wrap;gap:8px}
+.iab-acts .btn{flex:1 1 140px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600}
+/* nhắc mời cà phê sau khi bấm Tải IPSW: không che nội dung, tự ẩn, tối đa 1 lần/ngày */
+.cfn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:31;width:min(460px,calc(100% - 24px));box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:24px;font-size:14px;line-height:1.4;
+  transition:opacity .3s,transform .3s}
+.cfn[hidden]{display:none}
+.cfn.glass{background:var(--glass-solid);box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 44px -14px var(--shadow)}
+.cfn.out{opacity:0;transform:translate(-50%,12px)}
+.cfn .btn{min-height:44px;padding:0 14px;font-size:13.5px;color:var(--coffee-ink)}
+.cfn .x{appearance:none;border:0;background:transparent;color:var(--muted);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:420px){.cfn{grid-template-columns:minmax(0,1fr) auto;padding:10px 6px 10px 14px}.cfn .btn{grid-column:1;justify-self:start;grid-row:2}.cfn .x{grid-column:2;grid-row:1 / span 2}}
+
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="page">
+  <nav class="nav" aria-label="Mục chính">
+    <div class="glass">
+      <a class="brand" href="../"><span class="orb" aria-hidden="true"></span><span>Phước Rin</span></a>
+      <div class="nsc">
+        <a class="lnk" href="../#hinh-nen">Hình nền</a>
+        <a class="lnk lnk-cf" href="../#cafe" aria-label="Mời Phước ly cà phê"><span aria-hidden="true">☕</span><span class="t"> <span class="tl">Mời cà phê</span><span class="ts">Cà phê</span></span></a>
+        <a class="lnk" href="../#video">Video</a>
+        <a class="lnk" href="./" aria-current="page">Firmware</a>
+        <a class="lnk" href="../phimtat/">Phím tắt</a>
+        <a class="lnk" href="../ung-dung/">Ứng dụng</a>
+        <a class="lnk" href="../#do-dung">Đồ dùng</a>
+        <a class="lnk" href="../#hop-tac">Hợp tác</a>
+      </div>
+    </div>
+  </nav>
+  <script src="/js/menu.js?v=2"></script>
+
+  <header class="top">
+    <span class="kicker">Firmware</span>
+    <h1>Tải firmware <em>iOS, iPadOS, macOS</em></h1>
+    <p class="lede">Bản chính thức, beta và RC cho iPhone, iPad và Mac chip Apple. File tải thẳng từ server Apple, còn bản nào cài được thì bot của mình hỏi thẳng Apple nhiều lần mỗi ngày.</p>
+    <div class="facts">
+      <span class="fact glass" id="botFact"><i aria-hidden="true"></i><span id="botTxt">Bot kiểm tra thẳng với Apple</span></span>
+      <span class="fact glass">File gốc từ Apple</span>
+    </div>
+    <p class="stale" id="stale" hidden>Trạng thái ký cập nhật lần cuối lúc <b id="staleAt"></b>. Apple có thể khoá bản bất cứ lúc nào: khi cài, Finder báo không xác minh được bản cài thì bản đó vừa bị khoá.</p>
+    <div class="news glass" id="news" hidden role="status">
+      <span class="nk"><i aria-hidden="true"></i>Apple vừa phát hành</span>
+      <ul id="newsList"></ul>
+      <p>Apple đã công bố nhưng chưa có link tải. Bot có link là bản đó tự hiện trong danh sách bên dưới, thường trong vài tiếng.</p>
+    </div>
+  </header>
+
+  <section class="pick glass" aria-label="Chọn máy">
+    <div class="row">
+      <div class="seg" role="tablist" aria-label="Loại máy" id="famSeg">
+        <button type="button" role="tab" aria-selected="true" data-fam="iPhone">iPhone</button>
+        <button type="button" role="tab" aria-selected="false" data-fam="iPad">iPad</button>
+        <button type="button" role="tab" aria-selected="false" data-fam="Mac">Mac</button>
+      </div>
+      <label class="sel"><span class="sr" hidden>Chọn máy</span><select id="dev" aria-label="Chọn máy"></select></label>
+    </div>
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" role="tablist" aria-label="Loại bản" id="kindSeg">
+        <button type="button" role="tab" aria-selected="true" data-kind="release" id="tabRel">Chính thức</button>
+        <button type="button" role="tab" aria-selected="false" data-kind="beta" id="tabBeta">Beta &amp; RC</button>
+      </div>
+      <span class="devid" id="devid"></span>
+    </div>
+    <p class="legend"><b style="color:var(--ok)">Còn ký</b>: Apple còn cho cài bản này. <b style="color:var(--off)">Đã khoá</b>: vẫn tải được nhưng không cài lên máy được nữa.</p>
+    <p class="legend mnote"><b>Đang xem trên điện thoại?</b> File IPSW dùng để cài từ máy tính (Finder trên Mac, iTunes trên Windows) và nặng nhiều GB, nên các bạn tải trên máy tính sẽ tiện hơn.</p>
+    <p class="legend"><b>Tải chậm?</b> File tải thẳng từ server của Apple, nên tốc độ phụ thuộc mạng của các bạn và đường truyền tới Apple. Lúc Apple vừa ra bản mới, nhiều người tải cùng lúc nên thường chậm hơn.</p>
+    <p class="legend"><b>SHA-256</b> là mã kiểm tra của file. Tải xong, bạn nào kỹ thì so mã này để chắc file nguyên vẹn, không lỗi khi tải. Trên Mac mở Terminal, gõ <span class="path">shasum -a 256 </span> rồi kéo file .ipsw vào, bấm Enter.</p>
+  </section>
+
+  <section class="list" id="list" aria-live="polite">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </section>
+
+  <section class="guide glass" id="mac-cai" aria-labelledby="t-mac" hidden>
+    <span class="kicker">Mac</span>
+    <h2 id="t-mac">Cài lại macOS bằng file IPSW</h2>
+    <p>Chỉ dùng cho <b>Mac chip Apple (M1 trở lên)</b>. Mac chip Intel không cài bằng file IPSW. Cách này cần:</p>
+    <ul>
+      <li><b>Một máy Mac thứ hai</b> chạy macOS 12.4 trở lên, cài app <a href="https://apps.apple.com/vn/app/apple-configurator/id1037126344" target="_blank" rel="noopener">Apple Configurator</a> (miễn phí).</li>
+      <li><b>Cáp USB-C</b> có cả sạc và dữ liệu. Cáp USB-A sang USB-C cũng được, cáp Thunderbolt 3 thì không (theo Apple).</li>
+    </ul>
+    <ol>
+      <li><b>Sao lưu Mac cần cài bằng Time Machine.</b> Cài lại sẽ xoá sạch ổ trong, theo Apple dữ liệu không lấy lại được.</li>
+      <li>Trên máy thứ hai, tải file đang <b>Còn ký</b> của đúng đời Mac cần cài ở danh sách phía trên.</li>
+      <li>Cắm cáp vào đúng cổng của Mac cần cài: MacBook Air, MacBook Pro, Mac mini dùng <b>cổng USB-C bên trái ngoài cùng</b>; Mac Studio (2022) và iMac 24 inch M1 dùng <b>cổng bên phải ngoài cùng</b>. Rồi đưa máy vào chế độ <b>DFU</b>, cách bấm nút khác nhau theo đời máy, xem đúng đời máy trong <a href="https://support.apple.com/en-nz/guide/apple-configurator-mac/apdd5f3c75ad/2.16/mac/12.4" target="_blank" rel="noopener">hướng dẫn của Apple</a>.</li>
+      <li>Trong Apple Configurator hiện ô <b>DFU</b>. <b>Kéo file .ipsw vừa tải thả vào ô đó</b> rồi bấm <b>Restore</b> (Khôi phục), chờ máy cài xong và tự khởi động lại.</li>
+      <li>Máy lên như mới, dùng <b>Trợ lý Di chuyển</b> (Migration Assistant) để lấy dữ liệu từ bản sao lưu Time Machine.</li>
+    </ol>
+    <div class="warn">
+      <p><b>Bước kéo thả file để chọn đúng bản là cách cộng đồng hay dùng</b>, Apple chỉ hướng dẫn bấm Actions → Restore, cách đó cài bản macOS mới nhất. Muốn lên bản mới thì cứ vào Cài đặt hệ thống → Cài đặt chung → Cập nhật phần mềm, không cần file IPSW.</p>
+      <p>Bản sao lưu làm trên macOS mới hơn có thể không chuyển về được macOS cũ hơn. Đây là thao tác nâng cao, không chắc thì mang máy tới nơi bảo hành.</p>
+    </div>
+  </section>
+
+  <section class="guide glass" id="ha-cap" aria-labelledby="t-down">
+    <span class="kicker">Hạ cấp</span>
+    <h2 id="t-down">Hạ iOS 27 về iOS 26 không mất dữ liệu</h2>
+    <p class="downst" id="downSt">Chọn máy ở trên để xem máy đó còn hạ về iOS 26 được không.</p>
+    <a class="vid" href="https://youtu.be/AK_-h9ZEmqo" target="_blank" rel="noopener">
+      <span class="vth"><img src="https://i.ytimg.com/vi/AK_-h9ZEmqo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></span>
+      <span class="vtx"><small>Video hướng dẫn</small><b>Hạ cấp iOS không mất dữ liệu iOS 27 về iOS 26</b><span>Xem trên YouTube ↗</span></span>
+    </a>
+    <ol>
+      <li><b>Sao lưu trước</b> bằng Finder (Mac) hoặc iTunes, app Thiết bị Apple (Windows): cắm máy, chọn iPhone, chọn sao lưu toàn bộ vào máy tính. <b>Không tích Mã hóa bản sao lưu cục bộ</b> (Encrypt local backup), để trống ô này rồi chờ sao lưu xong. Máy nào trước đây đã bật mã hoá thì bỏ tích, máy sẽ hỏi mật khẩu sao lưu cũ.</li>
+      <li>Tải bản iOS 26 đang <b>Còn ký</b> của đúng máy mình ở danh sách phía trên.</li>
+      <li>Mac: mở <b>Finder</b>, chọn iPhone ở cột bên trái. Giữ phím <b>Option (⌥)</b> rồi bấm <b>Khôi phục iPhone…</b>, chọn file iOS 26 vừa tải. Windows thì giữ <b>Shift</b> thay cho Option. Bước này xoá máy rồi cài iOS 26, nên phải sao lưu trước.</li>
+      <li><b>Sửa file Info.plist của bản sao lưu</b> (đây là cách cộng đồng, Apple không hướng dẫn). Trên Mac: Finder → chọn iPhone → <b>Quản lý bản sao lưu…</b> → chuột phải vào bản vừa sao lưu → <b>Hiển thị trong Finder</b>. Windows: thư mục <span class="path">MobileSync\Backup</span>. Chép riêng một bản thư mục đó ra chỗ khác cho chắc, rồi mở file <span class="path">Info.plist</span> bằng TextEdit hoặc Xcode, sửa 2 dòng:
+        <div class="kv" id="downKV"><span>Product Version → <b>số bản iOS 26 bạn cài</b></span><span>Build Version → <b>mã build của bản đó</b></span></div>
+        Lưu file lại.</li>
+      <li>Finder → <b>Khôi phục bản sao lưu…</b> → chọn bản vừa sửa, chờ máy chạy xong là dữ liệu quay lại trên iOS 26.</li>
+    </ol>
+    <p>Hạ các bản iOS khác, ví dụ từ beta về bản chính thức hay từ bản mới về bản cũ hơn, cũng làm tương tự: sao lưu trước, tải bản đang <b>Còn ký</b> của đúng máy mình, rồi làm các bước như trong video.</p>
+    <div class="warn">
+      <p><b>Sao lưu không mã hoá thì không giữ mật khẩu đã lưu, Wi-Fi, lịch sử duyệt web, dữ liệu Sức khoẻ và lịch sử cuộc gọi</b> (theo Apple). Bạn nào cần giữ mấy thứ này thì bật đồng bộ Mật khẩu và Sức khoẻ lên iCloud trước khi làm.</p>
+      <p>Giữ bản sao lưu này cho tới khi hạ xong. Hạ cấp mà lỗi thì các bạn còn đường quay lại.</p>
+      <p>Theo Apple, hạ bản là phải khôi phục (xoá máy). Cách giữ dữ liệu trong video là cách mình làm và đã thử, không phải cách Apple hướng dẫn, nên vẫn có rủi ro. Làm sai bước có thể phải khôi phục máy.</p>
+    </div>
+  </section>
+
+  <section class="guide glass" id="cach-cai" aria-labelledby="t-guide">
+    <span class="kicker">Cách cài</span>
+    <h2 id="t-guide">Cài bản mới, lên beta hoặc hạ bản</h2>
+
+    <div class="step">
+      <h3>Cách chính thức, không cần tải IPSW</h3>
+      <p>Bản chính thức: <span class="path">Cài đặt → Cài đặt chung → Cập nhật phần mềm</span>.</p>
+      <p>Beta: <span class="path">Cài đặt → Cài đặt chung → Cập nhật phần mềm → Cập nhật beta</span> (tiếng Anh: Settings → General → Software Update → Beta Updates), chọn bản beta rồi cài như bình thường. Máy cần đăng nhập Apple Account đã dùng trên trang Apple Developer, theo hướng dẫn của Apple.</p>
+    </div>
+
+    <div class="step">
+      <h3>Cài bằng file IPSW</h3>
+      <p>Đây là cách cộng đồng hay dùng. Apple không có hướng dẫn chính thức cho bước chọn file, nên các bạn làm cẩn thận.</p>
+      <ol>
+        <li>Tải đúng file của máy mình ở trên, chỉ chọn bản <b>Còn ký</b>.</li>
+        <li>Mac: cắm máy, mở <b>Finder</b>, chọn iPhone/iPad ở cột bên trái.</li>
+        <li>Lên bản mới hơn: giữ phím <b>Option (⌥)</b> rồi bấm <b>Kiểm tra bản cập nhật</b>, vẫn giữ dữ liệu. Hạ về bản cũ hơn hoặc muốn cài sạch: giữ Option rồi bấm <b>Khôi phục iPhone…</b>, máy sẽ bị xoá, xem mục hạ cấp ở trên để lấy lại dữ liệu.</li>
+        <li>Chọn file .ipsw vừa tải và chờ máy cài xong.</li>
+        <li>Windows: dùng app <b>Thiết bị Apple</b> (Apple Devices), giữ <b>Shift</b> thay cho Option.</li>
+      </ol>
+    </div>
+
+    <div class="warn">
+      <p><b>Trước khi làm, sao lưu máy bằng Finder hoặc iTunes</b> (không mã hoá, như mục hạ cấp ở trên). Theo Apple, hạ từ beta về bản chính thức phải khôi phục, tức xoá máy. Bản sao lưu tạo lúc đang chạy beta có thể không khôi phục được về bản cũ hơn, nên giữ lại bản sao lưu làm trước khi lên beta.</p>
+      <p>Beta là bản thử, có thể lỗi pin, lỗi app. Máy dùng chính thì cân nhắc kỹ.</p>
+    </div>
+
+    <div class="src">
+      <span><b style="color:var(--ink)">Nguồn và cách mình làm</b></span>
+      <span>File tải thẳng từ server của Apple, web mình không lưu hay sửa file nào.</span>
+      <span>Còn ký hay đã khoá: bot của mình hỏi thẳng Apple nhiều lần mỗi ngày, giờ kiểm tra gần nhất ghi ở đầu trang.</span>
+      <span>Bản chính thức mới nhất: bot đọc thẳng danh sách Apple dùng cho Finder, nên Apple vừa phát hành là trang có ở lần bot chạy kế tiếp. Bản cũ, beta, RC và mã SHA-256 mình tham khảo thêm từ <a href="https://appledb.dev" target="_blank" rel="noopener">AppleDB</a>, tên máy từ <a href="https://ipsw.me" target="_blank" rel="noopener">IPSW.me</a>.</span>
+      <span>Apple vừa công bố bản mới mà chưa có link tải (hay gặp với beta): bot đọc <a href="https://developer.apple.com/news/releases/" target="_blank" rel="noopener">trang Releases của Apple Developer</a> để báo trước ở đầu trang, có link là bản đó tự hiện trong danh sách.</span>
+      <span>Apple có thể khoá bản bất cứ lúc nào, nên trạng thái trên trang có thể trễ vài tiếng. Finder báo không xác minh được bản cài thì bản đó vừa bị khoá.</span>
+      <span>Hướng dẫn của Apple: <a href="https://developer.apple.com/support/install-beta/" target="_blank" rel="noopener">cài phần mềm beta</a> · <a href="https://support.apple.com/vi-vn/108763" target="_blank" rel="noopener">gỡ bản beta iOS, iPadOS</a> · <a href="https://support.apple.com/vi-vn/108353" target="_blank" rel="noopener">sao lưu mã hoá và không mã hoá khác nhau thế nào</a>.</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Phước Rin · Trang này không thuộc Apple.</span>
+    <a href="../">← Về trang chủ</a>
+  </footer>
+</div>
+
+<div class="iab" id="iab" hidden role="dialog" aria-modal="true" aria-labelledby="iabT">
+  <div class="iab-card glass">
+    <h2 id="iabT">Mở bằng trình duyệt để tải nha</h2>
+    <p>Các bạn đang xem web ngay trong app (TikTok, Facebook, Zalo…). Trình duyệt của app không tải được file IPSW, bấm vào sẽ ra một trang toàn chữ lạ.</p>
+    <ol>
+      <li>Bấm dấu <b>⋯</b> ở góc trên bên phải.</li>
+      <li>Chọn <b>Mở bằng trình duyệt</b> (hoặc Mở trong Safari, Chrome).</li>
+      <li>Bấm <b>Tải IPSW</b> lại là tải bình thường.</li>
+    </ol>
+    <p>Không thấy dấu ⋯ thì bấm Sao chép link rồi dán vào Safari hoặc Chrome.</p>
+    <div class="iab-acts">
+      <a class="btn btn-solid" id="iabChrome" hidden>Mở bằng Chrome</a>
+      <button type="button" class="btn btn-solid" id="iabCopy">Sao chép link</button>
+      <button type="button" class="btn" id="iabClose">Đóng</button>
+    </div>
+  </div>
+</div>
+<div class="toast glass" id="toast" hidden role="status"></div>
+<div class="cfn glass" id="cfn" hidden role="status"><span>Thấy trang có ích thì mời mình ly cà phê nha, không bắt buộc đâu.</span><a class="btn" href="../#cafe" id="cfnGo">☕ Mời cà phê</a><button type="button" class="x" id="cfnX" aria-label="Đóng">×</button></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { all: [], have: {}, fam: "iPhone", dev: "", kind: "release", data: null, showAll: false, vids: {} };
+
+  // Video của mình theo từng bản iOS (bot video gom theo tên video: "iOS 27.0.1 … có gì mới?", "… sau 4 ngày?")
+  function vidKey(osn, v){ return (osn + " " + v).toLowerCase().replace(/\s+/g, " ").trim(); }
+  function vidsFor(r){
+    var list = state.vids[vidKey(r.os, r.v)] || (r.os === "iPadOS" ? state.vids[vidKey("iOS", r.v)] : null);
+    if (!list || !list.length) return "";
+    return '<div class="vids">' + list.map(function(x){
+      var m = /sau\s+([^?]+)/i.exec(x.title), lab = x.kind === "sau" && m ? "Sau " + m[1].trim() : "Có gì mới";
+      return '<a class="vchip" href="https://www.youtube.com/watch?v=' + encodeURIComponent(x.id) + '" target="_blank" rel="noopener" title="' + esc(x.title) + '"><i aria-hidden="true"></i>' + esc(lab) + '</a>';
+    }).join("") + '</div>';
+  }
+
+  function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function vnDate(iso){ var p = (iso||"").split("-"); return p.length === 3 ? p[2]+"/"+p[1]+"/"+p[0] : iso; }
+  function gb(n){ return n ? (n/1e9).toFixed(1).replace(".", ",") + " GB" : ""; }
+  function fam(id){ return id.indexOf("iPad") === 0 ? "iPad" : (/^(Mac|iMac)/.test(id) ? "Mac" : "iPhone"); }
+  function toast(t){ var el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ el.hidden = true; }, 1800); }
+
+  function copy(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function(ok, no){
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy") ? ok() : no(); }catch(e){ no(e); } document.body.removeChild(ta);
+    });
+  }
+
+  function selectTab(seg, attr, val){
+    seg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute(attr) === val ? "true" : "false"); });
+  }
+
+  function fillDevices(){
+    var sel = $("dev"), list = state.all.filter(function(d){ return state.have[d.id] && fam(d.id) === state.fam; });
+    sel.innerHTML = list.map(function(d){ return '<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>'; }).join("");
+    if (!list.some(function(d){ return d.id === state.dev; })) state.dev = list.length ? list[0].id : "";
+    sel.value = state.dev;
+  }
+
+  function row(r){
+    var label = r.os + " " + r.v, kindTag = r.kind === "beta" ? '<span class="tag beta">Beta</span>' : (r.kind === "rc" ? '<span class="tag rc">RC</span>' : "");
+    var st = r.signed ? '<span class="st on"><i></i>Còn ký</span>' : (r.signed === null ? '<span class="st no"><i></i>Đang kiểm tra</span>' : '<span class="st no"><i></i>Đã khoá</span>');
+    var via = r.signed && r.src && r.src !== "apple" ? '<span class="via">Máy này bot chưa hỏi Apple được, trạng thái lấy theo '+(r.src === "ipsw.me" ? "IPSW.me" : "AppleDB")+'.</span>' : "";
+    return '<article class="fw glass'+(r.signed ? "" : " off")+'">'
+      + '<div style="display:grid;gap:6px;min-width:0"><div class="fw-t"><b>'+esc(label)+'</b>'+kindTag+st+'</div>'
+      + '<div class="meta"><span>Build '+esc(r.b)+'</span><span>'+esc(vnDate(r.d))+'</span><span>'+esc(gb(r.size))+'</span></div>'+via+vidsFor(r)+'</div>'
+      + '<div class="acts"><a class="btn btn-sm'+(r.signed ? " btn-solid" : "")+'" href="'+esc(r.url)+'" rel="noopener" download>Tải IPSW</a>'
+      + (r.sha256 ? '<button class="btn btn-sm" type="button" data-sha="'+esc(r.sha256)+'" data-alg="SHA-256">Sao chép SHA-256</button>'
+        : (r.sha1 ? '<button class="btn btn-sm" type="button" data-sha="'+esc(r.sha1)+'" data-alg="SHA-1" title="Mã Apple công bố cho bản vừa ra; SHA-256 sẽ có khi AppleDB cập nhật">Sao chép SHA-1</button>' : ""))
+      + '</div></article>';
+  }
+
+  function render(){
+    var box = $("list"), d = state.data;
+    if (!d) return;
+    $("tabRel").innerHTML = 'Chính thức<small>'+d.release.length+'</small>';
+    $("tabBeta").innerHTML = 'Beta &amp; RC<small>'+d.beta.length+'</small>';
+    var rows = state.kind === "release" ? d.release : d.beta;
+    if (!rows.length){
+      box.innerHTML = '<div class="empty glass">'+(state.kind === "release" ? "Chưa có bản chính thức nào cho máy này trong danh sách." : "Hiện chưa có bản beta hay RC nào cho máy này trong khoảng 7 tháng gần đây.")+'</div>';
+      return;
+    }
+    var on = rows.filter(function(r){ return r.signed; }), off = rows.filter(function(r){ return !r.signed; });
+    // Mac: Apple còn ký rất nhiều bản macOS cũ, nên chỉ hiện trước 6 bản còn ký mới nhất
+    var onShow = state.showAll ? on.length : Math.min(on.length, 6);
+    var limit = state.showAll ? off.length : (on.length > 6 ? 0 : Math.max(0, 4 - Math.min(on.length, 2)));
+    var html = on.slice(0, onShow).map(row).join("") + off.slice(0, limit).map(row).join("");
+    var restOn = on.length - onShow, restOff = off.length - limit;
+    if (restOn + restOff > 0) html += '<button class="btn more" type="button" id="moreBtn">Hiện thêm ' + (restOn ? restOn + " bản còn ký" + (restOff ? ", " : "") : "") + (restOff ? restOff + " bản đã khoá" : "") + '</button>';
+    box.innerHTML = html;
+  }
+
+  // Hạ cấp: đời iOS muốn hạ về (đổi khi có video hạ cấp mới)
+  var DOWN_TO = "26";
+  function downStatus(){
+    var el = $("downSt"), d = state.data; if (!el || !d) return;
+    var name = ($("dev").selectedOptions[0] || {}).textContent || state.dev;
+    var rows = d.release.concat(d.beta).filter(function(r){ return r.v.split(".")[0] === DOWN_TO; });
+    var on = rows.filter(function(r){ return r.signed; }), osn = (fam(state.dev) === "iPad" ? "iPadOS " : "iOS ") + DOWN_TO;
+    el.classList.toggle("ok", on.length > 0);
+    var kv = $("downKV");
+    if (kv){
+      var t = on[0];
+      kv.innerHTML = t
+        ? "<span>Product Version → <b>" + esc(t.v.replace(/\s+(RC|beta).*$/i, "")) + "</b></span><span>Build Version → <b>" + esc(t.b) + "</b></span><span style=\"font-family:var(--f-body);color:var(--muted)\">Số này đúng cho bản " + esc(t.os + " " + t.v) + " đang còn ký của máy bạn chọn. Cài bản khác thì sửa theo số của bản đó.</span>"
+        : "<span>Product Version → <b>số bản iOS 26 bạn cài</b></span><span>Build Version → <b>mã build của bản đó</b></span>";
+    }
+    if (!rows.length) el.innerHTML = "Máy <b>" + esc(name) + "</b> ra mắt với bản mới hơn, không có " + osn + " để hạ về.";
+    else if (on.length) el.innerHTML = "Với <b>" + esc(name) + "</b>, Apple đang còn ký: <b>" + on.map(function(r){ return esc(r.os + " " + r.v) + " (build " + esc(r.b) + ")"; }).join(", ") + "</b>. Đây là bản hạ về được lúc này, tải ở danh sách phía trên" + (on.some(function(r){ return r.kind !== "release"; }) ? ", mục Beta &amp; RC." : ".");
+    else el.innerHTML = "Với <b>" + esc(name) + "</b>, hiện Apple không còn ký bản " + osn + " nào, nên chưa hạ về được. Bot kiểm tra lại nhiều lần mỗi ngày.";
+  }
+
+  function guides(){
+    var mac = state.fam === "Mac";
+    $("mac-cai").hidden = !mac; $("ha-cap").hidden = mac; $("cach-cai").hidden = mac;
+  }
+  function loadDevice(){
+    guides();
+    var id = state.dev; if (!id) return;
+    $("devid").textContent = id;
+    try{ history.replaceState(null, "", "#" + id); }catch(e){}
+    store("fw-dev", id);
+    state.showAll = false; state.data = null;
+    $("list").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    fetch("d/" + encodeURIComponent(id) + ".json", { cache: "no-cache" })
+      .then(function(r){ if (!r.ok) throw r.status; return r.json(); })
+      .then(function(j){ if (state.dev !== id) return; state.data = j; render(); downStatus(); })
+      .catch(function(){ $("list").innerHTML = '<div class="empty glass">Chưa tải được danh sách. Các bạn thử tải lại trang giúp mình nha.</div>'; });
+  }
+
+  $("famSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    state.fam = b.getAttribute("data-fam"); selectTab(this, "data-fam", state.fam); fillDevices(); loadDevice();
+  });
+  $("kindSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    state.kind = b.getAttribute("data-kind"); selectTab(this, "data-kind", state.kind); state.showAll = false; render();
+  });
+  $("dev").addEventListener("change", function(){ state.dev = this.value; loadDevice(); });
+  window.addEventListener("hashchange", function(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!state.have[id] || id === state.dev) return;
+    state.dev = id; state.fam = fam(id); selectTab($("famSeg"), "data-fam", state.fam); fillDevices(); loadDevice();
+  });
+  // Trình duyệt trong app (TikTok, Facebook, Messenger, Instagram, Zalo…) mở file IPSW thành trang chữ, nên chặn lại và chỉ cách mở bằng trình duyệt
+  var UA = navigator.userAgent || "", ANDROID = /Android/i.test(UA);
+  var IAB = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|BytedanceWebview|TikTok|trill_|Zalo|Line\/|Snapchat|Twitter|; wv\)/i.test(UA);
+  window.FW_IAB = IAB;
+  function openIab(){
+    var page = location.href.split("#")[0] + (state.dev ? "#" + state.dev : "");
+    $("iab").dataset.url = page;
+    var ch = $("iabChrome");
+    if (ANDROID){ ch.href = "intent://" + page.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end"; ch.hidden = false; $("iabCopy").classList.remove("btn-solid"); }
+    $("iab").hidden = false; $("iabCopy").focus();
+  }
+  $("iabClose").addEventListener("click", function(){ $("iab").hidden = true; });
+  $("iab").addEventListener("click", function(e){ if (e.target === this) this.hidden = true; });
+  $("iabCopy").addEventListener("click", function(){
+    copy($("iab").dataset.url || location.href).then(function(){ toast("Đã chép link, dán vào Safari hoặc Chrome nha"); }, function(){ toast("Không chép được, các bạn bấm ⋯ → Mở bằng trình duyệt nha"); });
+  });
+  $("list").addEventListener("click", function(e){
+    var dl = IAB && e.target.closest('a[href*="updates.cdn-apple.com"]');
+    if (dl){ e.preventDefault(); openIab(); return; }
+    var m = e.target.closest("#moreBtn"); if (m){ state.showAll = true; render(); return; }
+    var s = e.target.closest("[data-sha]");
+    if (s) copy(s.getAttribute("data-sha")).then(function(){ toast("Đã chép mã " + (s.getAttribute("data-alg") || "SHA-256")); }, function(){ toast("Không chép được, các bạn thử lại nha"); });
+  });
+
+
+  // Giờ bot kiểm tra lần cuối: lấy lần chạy thành công gần nhất của bot trên GitHub
+  function hhmm(t){ return t.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }); }
+  function botTime(){
+    fetch("https://api.github.com/repos/PhuocRin/phuocrin.github.io/actions/workflows/firmware.yml/runs?status=success&per_page=1", { cache: "no-cache" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        var run = j && j.workflow_runs && j.workflow_runs[0]; if (!run) return;
+        var t = new Date(run.updated_at), age = Date.now() - t.getTime();
+        var today = new Date().toDateString() === t.toDateString();
+        $("botTxt").innerHTML = "Bot kiểm tra với Apple lúc <b>" + hhmm(t) + (today ? "" : ", " + t.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })) + "</b>";
+        var old = age > 12 * 3600e3;
+        if (old) $("staleAt").textContent = hhmm(t) + " ngày " + t.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+        $("stale").hidden = !old; $("botFact").classList.toggle("warn-f", old);
+      }).catch(function(){});
+  }
+  botTime();
+  fetch("../videos.json", { cache: "no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (j && j.os){ state.vids = j.os; render(); }
+  }).catch(function(){});
+  // Bản Apple đã công bố trên trang Releases của Apple Developer mà bot chưa có link tải (thường là beta)
+  function showPending(list){
+    list = (list || []).filter(function(x){ return x && x.b && x.v; });
+    $("news").hidden = !list.length;
+    if (!list.length) return;
+    $("newsList").innerHTML = list.map(function(x){
+      var link = /^https:\/\/developer\.apple\.com\//.test(x.link || "") ? x.link : "https://developer.apple.com/news/releases/";
+      return '<li><b>' + esc(x.os + " " + x.v) + '</b><code>' + esc(x.b) + '</code><span class="nd">' + esc(vnDate(x.d).slice(0, 5))
+        + '</span><a href="' + esc(link) + '" target="_blank" rel="noopener">Apple Developer ↗</a></li>';
+    }).join("");
+  }
+  fetch("devices.json", { cache: "no-cache" }).then(function(r){ return r.json(); }).then(function(j){
+    state.all = j.devices || [];
+    showPending(j.pending);
+    (j.have || []).forEach(function(id){ state.have[id] = 1; });
+    var want = decodeURIComponent((location.hash || "").slice(1)) || store("fw-dev") || "";
+    if (!state.have[want]) want = "";
+    if (want){ state.fam = fam(want); state.dev = want; }
+    selectTab($("famSeg"), "data-fam", state.fam);
+    fillDevices(); loadDevice();
+  }).catch(function(){
+    $("list").innerHTML = '<div class="empty glass">Chưa tải được danh sách máy. Các bạn thử tải lại trang giúp mình nha.</div>';
+  });
+})();
+</script>
+<script>
+/* THỐNG KÊ: cùng Umami với trang chủ (không cookie). Đếm lượt tải IPSW, chép SHA, xem video hạ cấp. */
+(function(){
+  var ID = "";
+  if (!ID) return;
+  var s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js"; s.setAttribute("data-website-id", ID);
+  document.head.appendChild(s);
+  function track(name, data){ try { if (window.umami) window.umami.track(name, data); } catch(e){} }
+  function dev(){ var o = (document.getElementById("dev") || {}).selectedOptions; return o && o[0] ? o[0].textContent : ""; }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("a, [data-sha]") : null; if (!el) return;
+    if (el.hasAttribute("data-sha")){ track("Chép " + (el.getAttribute("data-alg") || "SHA-256"), {may: dev()}); return; }
+    var h = el.getAttribute("href") || "";
+    if (/updates\.cdn-apple\.com/.test(h)){
+      var card = el.closest(".fw"), b = card ? card.querySelector(".fw-t b") : null;
+      track(window.FW_IAB ? "Tải IPSW trong app (đã chỉ mở trình duyệt)" : "Tải IPSW", {may: dev(), ban: b ? b.textContent : h.split("/").pop()}); return;
+    }
+    if (/youtu/.test(h)){
+      var fw = el.closest(".fw"), bb = fw ? fw.querySelector(".fw-t b") : null;
+      if (bb) track("Video theo bản", {ban: bb.textContent, video: el.textContent}); else track("Video hạ cấp");
+      return;
+    }
+  }, true);
+})();
+</script>
+<script>
+(function(){
+  var box = document.getElementById("cfn"), t;
+  function hide(){ box.classList.add("out"); setTimeout(function(){ box.hidden = true; box.classList.remove("out"); }, 300); }
+  function track(n, d){ try { if (window.umami) window.umami.track(n, d); } catch(e){} }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("a") : null; if (!el) return;
+    if (!/updates\.cdn-apple\.com/.test(el.getAttribute("href") || "") || window.FW_IAB) return;
+    var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    try { if (localStorage.getItem("prCafe") === k) return; localStorage.setItem("prCafe", k); } catch(x){ if (box.dataset.on) return; }
+    box.dataset.on = 1;
+    setTimeout(function(){ box.hidden = false; track("Nhắc cà phê hiện", {tu: "firmware"}); clearTimeout(t); t = setTimeout(hide, 12000); }, 900);
+  });
+  document.getElementById("cfnX").addEventListener("click", function(){ clearTimeout(t); hide(); });
+  document.getElementById("cfnGo").addEventListener("click", function(){ track("Nhắc cà phê → Cà phê", {tu: "firmware"}); });
+})();
+</script>
+
+<!-- Thanh chọn giao diện: chỉ có ở trang xem thử -->
+<style>
+.xt{position:fixed;z-index:99999;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 16px));box-sizing:border-box;
+  padding:8px;border-radius:20px;background:rgba(20,22,30,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font:600 13px/1.2 system-ui,-apple-system,sans-serif;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.14)}
+.xt .r{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.xt .r+.r{margin-top:6px}.xt .r::-webkit-scrollbar{display:none}
+.xt a,.xt button{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+.xt a.on{background:#fff;color:#111}.xt .k{color:rgba(255,255,255,.6);font-weight:500;align-self:center;padding:0 4px}
+.xt.min .r:not(.r0){display:none}
+</style>
+<div class="xt" id="xt"><div class="r r0" id="xt0"></div><div class="r" id="xt1"></div><div class="r" id="xt2"></div></div>
+<script>
+(function(){
+  var P=new URLSearchParams(location.search), g=P.get("giaodien")||"duong", k=P.get("kieu")||"a", n=P.get("ngay")||"";
+  var path=location.pathname.indexOf("/firmware/")>=0?"firmware":"chu";
+  var D0={duong:"2026-12-28",am:"2027-01-04",noel:"2026-12-20"};
+  function url(o){var q=new URLSearchParams();q.set("giaodien",o.g);if(o.g==="duong"||o.g==="am")q.set("kieu",o.k);if(o.n||D0[o.g])q.set("ngay",o.n&&o.g===g?o.n:D0[o.g]||"");
+    return (o.p==="firmware"?"/xem-thu/firmware/":"/xem-thu/")+"?"+q.toString();}
+  function a(t,o,on){var e=document.createElement("a");e.textContent=t;e.href=url(o);if(on)e.className="on";return e;}
+  var r0=document.getElementById("xt0"),r1=document.getElementById("xt1"),r2=document.getElementById("xt2"),box=document.getElementById("xt");
+  var h=document.createElement("button");h.type="button";h.textContent="Thu gọn";h.onclick=function(){box.classList.toggle("min");h.textContent=box.classList.contains("min")?"Mở":"Thu gọn";};
+  r0.appendChild(h);
+  r0.appendChild(a("Trang chủ",{g:g,k:k,n:n,p:"chu"},path==="chu"));r0.appendChild(a("Firmware",{g:g,k:k,n:n,p:"firmware"},path==="firmware"));
+  [["Dương lịch A","duong","a"],["Dương lịch B","duong","b"],["Nguyên Đán A","am","a"],["Nguyên Đán B","am","b"],["Noel","noel","a"],["Thường","thuong","a"]].forEach(function(x){
+    r1.appendChild(a(x[0],{g:x[1],k:x[2],p:path},g===x[1]&&(x[1]!=="duong"&&x[1]!=="am"||k===x[2])));});
+  var D={duong:[["28/12","2026-12-28"],["31/12","2026-12-31"],["1/1","2027-01-01"]],am:[["4/1","2027-01-04"],["1/2","2027-02-01"],["5/2","2027-02-05"],["Mùng 1","2027-02-06"]]}[g];
+  if(D){var s=document.createElement("span");s.className="k";s.textContent="Giả như ngày:";r2.appendChild(s);
+    D.forEach(function(x){r2.appendChild(a(x[0],{g:g,k:k,n:x[1],p:path},n===x[1]));});} else r2.remove();
+})();
+</script>
+</body>
+</html>

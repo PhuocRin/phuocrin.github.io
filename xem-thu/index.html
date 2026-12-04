@@ -3,7 +3,7 @@
 <head>
 <base href="/">
 <meta name="robots" content="noindex, nofollow">
-<script>if(!/[?&]tet=/.test(location.search))history.replaceState(null,"","?tet=1"+location.hash)</script>
+<script>if(!/[?&]giaodien=/.test(location.search))history.replaceState(null,"","?giaodien=duong&kieu=a&ngay=2026-12-28"+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Phước Rin review iPhone, iPad, Mac, iOS, iPadOS, macOS bằng trải nghiệm và số đo thật. Hình nền 4K, firmware IPSW và app Mac miễn phí: RinKeys, RinNotch, RinDock.">
@@ -25,10 +25,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="/css/menu.css?v=1">
-<link rel="stylesheet" href="/css/noel.css?v=4">
-<script src="/js/noel.js?v=4"></script>
-<link rel="stylesheet" href="/css/tet.css?v=2">
-<script src="/js/tet.js?v=2"></script>
+<link rel="stylesheet" href="/css/noel.css?v=5">
+<script src="/js/noel.js?v=5"></script>
+<link rel="stylesheet" href="/css/nam-moi.css?v=1">
+<script src="/js/nam-moi.js?v=1"></script>
+<link rel="stylesheet" href="/css/tet.css?v=3">
+<script src="/js/tet.js?v=3"></script>
 <title>Phước Rin · Review iPhone, iPad, Mac, iOS, macOS · Hình nền 4K, firmware, app Mac</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2019,6 +2021,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     e.preventDefault();
     navigator.share({files: [file]}).catch(function(){});
   });
+})();
+</script>
+
+<!-- Thanh chọn giao diện: chỉ có ở trang xem thử -->
+<style>
+.xt{position:fixed;z-index:99999;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 16px));box-sizing:border-box;
+  padding:8px;border-radius:20px;background:rgba(20,22,30,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font:600 13px/1.2 system-ui,-apple-system,sans-serif;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.14)}
+.xt .r{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.xt .r+.r{margin-top:6px}.xt .r::-webkit-scrollbar{display:none}
+.xt a,.xt button{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+.xt a.on{background:#fff;color:#111}.xt .k{color:rgba(255,255,255,.6);font-weight:500;align-self:center;padding:0 4px}
+.xt.min .r:not(.r0){display:none}
+</style>
+<div class="xt" id="xt"><div class="r r0" id="xt0"></div><div class="r" id="xt1"></div><div class="r" id="xt2"></div></div>
+<script>
+(function(){
+  var P=new URLSearchParams(location.search), g=P.get("giaodien")||"duong", k=P.get("kieu")||"a", n=P.get("ngay")||"";
+  var path=location.pathname.indexOf("/firmware/")>=0?"firmware":"chu";
+  var D0={duong:"2026-12-28",am:"2027-01-04",noel:"2026-12-20"};
+  function url(o){var q=new URLSearchParams();q.set("giaodien",o.g);if(o.g==="duong"||o.g==="am")q.set("kieu",o.k);if(o.n||D0[o.g])q.set("ngay",o.n&&o.g===g?o.n:D0[o.g]||"");
+    return (o.p==="firmware"?"/xem-thu/firmware/":"/xem-thu/")+"?"+q.toString();}
+  function a(t,o,on){var e=document.createElement("a");e.textContent=t;e.href=url(o);if(on)e.className="on";return e;}
+  var r0=document.getElementById("xt0"),r1=document.getElementById("xt1"),r2=document.getElementById("xt2"),box=document.getElementById("xt");
+  var h=document.createElement("button");h.type="button";h.textContent="Thu gọn";h.onclick=function(){box.classList.toggle("min");h.textContent=box.classList.contains("min")?"Mở":"Thu gọn";};
+  r0.appendChild(h);
+  r0.appendChild(a("Trang chủ",{g:g,k:k,n:n,p:"chu"},path==="chu"));r0.appendChild(a("Firmware",{g:g,k:k,n:n,p:"firmware"},path==="firmware"));
+  [["Dương lịch A","duong","a"],["Dương lịch B","duong","b"],["Nguyên Đán A","am","a"],["Nguyên Đán B","am","b"],["Noel","noel","a"],["Thường","thuong","a"]].forEach(function(x){
+    r1.appendChild(a(x[0],{g:x[1],k:x[2],p:path},g===x[1]&&(x[1]!=="duong"&&x[1]!=="am"||k===x[2])));});
+  var D={duong:[["28/12","2026-12-28"],["31/12","2026-12-31"],["1/1","2027-01-01"]],am:[["4/1","2027-01-04"],["1/2","2027-02-01"],["5/2","2027-02-05"],["Mùng 1","2027-02-06"]]}[g];
+  if(D){var s=document.createElement("span");s.className="k";s.textContent="Giả như ngày:";r2.appendChild(s);
+    D.forEach(function(x){r2.appendChild(a(x[0],{g:g,k:k,n:x[1],p:path},n===x[1]));});} else r2.remove();
 })();
 </script>
 </body>

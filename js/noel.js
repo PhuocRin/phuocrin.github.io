@@ -1,11 +1,14 @@
-/* Giao diện Noel: tự bật trong khoảng TU → DEN (giờ máy người xem), ngoài khoảng đó web giữ giao diện thường.
-   Xem thử ngoài mùa: thêm ?noel=1 vào link; tắt thử: ?noel=0. Đổi ngày bật/tắt: sửa hai dòng dưới (tháng-ngày). */
+/* Giao diện Noel: tự bật trong khoảng TU → DEN theo giờ Việt Nam, ngoài khoảng đó web giữ giao diện thường.
+   Ba giao diện theo mùa nối liền nhau, cùng một cách bật: Noel (file này) → Tết Dương lịch (js/nam-moi.js) → Tết Nguyên Đán (js/tet.js).
+   Xem thử: ?giaodien=noel | duong | am | thuong, giả như đang ở một ngày: ?ngay=2026-12-31. Link cũ ?noel=1 / ?noel=0 vẫn chạy.
+   Tắt gấp: đổi TAT thành true (link xem thử ?giaodien=noel vẫn hiện). Đổi ngày: sửa TU, DEN (tháng-ngày). */
 (function () {
+  var TAT = false;
   var TU = "11-20", DEN = "12-27";
-  var d = new Date(), md = ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-  var q = /[?&]noel=([01])/.exec(location.search);
-  var on = q ? q[1] === "1" : (md >= TU && md <= DEN);
-  if (/[?&]tet=(1|\d\d-\d\d)/.test(location.search)) on = false; /* đang xem thử giao diện Tết */
+  var P = location.search, G = (/[?&]giaodien=([a-z]+)/.exec(P) || [])[1];
+  var NGAY = (/[?&]ngay=(\d{4}-\d\d-\d\d)/.exec(P) || [])[1] || new Date(Date.now() + 252e5).toISOString().slice(0, 10); /* giờ VN = UTC+7 */
+  var md = NGAY.slice(5), q = /[?&]noel=([01])/.exec(P);
+  var on = G ? G === "noel" : q ? q[1] === "1" : !TAT && md >= TU && md <= DEN;
   if (!on) return;
   var root = document.documentElement;
   root.classList.add("noel");
