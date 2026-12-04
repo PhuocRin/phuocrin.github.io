@@ -14,12 +14,16 @@
   var root = document.documentElement;
   root.classList.add("tet", "tet-" + kieu);
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SHIFT = Date.parse(NGAY + "T00:00:00Z") - Date.parse(THAT + "T00:00:00Z"); /* giả lập ngày khi xem thử */
+  function now() { return Date.now() + SHIFT; }
+  var GIAO = Date.parse(MUNG1 + "T00:00:00Z") - 252e5; /* 00:00 mùng 1 giờ VN */
+  function pad(n) { return ("0" + n).slice(-2); }
 
   /* Lời chúc theo mốc: đếm ngày tới Tết → mùng 1 trở đi chúc năm mới */
   var con = Math.round((Date.parse(MUNG1) - Date.parse(NGAY)) / 864e5), Y = MUNG1.slice(0, 4), chao;
   if (con > 7) chao = ["Đón Tết " + TEN_NAM, "Còn " + con + " ngày là Tết"];
   else if (con > 1) chao = ["Sắp Tết rồi", "Còn " + con + " ngày là Tết"];
-  else if (con === 1) chao = ["Sắp Tết rồi", "Tối nay giao thừa"];
+  else if (con === 1) chao = ["Tối nay giao thừa", ""];
   else chao = ["Chúc mừng năm mới", "Xuân " + TEN_NAM + " " + Y];
 
   function bar() {
@@ -90,6 +94,19 @@
     + '<g transform="translate(30 31) scale(.95)" fill="#c8101f"><ellipse cy="-4.2" rx="2.6" ry="3.6"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(72)"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(144)"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(216)"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(288)"/></g>'
     + '<g fill="none" stroke="url(#tY)" stroke-width="1.2" opacity=".85"><path d="M10 58q6-6 12 0t12 0 12 0 8 0"/><path d="M10 68q6-6 12 0t12 0 12 0 8 0"/></g>'
     + '<rect x="4" y="4" width="52" height="76" rx="5" fill="none" stroke="url(#tY)" stroke-width=".9" opacity=".7"/></svg>';
+  /* Dây pháo giấy đỏ treo hai bên bảng chúc (máy tính) */
+  var PHAO = (function () {
+    var o = '<svg viewBox="0 0 44 190" aria-hidden="true"><defs><linearGradient id="tP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c0a16"/><stop offset=".45" stop-color="#ff4a3d"/><stop offset="1" stop-color="#b00d1f"/></linearGradient>'
+      + '<linearGradient id="tQ" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b97d10"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#b97d10"/></linearGradient></defs>'
+      + '<path d="M22 0v168" stroke="#b97d10" stroke-width="1.4"/>' + mai(22, 14, .9, 0).replace(/url\(#tM\)/g, "#ffd21f");
+    for (var i = 0; i < 9; i++) {
+      var y = 30 + i * 15, l = i % 2 ? 1 : -1;
+      o += '<g transform="translate(22 ' + y + ') rotate(' + (l * 62) + ')"><rect x="-4" y="-1" width="8" height="17" rx="1.6" fill="url(#tP)"/><rect x="-4" y="-1" width="8" height="2.6" fill="url(#tQ)"/><rect x="-4" y="12.6" width="8" height="2.2" fill="url(#tQ)"/></g>';
+    }
+    return o + '<path d="M16 168h12l2 20q-8 3-16 0Z" fill="#e01b24"/><circle cx="22" cy="168" r="3.2" fill="url(#tQ)"/></svg>';
+  })();
+  /* Câu đối hai bên trang (màn máy tính rộng) */
+  var CAU = [["An", "Khang", "Thịnh", "Vượng"], ["Vạn", "Sự", "Như", "Ý"]];
   /* Ấn son "Xuân" (hướng B) */
   var AN = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="7" fill="#b3121f"/><rect x="7" y="7" width="50" height="50" rx="4" fill="none" stroke="#ffe3a0" stroke-width="1.4" opacity=".85"/>'
     + '<text x="32" y="35" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="19" fill="#fff4d6">Xuân</text>'
@@ -113,20 +130,30 @@
     bar();
     if (kieu === "a") { var nen = document.createElement("div"); nen.className = "tet-nen"; nen.setAttribute("aria-hidden", "true"); document.body.insertBefore(nen, document.body.firstChild); }
     /* cành lớn chỉ ở đầu trang, cuộn xuống thì đi theo trang (không nằm sau chữ lúc đọc) */
-    var gw = document.createElement("div"); gw.className = "tet-gocs"; gw.setAttribute("aria-hidden", "true");
+    var gw = document.createElement("div"); gw.className = "tet-gocs" + (document.querySelector(".hero .stage") ? "" : " tet-gocs-con"); /* trang con: cành nhỏ hơn để không chạm tiêu đề */ gw.setAttribute("aria-hidden", "true");
     gw.innerHTML = (kieu === "b" ? '<div class="tet-trong">' + trong() + '</div>' : '')
+      + (kieu === "a" ? CAU.map(function (c, i) { return '<div class="tet-cau tet-cau-' + (i ? "r" : "l") + '"><span>' + c.join("</span><span>") + '</span></div>'; }).join("") : "")
       + '<div class="tet-goc tet-goc-mai">' + goc("mai") + '</div><div class="tet-goc tet-goc-dao">' + goc("dao") + '</div>';
-    document.body.insertBefore(gw, document.body.firstChild);
+    var au = document.querySelector("body > .aura"); /* đặt sau lớp nền màu để cành hoa, câu đối không bị nhuộm mờ */
+    document.body.insertBefore(gw, au ? au.nextSibling : document.body.firstChild);
     var cf = document.getElementById("cafe");
     if (cf) { var lx = document.createElement("div"); lx.className = "tet-lixi"; lx.setAttribute("aria-hidden", "true"); lx.innerHTML = LIXI; cf.appendChild(lx); }
     var hero = document.querySelector(".hero"), st = hero && hero.querySelector(".stage");
     if (hero && st) {
       var c = document.createElement("div"); c.className = "tet-canh"; c.innerHTML = canh(); st.appendChild(c);
       ["l", "r"].forEach(function (s) { var e = document.createElement("div"); e.className = "tet-den tet-den-" + s; e.innerHTML = DEN_L; st.appendChild(e); });
+      if (kieu === "a") { var ph = document.createElement("div"); ph.className = "tet-phao-st"; ph.innerHTML = PHAO; st.appendChild(ph); }
       var bn = document.createElement("div"); bn.className = "tet-bang"; bn.setAttribute("aria-hidden", "true");
-      bn.innerHTML = (kieu === "a" ? '<span class="tet-bd">' + DEN_L + '</span>' : '<span class="tet-an">' + AN + '</span>')
-        + '<span class="tet-bt"><b></b><small></small></span>' + (kieu === "a" ? '<span class="tet-bd tet-bd-r">' + DEN_L + '</span>' : '');
-      bn.querySelector("b").textContent = chao[0]; bn.querySelector("small").textContent = chao[1];
+      bn.innerHTML = (kieu === "a" ? '<span class="tet-phao">' + PHAO + '</span><span class="tet-bd">' + DEN_L + '</span>' : '<span class="tet-an">' + AN + '</span>')
+        + '<span class="tet-bt"><b></b><small></small></span>' + (kieu === "a" ? '<span class="tet-bd tet-bd-r">' + DEN_L + '</span><span class="tet-phao tet-phao-r">' + PHAO + '</span>' : '');
+      bn.querySelector("b").textContent = chao[0];
+      var sm = bn.querySelector("small");
+      if (con === 1) (function tick() { /* đêm 29 tháng Chạp: đếm từng giây tới giao thừa */
+        var ms = GIAO - now();
+        if (ms <= 0) { bn.querySelector("b").textContent = "Chúc mừng năm mới"; sm.textContent = "Xuân " + TEN_NAM + " " + Y; return; }
+        var t = Math.floor(ms / 1000); sm.textContent = "Còn " + pad(Math.floor(t / 3600)) + ":" + pad(Math.floor(t / 60) % 60) + ":" + pad(t % 60);
+        setTimeout(tick, 1000 - now() % 1000);
+      })(); else sm.textContent = chao[1];
       hero.insertBefore(bn, hero.firstChild);
       if (kieu === "a" && !calm) {
         var sky = document.createElement("canvas"); sky.className = "tet-sky"; sky.setAttribute("aria-hidden", "true");
@@ -171,7 +198,7 @@
       if (!seen || document.hidden || root.style.overflow === "hidden") { last = 0; return; }
       raf = requestAnimationFrame(frame);
       var dt = last ? Math.min((t - last) / 1000, .05) : .016; last = t;
-      next -= dt * 1000; if (next <= 0) { burst(); next = 1100 + Math.random() * 1200; }
+      next -= dt * 1000; if (next <= 0) { burst(); next = (con <= 0 && con >= -2 ? 650 : 1100) + Math.random() * 1200; /* mùng 1–3 nổ dày hơn */ }
       ctx.clearRect(0, 0, W, H);
       var dk = dark(); ctx.globalCompositeOperation = dk ? "lighter" : "source-over";
       for (var i = parts.length - 1; i >= 0; i--) {
@@ -207,11 +234,21 @@
       return s;
     }
     var MAI = sprite("#fff3a0", "#f7b800", "rgba(214,150,0,.8)"), DAO = sprite("#fff0f4", "#f48fb1", "rgba(220,110,150,.7)");
+    var LX = (function () { var c = document.createElement("canvas"); c.width = 40; c.height = 56; var x = c.getContext("2d");
+      var g = x.createLinearGradient(0, 0, 40, 56); g.addColorStop(0, "#f03a44"); g.addColorStop(1, "#b00d1f");
+      x.fillStyle = g; x.beginPath(); x.roundRect ? x.roundRect(2, 2, 36, 52, 5) : x.rect(2, 2, 36, 52); x.fill();
+      x.fillStyle = "#c8101f"; x.beginPath(); x.moveTo(2, 7); x.quadraticCurveTo(20, 26, 38, 7); x.lineTo(38, 4); x.lineTo(2, 4); x.fill();
+      x.strokeStyle = "#f5c542"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(2, 14); x.quadraticCurveTo(20, 28, 38, 14); x.stroke();
+      x.fillStyle = "#f5c542"; x.beginPath(); x.arc(20, 21, 5.5, 0, 6.283); x.fill(); return c; })();
+    var XU = (function () { var c = document.createElement("canvas"); c.width = c.height = 48; var x = c.getContext("2d");
+      var g = x.createRadialGradient(18, 16, 2, 24, 24, 24); g.addColorStop(0, "#fff4c0"); g.addColorStop(.5, "#f5c542"); g.addColorStop(1, "#b97d10");
+      x.fillStyle = g; x.beginPath(); x.arc(24, 24, 22, 0, 6.283); x.fill(); x.strokeStyle = "#a86b00"; x.lineWidth = 2; x.stroke();
+      x.globalCompositeOperation = "destination-out"; x.fillRect(19, 19, 10, 10); return c; })();
     var W = 0, H = 0, R = 1, ps = [], run = true, last = 0;
     function make(y) {
-      var r = Math.random();
-      return { x: Math.random() * W, y: y == null ? Math.random() * H : y, s: 6 + r * 6, v: 26 + r * 30, w: Math.random() * 6.28, rot: Math.random() * 6.28,
-        vr: (Math.random() - .5) * 2.4, fl: Math.random() * 6.28, img: Math.random() < .78 ? MAI : DAO, a: .5 + Math.random() * .3 };
+      var r = Math.random(), k = Math.random(), qua = k < .1; /* khoảng 1/10 là lì xì hoặc đồng xu vàng */
+      return { x: Math.random() * W, y: y == null ? Math.random() * H : y, s: qua ? 11 + r * 5 : 6 + r * 6, v: 26 + r * 30, w: Math.random() * 6.28, rot: Math.random() * 6.28,
+        vr: (Math.random() - .5) * (qua ? 1.2 : 2.4), fl: Math.random() * 6.28, img: qua ? (k < .055 ? LX : XU) : Math.random() < .78 ? MAI : DAO, a: qua ? .85 : .5 + Math.random() * .3 };
     }
     function size() {
       R = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
@@ -229,7 +266,7 @@
         var p = ps[i];
         p.y += p.v * dt; p.w += dt * 1.1; p.x += Math.sin(p.w) * 22 * dt; p.rot += p.vr * dt; p.fl += dt * 2.2;
         if (p.y > H + 20) { ps[i] = make(-20); continue; }
-        var sx = Math.cos(p.fl), h = p.s * 1.4;
+        var sx = Math.cos(p.fl), h = p.s * (p.img === XU ? 1 : 1.4);
         ctx.setTransform(R * Math.cos(p.rot) * sx, R * Math.sin(p.rot) * sx, -R * Math.sin(p.rot), R * Math.cos(p.rot), R * p.x, R * p.y);
         ctx.globalAlpha = p.a * (.55 + .45 * Math.abs(sx));
         ctx.drawImage(p.img, -p.s / 2, -h / 2, p.s, h);
