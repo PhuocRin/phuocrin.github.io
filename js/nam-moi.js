@@ -38,16 +38,41 @@
       + '<path transform="translate(20 ' + (len + 20) + ')" d="M0-18 5.3-7.3 17.1-5.6 8.6 2.7 10.6 14.5 0 8.9-10.6 14.5-8.6 2.7-17.1-5.6-5.3-7.3Z" fill="url(#' + id + ')" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>'
       + '<path transform="translate(20 ' + (len + 20) + ')" d="M0-18 5.3-7.3 0-2Z" fill="#fff" opacity=".45"/></svg>';
   }
+  /* Dây kim tuyến treo sao và quả châu ở góc đầu trang (mọi trang) */
+  var MAU = kieu === "a" ? { v: ["#fff1b0", "#d39a00"], b: ["#ffffff", "#8e9ac4"], c: ["#7f93ff", "#1d2b8f"], d: "#d39a00" }
+                         : { v: ["#fff1c8", "#c99a3a"], b: ["#fffaf0", "#cbb48a"], c: ["#ffd9c8", "#c47a5a"], d: "#c99a3a" };
+  function day(id) {
+    var g = '<defs><linearGradient id="' + id + 'v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + MAU.v[0] + '"/><stop offset="1" stop-color="' + MAU.v[1] + '"/></linearGradient>'
+      + '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + MAU.b[0] + '"/><stop offset="1" stop-color="' + MAU.b[1] + '"/></linearGradient>'
+      + '<radialGradient id="' + id + 'c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="' + MAU.c[0] + '"/><stop offset="1" stop-color="' + MAU.c[1] + '"/></radialGradient></defs>';
+    var STAR = "M0-11 3.2-4.4 10.5-3.4 5.2 1.7 6.5 8.9 0 5.5-6.5 8.9-5.2 1.7-10.5-3.4-3.2-4.4Z";
+    function star(x, y, k, f) { return '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="' + STAR + '" fill="url(#' + id + f + ')" stroke="#fff" stroke-opacity=".75" stroke-width=".9"/>'; }
+    function ball(x, y, r) { return '<rect x="' + (x - 3) + '" y="' + (y - r - 4) + '" width="6" height="5" rx="1" fill="url(#' + id + 'v)"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#' + id + 'c)"/>'
+      + '<ellipse cx="' + (x - r * .35) + '" cy="' + (y - r * .35) + '" rx="' + r * .28 + '" ry="' + r * .18 + '" fill="#fff" opacity=".75" transform="rotate(-35 ' + (x - r * .35) + ' ' + (y - r * .35) + ')"/>'; }
+    var H = [[312, 34, 26, "s", "v", 1.3], [268, 54, 50, "b", 0, 11], [224, 62, 22, "s", "b", 1.05], [180, 56, 64, "s", "v", 1.5], [136, 44, 30, "b", 0, 9], [92, 44, 56, "s", "b", 1.15], [48, 58, 24, "s", "v", .95], [12, 80, 44, "b", 0, 8]];
+    var o = '<svg viewBox="0 0 340 220" aria-hidden="true">' + g
+      + '<path d="M346 6C290 70 214 74 160 46S56 30-6 96" fill="none" stroke="' + MAU.d + '" stroke-width="2" stroke-linecap="round" opacity=".9"/>'
+      + '<path d="M346 6C290 70 214 74 160 46S56 30-6 96" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9"/>';
+    H.forEach(function (h) {
+      var x = h[0], y = h[1], L = h[2], ey = y + L;
+      o += '<path d="M' + x + ' ' + y + 'V' + (ey - (h[3] === "b" ? h[5] + 4 : 9)) + '" stroke="' + MAU.d + '" stroke-width=".9" opacity=".75"/>';
+      o += h[3] === "s" ? star(x, ey, h[5], h[4]) : ball(x, ey, h[5]);
+    });
+    return o + '</svg>';
+  }
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function decor() {
     bar();
+    var gw = document.createElement("div"); gw.className = "nm-gocs"; gw.setAttribute("aria-hidden", "true");
+    gw.innerHTML = '<div class="nm-goc nm-goc-r">' + day("nmR") + '</div><div class="nm-goc nm-goc-l">' + day("nmL") + '</div>';
+    document.body.insertBefore(gw, document.body.firstChild);
     var hero = document.querySelector(".hero"), st = hero && hero.querySelector(".stage");
     if (hero && st) {
       /* Bảng chào năm mới ở khoảng trống đầu trang chủ */
       var bn = document.createElement("div"); bn.className = "nm-bang"; bn.setAttribute("aria-hidden", "true");
-      bn.innerHTML = '<small></small><b>' + Y + '</b>';
-      var sm = bn.firstChild;
+      bn.innerHTML = '<span class="nm-bd">' + sao("nmB1", MAU.v[0], MAU.v[1], 26) + '</span><span class="nm-bt"><small></small><b>' + Y + '</b></span><span class="nm-bd nm-bd-r">' + sao("nmB2", MAU.b[0], MAU.b[1], 40) + '</span>';
+      var sm = bn.querySelector("small");
       (function tick() { sm.textContent = loi(); if (GIAO - now() > 0 && GIAO - now() < 864e5) setTimeout(tick, 1000 - now() % 1000); })();
       hero.insertBefore(bn, hero.firstChild);
       var vang = ["#fff1b0", "#d39a00"], bac = kieu === "a" ? ["#ffffff", "#8e9ac4"] : ["#fff6dc", "#c99a3a"];
@@ -96,7 +121,7 @@
       if (!seen || document.hidden || root.style.overflow === "hidden") { last = 0; return; }
       raf = requestAnimationFrame(frame);
       var dt = last ? Math.min((t - last) / 1000, .05) : .016; last = t;
-      next -= dt * 1000; if (next <= 0) { burst(); next = 2400 + Math.random() * 1800; }
+      next -= dt * 1000; if (next <= 0) { burst(); next = 1100 + Math.random() * 1200; }
       ctx.clearRect(0, 0, W, H);
       var dk = dark(); ctx.globalCompositeOperation = dk ? "lighter" : "source-over";
       for (var i = parts.length - 1; i >= 0; i--) {

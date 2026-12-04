@@ -39,7 +39,10 @@
 /* ---------- Bảng chào ở khoảng trống đầu trang chủ ---------- */
 .nam-moi .hero{position:relative}
 .nam-moi .hero>:not(.nm-sky):not(.nm-bang){position:relative;z-index:1}
-.nm-bang{position:absolute;z-index:2;left:0;right:0;top:-50px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.nm-bang{position:absolute;z-index:2;left:0;right:0;top:-52px;display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,4vw,36px);pointer-events:none}
+.nm-bt{display:flex;flex-direction:column;align-items:center;text-align:center}
+.nm-bd{display:block;width:clamp(22px,5vw,32px);margin-top:-22px;transform-origin:50% 0;animation:nmLac 5s ease-in-out infinite alternate;filter:drop-shadow(0 6px 10px rgba(150,110,20,.35))}
+.nm-bd-r{animation-delay:-2.3s}.nm-bd svg{display:block;width:100%;height:auto}
 @media (min-width:880px){.nm-bang{top:-64px}}
 .nm-bang small{font-weight:700;font-size:clamp(11px,2.8vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--nm-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nm-bang b{font-weight:800;font-size:clamp(36px,8vw,64px);line-height:1;letter-spacing:-.03em;background:var(--nm-em);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -58,7 +61,15 @@
 .nm-sao-r2{left:calc(50% + var(--pw) / 2 + clamp(24px,6.4vw,34px) + 14px);animation-delay:-1.1s;animation-duration:7.4s}
 @media (max-width:520px){.nm-sao-l2,.nm-sao-r2{display:none}}
 @keyframes nmLac{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-@media (prefers-reduced-motion:reduce){.nm-sao{animation:none}}
+@media (prefers-reduced-motion:reduce){.nm-sao,.nm-bd{animation:none}}
+
+/* Dây kim tuyến ở hai góc đầu trang (mọi trang), cuộn theo trang. Điện thoại chỉ giữ góc phải, nhỏ lại. */
+.nm-gocs{position:absolute;z-index:0;left:0;top:0;width:100%;height:min(100vh,920px);overflow:hidden;pointer-events:none}
+.nm-goc{position:absolute;top:-4px;width:clamp(170px,30vw,430px);filter:drop-shadow(0 12px 16px rgba(60,50,20,.18))}
+.nm-goc svg{display:block;width:100%;height:auto}
+.nm-goc-r{right:-1%}.nm-goc-l{left:-1%;transform:scaleX(-1)}
+@media (max-width:879px){.nm-goc-l{display:none}.nm-goc-r{top:52px;width:205px;right:-14px}}
+@media (max-width:520px){.nm-bd{display:none}}
 
 /* ---------- Lớp chạy ---------- */
 .nm-sky{position:absolute;z-index:0;left:-16px;top:-90px;width:calc(100% + 32px);height:calc(100% + 90px);pointer-events:none}

@@ -43,7 +43,7 @@
 .tet-goc svg,.tet-canh svg,.tet-bd svg,.tet-den svg,.tet-lixi svg,.tet-an svg,.tet-trong svg{display:block;width:100%;height:auto}
 .tet-goc-mai{right:-2%;width:clamp(150px,30vw,420px)}
 .tet-goc-dao{left:-2%;width:clamp(150px,27vw,380px);transform:scaleX(-1)}
-@media (max-width:879px){.tet-goc-dao{display:none}.tet-goc-mai{top:54px;width:140px;right:-14px}}
+@media (max-width:879px){.tet-goc-dao{display:none}.tet-goc-mai{top:54px;width:150px;right:-14px}}
 @media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]) .tet-goc{opacity:.8}}
 :root.tet[data-theme="dark"] .tet-goc{opacity:.8}
 .tet-b .tet-goc{filter:none}
@@ -54,7 +54,8 @@
 
 /* ---------- Trang chủ: bảng chúc, đèn lồng, cành mai cạnh iPhone, bao lì xì ---------- */
 .tet .hero{position:relative}
-.tet .hero>:not(.tet-bang){position:relative;z-index:1}
+.tet .hero>:not(.tet-bang):not(.tet-sky){position:relative;z-index:1}
+.tet-sky{position:absolute;z-index:0;left:-16px;top:-90px;width:calc(100% + 32px);height:calc(100% + 90px);pointer-events:none}
 .tet-bang{position:absolute;z-index:2;left:0;right:0;top:-48px;display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,3vw,28px);pointer-events:none}
 @media (min-width:880px){.tet-bang{top:-44px}}
 .tet-bt{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6px}
@@ -84,4 +85,4 @@
 @media (hover:none) and (pointer:coarse){.tet-roi{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent)}}
 
 @media (prefers-reduced-motion:reduce){.tet-den,.tet-bd{animation:none}}
-@media print{.tet-roi,.tet-nen,.tet-gocs{display:none}}
+@media print{.tet-roi,.tet-nen,.tet-gocs,.tet-sky{display:none}}
