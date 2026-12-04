@@ -3,20 +3,23 @@
    cành mai, đèn lồng và lời chúc theo ngày. Không đổi bố cục. */
 
 :root.tet{
+  --bg:#fbf0e1;
   --accent:#c2102b;
-  --aura-1:#ffb0a4; --aura-2:#ffe08a; --aura-3:#ffc6da; --aura-4:#ffcf9e;
+  --aura-1:#ff8f7d; --aura-2:#ffd25e; --aura-3:#ffb0c8; --aura-4:#ffb36b;
   --tet-em:linear-gradient(95deg,#d3122a 0%,#ee6a00 50%,#d99a00 100%);
   --tet-gold:#a86b00;
 }
 @media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]){
+  --bg:#14070a;
   --accent:#ff8f80;
-  --aura-1:#a3121f; --aura-2:#8a5a00; --aura-3:#9c2155; --aura-4:#8c3a0c;
+  --aura-1:#b0101f; --aura-2:#9a6400; --aura-3:#a01d52; --aura-4:#9c3d06;
   --tet-em:linear-gradient(95deg,#ff5d55 0%,#ffae2e 50%,#ffdc5e 100%);
   --tet-gold:#ffd25a;
 }}
 :root.tet[data-theme="dark"]{
+  --bg:#14070a;
   --accent:#ff8f80;
-  --aura-1:#a3121f; --aura-2:#8a5a00; --aura-3:#9c2155; --aura-4:#8c3a0c;
+  --aura-1:#b0101f; --aura-2:#9a6400; --aura-3:#a01d52; --aura-4:#9c3d06;
   --tet-em:linear-gradient(95deg,#ff5d55 0%,#ffae2e 50%,#ffdc5e 100%);
   --tet-gold:#ffd25a;
 }
@@ -39,7 +42,7 @@
 
 /* Pháo hoa phía sau đầu trang */
 .tet .hero{position:relative}
-.tet .hero>:not(.tet-sky){position:relative;z-index:1}
+.tet .hero>:not(.tet-sky):not(.tet-bang){position:relative;z-index:1}
 .tet-sky{position:absolute;z-index:0;left:-16px;top:-90px;width:calc(100% + 32px);height:calc(100% + 90px);pointer-events:none}
 
 /* Cành mai cạnh iPhone, chỉ đè viền máy */
@@ -56,14 +59,37 @@
 @media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]) .tet-den{filter:drop-shadow(0 0 16px rgba(255,80,40,.55))}}
 :root.tet[data-theme="dark"] .tet-den{filter:drop-shadow(0 0 16px rgba(255,80,40,.55))}
 
-/* Lời chúc: viên kính nhỏ phía trên iPhone */
-.tet-chao{position:absolute;z-index:3;left:50%;top:-34px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;
-  padding:7px 14px 7px 9px;border-radius:999px;font:600 13px/1.2 var(--f-body,inherit);color:var(--ink);pointer-events:none;
-  background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
-  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px rgba(255,200,80,.35),0 10px 24px -14px rgba(160,40,0,.55)}
-.tet-chao b{font-weight:800;background:var(--tet-em);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tet-ico{display:block;width:18px;height:18px}
-.tet-ico svg{display:block;width:100%;height:100%}
+/* Bảng lời chúc lớn ở khoảng trống đầu trang, hai bên có đèn lồng */
+.tet-bang{position:absolute;z-index:2;left:0;right:0;top:-48px;display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,3vw,28px);pointer-events:none}
+@media (min-width:880px){.tet-bang{top:-44px}}
+.tet-bt{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6px}
+.tet-bt b{font-weight:800;font-size:clamp(25px,5.6vw,46px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap;
+  background:linear-gradient(180deg,#ff3b2f 0%,#c40f22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,214,120,.9)) drop-shadow(0 8px 14px rgba(190,30,20,.25))}
+.tet-bt small{margin-top:2px;font-weight:700;font-size:clamp(10.5px,2.6vw,15px);letter-spacing:clamp(.12em,.9vw,.32em);white-space:nowrap;text-transform:uppercase;color:var(--tet-gold)}
+@media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]) .tet-bt b{background:linear-gradient(180deg,#fff1b8 0%,#ffc83a 55%,#e8901a 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,150,40,.45))}}
+:root.tet[data-theme="dark"] .tet-bt b{background:linear-gradient(180deg,#fff1b8 0%,#ffc83a 55%,#e8901a 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,150,40,.45))}
+.tet-bd{display:block;width:clamp(24px,5.4vw,38px);margin-top:-20px;transform-origin:50% 0;animation:tetLac 5s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px rgba(200,20,20,.3))}
+.tet-bd-r{animation-delay:-2.4s}
+.tet-bd svg{display:block;width:100%;height:auto}
 
-@media (prefers-reduced-motion:reduce){.tet-den{animation:none}.tet-sky{display:none}}
+/* Nền: hoa văn mây vàng rất nhạt + cành mai, cành đào lớn ở hai góc, nằm sau nội dung */
+.tet-nen{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.tet-hv{position:absolute;inset:0;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cg fill='none' stroke='%23c8860a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M14 52c-6-10 4-20 13-14 2-11 18-14 24-4 6-8 20-4 18 7 9 0 12 11 4 14H18c-6 0-9-6-4-9'/%3E%3Cpath d='M27 38c5 2 5 9-1 9s-6-6-1-8M51 34c4 3 3 9-2 9s-5-5-1-7'/%3E%3Cpath d='M74 12c-4-7 3-13 9-9 2-7 12-8 15-2 5-3 12 0 10 7 6 1 6 9 0 9H78c-4 0-6-3-4-5'/%3E%3Cpath d='M84 6c4 1 4 6 0 6s-4-4-1-5'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px auto repeat}
+@media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]) .tet-hv{opacity:.07;filter:brightness(1.6)}}
+:root.tet[data-theme="dark"] .tet-hv{opacity:.07;filter:brightness(1.6)}
+.tet-gocs{position:absolute;z-index:0;left:0;top:0;width:100%;height:min(100vh,920px);overflow:hidden;pointer-events:none}
+.tet-goc{position:absolute;top:-6px;filter:drop-shadow(0 18px 22px rgba(120,40,0,.18))}
+.tet-goc svg{display:block;width:100%;height:auto}
+.tet-goc-mai{right:-2%;width:clamp(150px,30vw,420px)}
+.tet-goc-dao{left:-2%;width:clamp(150px,27vw,380px);transform:scaleX(-1)}
+@media (max-width:879px){.tet-goc-dao{display:none}.tet-goc-mai{top:54px;width:150px;right:-14px}}
+@media (prefers-color-scheme:dark){:root.tet:not([data-theme="light"]) .tet-goc{opacity:.8}}
+:root.tet[data-theme="dark"] .tet-goc{opacity:.8}
+
+/* Bao lì xì ở góc thẻ Mời cà phê */
+.tet #cafe{position:relative;overflow:visible}
+.tet-lixi{position:absolute!important;z-index:3;top:-22px;right:clamp(14px,4vw,28px);width:clamp(40px,9vw,52px);transform:rotate(11deg);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(160,10,20,.35));animation:tetLac 4.4s ease-in-out infinite alternate}
+.tet-lixi svg{display:block;width:100%;height:auto}
+
+@media (prefers-reduced-motion:reduce){.tet-den,.tet-bd,.tet-lixi{animation:none}.tet-sky{display:none}}
 @media print{.tet-roi,.tet-sky{display:none}}
