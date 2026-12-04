@@ -78,11 +78,11 @@
 @keyframes tetLac{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 
 .tet #cafe{position:relative;overflow:visible}
-.tet-lixi{position:absolute!important;z-index:3;top:-22px;right:clamp(14px,4vw,28px);width:clamp(40px,9vw,52px);transform:rotate(11deg);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(160,10,20,.35))}
+.tet-lixi{position:absolute!important;z-index:3;top:-22px;right:clamp(14px,4vw,28px);width:clamp(40px,9vw,52px);transform:rotate(11deg);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(160,10,20,.35));animation:tetLac 4.4s ease-in-out infinite alternate}
 
 /* Cánh mai rơi (hướng A), nằm sau nội dung */
 .tet-roi{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 @media (hover:none) and (pointer:coarse){.tet-roi{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 160px),transparent)}}
 
-@media (prefers-reduced-motion:reduce){.tet-den,.tet-bd{animation:none}}
+@media (prefers-reduced-motion:reduce){.tet-den,.tet-bd,.tet-lixi{animation:none}}
 @media print{.tet-roi,.tet-nen,.tet-gocs,.tet-sky{display:none}}
