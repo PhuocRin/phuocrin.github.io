@@ -164,30 +164,78 @@
     if (kieu === "a" && !calm) petals();
     if (kieu === "a") nhanh();
   }
-  /* Nhành mai / đào nhỏ ở góc mọi nút, ô kính và ô hình nền. Chừa thanh menu, trình xem hình nền, bảng Xem tất cả,
-     nút có thanh % và phần tử có overflow khác visible (sẽ cắt mất hoa), phần tử quá nhỏ. */
+  /* Cành mai / đào ôm góc trên phải của mọi nút, ô kính và ô hình nền: chạy dọc mép trên rồi rủ xuống mép phải,
+     dài theo kích thước từng ô. Mỗi cỡ (làm tròn 24px) vẽ một lần thành một class CSS dùng chung, nên vài trăm ô vẫn nhẹ.
+     Chừa thanh menu, trình xem hình nền, bảng Xem tất cả, nút có thanh %, phần tử có overflow khác visible, phần tử quá nhỏ. */
   function nhanh() {
-    var SEL = ".btn, .glass, .wp", dem = 0;
+    var SEL = ".btn, .glass, .wp", dem = 0, da = {}, css = document.createElement("style"), PAD = 14;
+    document.head.appendChild(css);
+    function bong(x, y, k, r, mai) {
+      var p = "";
+      for (var i = 0; i < 5; i++) p += mai ? "<ellipse cy='-5.4' rx='3.9' ry='5.3' transform='rotate(" + i * 72 + ")'/>"
+        : "<path d='M0 0C-4.6-2.4-5.4-8.4-2-10.4c1.1-.6 1.6.6 2 1.6.4-1 .9-2.2 2-1.6C5.4-8.4 4.6-2.4 0 0Z' transform='rotate(" + i * 72 + ")'/>";
+      return "<g transform='translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + k + ") rotate(" + r + ")'><g fill='" + (mai ? "#ffd21f" : "#ffb3cc") + "' stroke='" + (mai ? "#d99a00" : "#e0739a") + "' stroke-width='.6'>" + p
+        + "</g><circle r='2.1' fill='" + (mai ? "#f07a10" : "#c2185b") + "'/></g>";
+    }
+    function nu(x, y, r, mai) { return "<ellipse cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' rx='2.4' ry='3.4' transform='rotate(" + r + " " + x.toFixed(1) + " " + y.toFixed(1) + ")' fill='" + (mai ? "#ffe066" : "#ffc6d8") + "' stroke='" + (mai ? "#d99a00" : "#e0739a") + "' stroke-width='.5'/>"; }
+    /* L: dài dọc mép trên, D: dài dọc mép phải; góc ô nằm ở (W-PAD, PAD) trong hình */
+    function ve(L, D, mai) {
+      var W = L + PAD * 2, H = D + PAD * 2, cx = W - PAD, cy = PAD, o = "", i, n, t, x, y;
+      var ngang = "M" + (cx + 8) + " " + (cy - 6) + "C" + (cx - L * .3) + " " + (cy - 4) + " " + (cx - L * .55) + " " + (cy + 5) + " " + (cx - L) + " " + (cy + 1);
+      var doc = "M" + (cx + 6) + " " + (cy - 4) + "C" + (cx + 3) + " " + (cy + D * .35) + " " + (cx - 4) + " " + (cy + D * .6) + " " + (cx + 1) + " " + (cy + D);
+      o += "<path d='" + ngang + "' fill='none' stroke='#6b3d1f' stroke-width='2.4' stroke-linecap='round'/>";
+      if (D > 20) o += "<path d='" + doc + "' fill='none' stroke='#6b3d1f' stroke-width='1.8' stroke-linecap='round'/>";
+      n = Math.max(2, Math.round(L / 30));
+      for (i = 0; i <= n; i++) { t = i / n; x = cx + 6 - (L + 6) * t; y = cy - 4 + Math.sin(t * 3.1) * 5 + (i % 2 ? 5 : -4);
+        o += i === n ? nu(x - 2, y, -60, mai) : bong(x, y, +(0.95 - t * .3 + (i % 3) * .06).toFixed(2), i * 37 % 72, mai);
+        if (mai && i % 3 === 1) o += "<path d='M" + x.toFixed(1) + " " + (y + 4).toFixed(1) + "q6 5 12 2-6-6-12-2Z' fill='#5fa83a'/>"; }
+      if (D > 20) { n = Math.max(1, Math.round(D / 32));
+        for (i = 1; i <= n; i++) { t = i / n; x = cx + (i % 2 ? 5 : -4); y = cy + D * t;
+          o += i === n ? nu(x, y + 2, 10, mai) : bong(x, y, +(0.85 - t * .25).toFixed(2), i * 29 % 72, mai); } }
+      return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + W + " " + H + "'>" + o + "</svg>";
+    }
+    function lop(L, D, mai) {
+      var k = "tn" + L + "x" + D + (mai ? "m" : "d");
+      if (!da[k]) { /* insertRule từng quy tắc, không ghi lại cả khối style (Safari sẽ đứng vì phải đọc lại toàn bộ) */
+        da[k] = 1;
+        try { css.sheet.insertRule("." + k + "{width:" + (L + PAD * 2) + "px;height:" + (D + PAD * 2) + "px;background-image:url(\"data:image/svg+xml," + encodeURIComponent(ve(L, D, mai)) + "\")}", css.sheet.cssRules.length); } catch (e) {}
+      }
+      return k;
+    }
+    function co(el) {
+      var w = el.offsetWidth, h = el.offsetHeight, r = 40, wp = el.classList.contains("wp"), nut = el.classList.contains("btn");
+      var L = Math.min(Math.round(w * (nut ? .7 : wp ? .6 : .55) / r) * r, 300), D = wp || nut ? 0 : Math.min(Math.round(h * .4 / r) * r, 168); /* nút đứng sát nhau nên chỉ chạy mép trên */
+      return [Math.max(L, 48), D];
+    }
     function want(el) {
       if (el.closest(".nav, .viewer, .sheet, .vdl, .lens, .lens-inner, .me, .xt, .tet-nhanh")) return false;
       var cs = getComputedStyle(el);
       if (cs.display === "none" || cs.overflow !== "visible" && cs.overflowY !== "visible") return false;
       return el.offsetWidth >= 60;
     }
-    function gan(el) {
-      if (el._tn) { if (el._tn.parentNode !== el) el.appendChild(el._tn); return; }
-      if (!want(el)) return;
-      var c = document.createElement("i"); c.setAttribute("aria-hidden", "true");
-      c.className = "tet-nhanh" + (dem++ % 2 ? " dao" : "") + (el.offsetWidth > 420 ? " lon" : "") + (el.id === "cafe" ? " trai" : ""); /* thẻ cà phê: cài bên trái, chừa góc phải cho bao lì xì */
-      if (getComputedStyle(el).position === "static") el.style.position = "relative"; /* để nhành hoa bám đúng góc nút */
-      el._tn = c; el.appendChild(c);
-    }
-    function quet(r) {
+    /* Đọc cỡ mọi ô trước rồi mới gắn cành, để trình duyệt không phải tính lại bố cục sau từng ô */
+    function quet(r, lai) {
       if (r.nodeType !== 1 || r.classList.contains("tet-nhanh")) return;
-      if (r.matches(SEL)) gan(r);
-      var l = r.querySelectorAll(SEL); for (var i = 0; i < l.length; i++) gan(l[i]);
+      var l = [].slice.call(r.querySelectorAll(SEL)); if (r.matches(SEL)) l.unshift(r);
+      var viec = [], i, el, c;
+      for (i = 0; i < l.length; i++) {
+        el = l[i]; c = el._tn;
+        if (c) { if (c.parentNode !== el) el.appendChild(c); if (!lai) continue; }
+        else if (!want(el)) continue;
+        if (!el.offsetWidth) continue;
+        viec.push([el, co(el), getComputedStyle(el).position === "static"]);
+      }
+      for (i = 0; i < viec.length; i++) {
+        el = viec[i][0]; c = el._tn;
+        if (!c) { c = document.createElement("i"); c.setAttribute("aria-hidden", "true"); c._mai = dem++ % 2 === 0; el._tn = c;
+          if (viec[i][2]) el.style.position = "relative"; /* để cành bám đúng góc */
+          el.appendChild(c); }
+        c.className = "tet-nhanh " + lop(viec[i][1][0], viec[i][1][1], c._mai) + (el.id === "cafe" ? " trai" : ""); /* thẻ cà phê: cành bên trái, chừa góc phải cho bao lì xì */
+      }
     }
     quet(document.body);
+    var hen = 0;
+    addEventListener("resize", function () { clearTimeout(hen); hen = setTimeout(function () { quet(document.body, true); }, 300); });
     if (!window.MutationObserver) return;
     var q = [], raf = 0;
     new MutationObserver(function (ms) {
@@ -197,6 +245,7 @@
       }
       if (!raf) raf = requestAnimationFrame(function () { raf = 0; var l = q; q = []; for (var k = 0; k < l.length; k++) if (l[k].isConnected) quet(l[k]); });
     }).observe(document.body, { childList: true, subtree: true });
+    addEventListener("load", function () { quet(document.body, true); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decor); else decor();
 
