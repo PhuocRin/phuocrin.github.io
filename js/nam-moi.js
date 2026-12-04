@@ -1,17 +1,11 @@
-/* Giao diện Tết Dương lịch: tự bật từ TU tới hết DEN theo giờ Việt Nam (nối liền sau Noel, trước Tết Nguyên Đán).
-   Cùng cách bật với js/noel.js. Xem thử: ?giaodien=duong (thêm &kieu=a|b để xem từng hướng, &ngay=2026-12-31 để giả như hôm đó).
-   Tắt gấp: đổi TAT thành true. */
+/* Giao diện Tết Dương lịch. Lịch, công tắc tắt gấp và link xem thử nằm ở js/mua.js; file này chỉ được tải khi mua.js chọn "duong". */
 (function () {
-  var TAT = false;
-  var TU = "2026-12-28", DEN = "2027-01-03", KIEU = "a";
-  var P = location.search, G = (/[?&]giaodien=([a-z]+)/.exec(P) || [])[1];
-  var THAT = new Date(Date.now() + 252e5).toISOString().slice(0, 10); /* hôm nay theo giờ VN (UTC+7) */
-  var NGAY = (/[?&]ngay=(\d{4}-\d\d-\d\d)/.exec(P) || [])[1] || THAT;
-  var on = G ? G === "duong" : !TAT && NGAY >= TU && NGAY <= DEN;
+  var M = window.RinMua;
+  var on = !!M && M.ten === "duong";
+  var THAT = on ? M.that : "", NGAY = on ? M.ngay : ""; /* NGAY khác THAT khi xem thử với ?ngay= */
   if (!on) return;
-  var kieu = (/[?&]kieu=([ab])/.exec(P) || [])[1] || KIEU;
   var root = document.documentElement;
-  root.classList.add("nam-moi", "nm-" + kieu);
+  root.classList.add("nam-moi", "nm-a");
   var SHIFT = Date.parse(NGAY + "T00:00:00Z") - Date.parse(THAT + "T00:00:00Z"); /* giả lập ngày khi xem thử */
   function now() { return Date.now() + SHIFT; }
 
@@ -28,7 +22,7 @@
     return "Còn " + pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) + " nữa là sang";
   }
   function bar() {
-    var m = document.querySelectorAll('meta[name="theme-color"]'), c = kieu === "a" ? ["#060816", "#f8f2e6"] : ["#0e0b07", "#f7f2e8"];
+    var m = document.querySelectorAll('meta[name="theme-color"]'), c = ["#060816", "#f8f2e6"];
     for (var i = 0; i < m.length; i++) m[i].setAttribute("content", /dark/.test(m[i].getAttribute("media") || "") ? c[0] : c[1]);
   }
   /* Sao kim tuyến treo hai bên iPhone đầu trang chủ */
@@ -39,8 +33,7 @@
       + '<path transform="translate(20 ' + (len + 20) + ')" d="M0-18 5.3-7.3 0-2Z" fill="#fff" opacity=".45"/></svg>';
   }
   /* Dây kim tuyến treo sao và quả châu ở góc đầu trang (mọi trang) */
-  var MAU = kieu === "a" ? { v: ["#fff1b0", "#d39a00"], b: ["#ffffff", "#8e9ac4"], c: ["#7f93ff", "#1d2b8f"], d: "#d39a00" }
-                         : { v: ["#fff1c8", "#c99a3a"], b: ["#fffaf0", "#cbb48a"], c: ["#ffd9c8", "#c47a5a"], d: "#c99a3a" };
+  var MAU = { v: ["#fff1b0", "#d39a00"], b: ["#ffffff", "#8e9ac4"], c: ["#7f93ff", "#1d2b8f"], d: "#d39a00" };
   function day(id) {
     var g = '<defs><linearGradient id="' + id + 'v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + MAU.v[0] + '"/><stop offset="1" stop-color="' + MAU.v[1] + '"/></linearGradient>'
       + '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + MAU.b[0] + '"/><stop offset="1" stop-color="' + MAU.b[1] + '"/></linearGradient>'
@@ -71,22 +64,22 @@
     if (hero && st) {
       /* Bảng chào năm mới ở khoảng trống đầu trang chủ */
       var bn = document.createElement("div"); bn.className = "nm-bang"; bn.setAttribute("aria-hidden", "true");
-      bn.innerHTML = '<span class="nm-bd">' + sao("nmB1", MAU.v[0], MAU.v[1], 26) + '</span><span class="nm-bt"><small></small><b>' + Y + '</b>' + (kieu === "a" ? '<i class="nm-day"></i>' : '') + '</span><span class="nm-bd nm-bd-r">' + sao("nmB2", MAU.b[0], MAU.b[1], 40) + '</span>';
+      bn.innerHTML = '<span class="nm-bd">' + sao("nmB1", MAU.v[0], MAU.v[1], 26) + '</span><span class="nm-bt"><small></small><b>' + Y + '</b>' + '<i class="nm-day"></i>' + '</span><span class="nm-bd nm-bd-r">' + sao("nmB2", MAU.b[0], MAU.b[1], 40) + '</span>';
       var sm = bn.querySelector("small");
       (function tick() { sm.textContent = loi(); if (GIAO - now() > 0 && GIAO - now() < 864e5) setTimeout(tick, 1000 - now() % 1000); })();
       hero.insertBefore(bn, hero.firstChild);
-      var vang = ["#fff1b0", "#d39a00"], bac = kieu === "a" ? ["#ffffff", "#8e9ac4"] : ["#fff6dc", "#c99a3a"];
+      var vang = ["#fff1b0", "#d39a00"], bac = ["#ffffff", "#8e9ac4"];
       [["l1", vang, 18], ["l2", bac, 58], ["r1", bac, 6], ["r2", vang, 44]].forEach(function (x) {
         var e = document.createElement("div"); e.className = "nm-sao nm-sao-" + x[0]; e.innerHTML = sao("nmS" + x[0], x[1][0], x[1][1], x[2]); st.appendChild(e);
       });
-      if (kieu === "a" && !calm) {
+      if (!calm) {
         var sky = document.createElement("canvas"); sky.className = "nm-sky"; sky.setAttribute("aria-hidden", "true");
         hero.insertBefore(sky, hero.firstChild);
         fireworks(sky, hero, [st, bn]);
       }
     }
-    if (kieu === "b" && !calm) sparkles();
-    if (kieu === "a") { if (!calm) kimtuyen(); chum(); }
+    if (!calm) kimtuyen();
+    chum();
   }
   /* Chùm sao kim tuyến nhỏ ở góc mọi nút, ô kính, ô hình nền (vàng, bạc xen kẽ). Chừa thanh menu, trình xem hình nền,
      bảng Xem tất cả, nút có thanh %, phần tử có overflow khác visible, phần tử quá nhỏ; mục Đồ dùng chỉ cài ở thẻ. */
@@ -171,7 +164,7 @@
     return th ? th === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
-  /* Hướng A: pháo hoa thưa quanh iPhone đầu trang (máy tính thêm quanh bảng chào), nằm sau nội dung.
+  /* Pháo hoa thưa quanh iPhone đầu trang (máy tính thêm quanh bảng chào), nằm sau nội dung.
      Chỉ chạy khi đầu trang đang hiện, tab đang mở, không mở trình xem hình nền. */
   function fireworks(cv, hero, zones) {
     var ctx = cv.getContext("2d"); if (!ctx) return;
@@ -218,40 +211,5 @@
     document.addEventListener("visibilitychange", go);
     setInterval(go, 1000);
     go();
-  }
-
-  /* Hướng B: vài ngôi sao kim tuyến đứng yên, nhấp nháy chậm, nằm sau nội dung (mọi trang). */
-  function sparkles() {
-    var cv = document.createElement("canvas"); cv.className = "nm-lap"; cv.setAttribute("aria-hidden", "true");
-    document.body.appendChild(cv);
-    var ctx = cv.getContext("2d"); if (!ctx) return;
-    var W = 0, H = 0, R = 1, st = [], run = true, last = 0;
-    function make() { return { x: Math.random(), y: Math.random(), s: 4 + Math.random() * 7, p: Math.random() * 6.28, v: .5 + Math.random() * .9 }; }
-    function size() {
-      R = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-      cv.width = Math.round(W * R); cv.height = Math.round(H * R);
-      var n = Math.min(18, Math.max(8, Math.round(W * H / 50000)));
-      while (st.length < n) st.push(make()); st.length = n;
-    }
-    function star(x, y, s) {
-      ctx.beginPath(); ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s);
-      ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill();
-    }
-    function frame(t) {
-      if (!run) return;
-      requestAnimationFrame(frame);
-      if (t - last < 48) return; last = t; /* nhấp nháy chậm nên chỉ vẽ ~20 khung/giây cho nhẹ máy */
-      ctx.setTransform(R, 0, 0, R, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (root.style.overflow === "hidden") return;
-      ctx.fillStyle = dark() ? "#f3d68a" : "#c9952a";
-      for (var i = 0; i < st.length; i++) {
-        var a = st[i], k = .5 + .5 * Math.sin(t / 1000 * a.v + a.p);
-        ctx.globalAlpha = .15 + k * .7; star(a.x * W, a.y * H, a.s * (.55 + k * .45));
-      }
-      ctx.globalAlpha = 1;
-    }
-    size(); addEventListener("resize", size);
-    document.addEventListener("visibilitychange", function () { run = !document.hidden; if (run) requestAnimationFrame(frame); });
-    requestAnimationFrame(frame);
   }
 })();

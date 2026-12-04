@@ -1,18 +1,12 @@
-/* Giao diện Tết Nguyên Đán: tự bật từ TU tới hết DEN theo giờ Việt Nam (nối liền sau Tết Dương lịch).
-   Cùng cách bật với js/noel.js. Xem thử: ?giaodien=am (thêm &kieu=a|b để xem từng hướng, &ngay=2027-02-06 để giả như hôm đó).
-   Tắt gấp: đổi TAT thành true. Năm sau: sửa TU, DEN, MUNG1 và TEN_NAM. */
+/* Giao diện Tết Nguyên Đán. Lịch, công tắc tắt gấp và link xem thử nằm ở js/mua.js; file này chỉ được tải khi mua.js chọn "am". */
 (function () {
-  var TAT = false;
-  var TU = "2027-01-04", DEN = "2027-02-15", KIEU = "a";
-  var MUNG1 = "2027-02-06", TEN_NAM = "Đinh Mùi";
-  var P = location.search, G = (/[?&]giaodien=([a-z]+)/.exec(P) || [])[1];
-  var THAT = new Date(Date.now() + 252e5).toISOString().slice(0, 10); /* hôm nay theo giờ VN (UTC+7) */
-  var NGAY = (/[?&]ngay=(\d{4}-\d\d-\d\d)/.exec(P) || [])[1] || THAT;
-  var on = G ? G === "am" : !TAT && NGAY >= TU && NGAY <= DEN;
+  var M = window.RinMua;
+  var on = !!M && M.ten === "am";
+  var MUNG1 = "2027-02-06", TEN_NAM = "Đinh Mùi"; /* năm sau: sửa ngày mùng 1 và tên năm (lịch bật tắt ở js/mua.js) */
+  var THAT = on ? M.that : "", NGAY = on ? M.ngay : ""; /* NGAY khác THAT khi xem thử với ?ngay= */
   if (!on) return;
-  var kieu = (/[?&]kieu=([ab])/.exec(P) || [])[1] || KIEU;
   var root = document.documentElement;
-  root.classList.add("tet", "tet-" + kieu);
+  root.classList.add("tet", "tet-a");
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SHIFT = Date.parse(NGAY + "T00:00:00Z") - Date.parse(THAT + "T00:00:00Z"); /* giả lập ngày khi xem thử */
   function now() { return Date.now() + SHIFT; }
@@ -27,7 +21,7 @@
   else chao = ["Chúc mừng năm mới", "Xuân " + TEN_NAM + " " + Y];
 
   function bar() {
-    var m = document.querySelectorAll('meta[name="theme-color"]'), c = kieu === "a" ? ["#14070a", "#fbf0e1"] : ["#160607", "#f8f1e6"];
+    var m = document.querySelectorAll('meta[name="theme-color"]'), c = ["#14070a", "#fbf0e1"];
     for (var i = 0; i < m.length; i++) m[i].setAttribute("content", /dark/.test(m[i].getAttribute("media") || "") ? c[0] : c[1]);
   }
 
@@ -44,39 +38,32 @@
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ') rotate(' + (r || 0) + ')"><g fill="url(#tD)" stroke="#e0739a" stroke-width=".45">' + p + '</g>'
       + '<circle r="2" fill="#c2185b"/><path stroke="#a3124a" stroke-width=".5" stroke-linecap="round" d="M0 0 1.2-3.4M0 0 3.3-1M0 0 2 2.8M0 0-2 2.8M0 0-3.3-1M0 0-1.2-3.4"/></g>';
   }
-  /* hoa vẽ nét vàng (hướng B, kiểu khảm vàng trên sơn mài) */
-  function net(x, y, s, r) {
-    var p = "";
-    for (var k = 0; k < 5; k++) p += '<ellipse cx="0" cy="-5.4" rx="3.6" ry="5" transform="rotate(' + (k * 72) + ')"/>';
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ') rotate(' + (r || 0) + ')" fill="none" stroke="url(#tV)" stroke-width=".9">' + p + '<circle r="1.6" fill="url(#tV)"/></g>';
-  }
   function nu(x, y, r) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="2.6" ry="3.6" transform="rotate(' + r + ' ' + x + ' ' + y + ')" fill="#ffd23f" stroke="#d99a00" stroke-width=".5"/>'; }
   var DEFS = '<defs><radialGradient id="tM" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#fff6b0"/><stop offset=".55" stop-color="#ffd21f"/><stop offset="1" stop-color="#f6b400"/></radialGradient>'
     + '<radialGradient id="tD" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#fff2f6"/><stop offset=".6" stop-color="#ffb3cc"/><stop offset="1" stop-color="#f27aa3"/></radialGradient>'
-    + '<linearGradient id="tV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8a"/><stop offset=".5" stop-color="#c99428"/><stop offset="1" stop-color="#e8c060"/></linearGradient>'
     + '<linearGradient id="tB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4a2a16"/></linearGradient></defs>';
-  var B = kieu === "a" ? "url(#tB)" : "url(#tV)";
-  function hoa(kind) { return kieu === "b" ? net : kind === "mai" ? mai : dao; }
+  var B = "url(#tB)";
+  function hoa(kind) { return kind === "mai" ? mai : dao; }
 
   /* Cành mai cạnh iPhone đầu trang chủ */
   function canh() {
-    var f = hoa("mai"), w = kieu === "a" ? [5.5, 3] : [2.2, 1.4];
+    var f = hoa("mai"), w = [5.5, 3];
     return '<svg viewBox="0 0 150 170" aria-hidden="true">' + DEFS
       + '<path d="M8 168C26 140 34 118 52 98c14-16 34-26 50-46 9-12 14-26 26-38" fill="none" stroke="' + B + '" stroke-width="' + w[0] + '" stroke-linecap="round"/>'
       + '<path d="M52 98c-12-6-20-18-24-32M80 70c10 4 26 4 40 0M100 50c-6-10-6-22-2-32M34 128c12 2 24 8 32 18" fill="none" stroke="' + B + '" stroke-width="' + w[1] + '" stroke-linecap="round"/>'
       + f(128, 14, 1.25, 10) + f(102, 46, 1.1, -14) + f(80, 70, 1.3, 22) + f(120, 70, 1, 4) + f(28, 64, 1.05, -8)
       + f(54, 96, 1.2, 30) + f(66, 144, 1, 12) + f(36, 126, 1.15, -20)
-      + (kieu === "a" ? nu(140, 4, 20) + nu(112, 34, -10) + nu(20, 54, -30) + nu(44, 110, 10) : "") + '</svg>';
+      + nu(140, 4, 20) + nu(112, 34, -10) + nu(20, 54, -30) + nu(44, 110, 10) + '</svg>';
   }
   /* Cành lớn ở góc đầu trang (mọi trang) */
   function goc(kind) {
-    var f = hoa(kind), w = kieu === "a" ? [7, 3.6] : [2.4, 1.5];
+    var f = hoa(kind), w = [7, 3.6];
     return '<svg viewBox="0 0 320 260" aria-hidden="true">' + DEFS
       + '<path d="M320 18C262 30 214 58 176 98c-30 32-62 50-104 62-26 8-46 24-62 50" fill="none" stroke="' + B + '" stroke-width="' + w[0] + '" stroke-linecap="round"/>'
       + '<path d="M232 50c-8-18-6-34 4-46M176 98c18 8 40 10 62 2M120 138c-6-20-2-40 10-56M72 160c4 22 0 46-12 64" fill="none" stroke="' + B + '" stroke-width="' + w[1] + '" stroke-linecap="round"/>'
       + f(300, 22, 1.9, 8) + f(262, 34, 1.6, -20) + f(236, 6, 1.4, 14) + f(238, 102, 1.7, 30) + f(206, 72, 1.5, -6)
       + f(176, 98, 1.8, 20) + f(134, 84, 1.5, -24) + f(124, 136, 1.7, 6) + f(84, 150, 1.6, 40) + f(60, 222, 1.5, -10) + f(40, 188, 1.3, 18)
-      + (kieu === "a" && kind === "mai" ? nu(312, 46, 20) + nu(214, 18, -15) + nu(160, 74, 30) + nu(100, 112, -20) : "") + '</svg>';
+      + (kind === "mai" ? nu(312, 46, 20) + nu(214, 18, -15) + nu(160, 74, 30) + nu(100, 112, -20) : "") + '</svg>';
   }
   var DEN_L = '<svg viewBox="0 0 48 118" aria-hidden="true"><defs>'
     + '<radialGradient id="tL" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff6a4d"/><stop offset=".55" stop-color="#e01b24"/><stop offset="1" stop-color="#9c0a16"/></radialGradient>'
@@ -107,32 +94,13 @@
   })();
   /* Câu đối hai bên trang (màn máy tính rộng) */
   var CAU = [["An", "Khang", "Thịnh", "Vượng"], ["Vạn", "Sự", "Như", "Ý"]];
-  /* Ấn son "Xuân" (hướng B) */
-  var AN = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="7" fill="#b3121f"/><rect x="7" y="7" width="50" height="50" rx="4" fill="none" stroke="#ffe3a0" stroke-width="1.4" opacity=".85"/>'
-    + '<text x="32" y="35" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="19" fill="#fff4d6">Xuân</text>'
-    + '<text x="32" y="50" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="600" font-size="8.6" letter-spacing=".6" fill="#ffd77a">' + TEN_NAM.toUpperCase() + '</text></svg>';
-  /* Vòng hoa văn trống đồng cách điệu, nét vàng rất nhạt (hướng B) */
-  function trong() {
-    var r = '', i;
-    for (i = 0; i < 14; i++) r += '<path d="M0-30L5-8 0-12-5-8Z" transform="rotate(' + (i * 360 / 14) + ')"/>';
-    var tick = '';
-    for (i = 0; i < 72; i++) tick += '<path d="M0-118v10" transform="rotate(' + (i * 5) + ')"/>';
-    var ring = '';
-    for (i = 0; i < 18; i++) ring += '<circle cx="0" cy="-150" r="6" transform="rotate(' + (i * 20) + ')"/>';
-    return '<svg viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">'
-      + '<circle r="40"/><circle r="70"/><circle r="100"/><circle r="128"/><circle r="172"/><circle r="194"/>'
-      + '<g fill="currentColor" stroke="none">' + r + '</g><g>' + tick + '</g><g>' + ring + '</g>'
-      + '<path d="M-60 0c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0" transform="translate(0 -85)"/>'
-      + '<path d="M-60 0c10-12 20-12 30 0s20 12 30 0 20-12 30 0 20 12 30 0" transform="rotate(180) translate(0 -85)"/></g></svg>';
-  }
 
   function decor() {
     bar();
-    if (kieu === "a") { var nen = document.createElement("div"); nen.className = "tet-nen"; nen.setAttribute("aria-hidden", "true"); document.body.insertBefore(nen, document.body.firstChild); }
+    var nen = document.createElement("div"); nen.className = "tet-nen"; nen.setAttribute("aria-hidden", "true"); document.body.insertBefore(nen, document.body.firstChild);
     /* cành lớn chỉ ở đầu trang, cuộn xuống thì đi theo trang (không nằm sau chữ lúc đọc) */
     var gw = document.createElement("div"); gw.className = "tet-gocs" + (document.querySelector(".hero .stage") ? "" : " tet-gocs-con"); /* trang con: cành nhỏ hơn để không chạm tiêu đề */ gw.setAttribute("aria-hidden", "true");
-    gw.innerHTML = (kieu === "b" ? '<div class="tet-trong">' + trong() + '</div>' : '')
-      + (kieu === "a" ? CAU.map(function (c, i) { return '<div class="tet-cau tet-cau-' + (i ? "r" : "l") + '"><span>' + c.join("</span><span>") + '</span></div>'; }).join("") : "")
+    gw.innerHTML = CAU.map(function (c, i) { return '<div class="tet-cau tet-cau-' + (i ? "r" : "l") + '"><span>' + c.join("</span><span>") + '</span></div>'; }).join("")
       + '<div class="tet-goc tet-goc-mai">' + goc("mai") + '</div><div class="tet-goc tet-goc-dao">' + goc("dao") + '</div>';
     var au = document.querySelector("body > .aura"); /* đặt sau lớp nền màu để cành hoa, câu đối không bị nhuộm mờ */
     document.body.insertBefore(gw, au ? au.nextSibling : document.body.firstChild);
@@ -142,10 +110,10 @@
     if (hero && st) {
       var c = document.createElement("div"); c.className = "tet-canh"; c.innerHTML = canh(); st.appendChild(c);
       ["l", "r"].forEach(function (s) { var e = document.createElement("div"); e.className = "tet-den tet-den-" + s; e.innerHTML = DEN_L; st.appendChild(e); });
-      if (kieu === "a") { var ph = document.createElement("div"); ph.className = "tet-phao-st"; ph.innerHTML = PHAO; st.appendChild(ph); }
+      var ph = document.createElement("div"); ph.className = "tet-phao-st"; ph.innerHTML = PHAO; st.appendChild(ph);
       var bn = document.createElement("div"); bn.className = "tet-bang"; bn.setAttribute("aria-hidden", "true");
-      bn.innerHTML = (kieu === "a" ? '<span class="tet-phao">' + PHAO + '</span><span class="tet-bd">' + DEN_L + '</span>' : '<span class="tet-an">' + AN + '</span>')
-        + '<span class="tet-bt"><b></b><small></small></span>' + (kieu === "a" ? '<span class="tet-bd tet-bd-r">' + DEN_L + '</span><span class="tet-phao tet-phao-r">' + PHAO + '</span>' : '');
+      bn.innerHTML = '<span class="tet-phao">' + PHAO + '</span><span class="tet-bd">' + DEN_L + '</span><span class="tet-bt"><b></b><small></small></span>'
+        + '<span class="tet-bd tet-bd-r">' + DEN_L + '</span><span class="tet-phao tet-phao-r">' + PHAO + '</span>';
       bn.querySelector("b").textContent = chao[0];
       var sm = bn.querySelector("small");
       if (con === 1) (function tick() { /* đêm 29 tháng Chạp: đếm từng giây tới giao thừa */
@@ -155,14 +123,14 @@
         setTimeout(tick, 1000 - now() % 1000);
       })(); else sm.textContent = chao[1];
       hero.insertBefore(bn, hero.firstChild);
-      if (kieu === "a" && !calm) {
+      if (!calm) {
         var sky = document.createElement("canvas"); sky.className = "tet-sky"; sky.setAttribute("aria-hidden", "true");
         hero.insertBefore(sky, hero.firstChild);
         fireworks(sky, hero, [st, bn]);
       }
     }
-    if (kieu === "a" && !calm) petals();
-    if (kieu === "a") nhanh();
+    if (!calm) petals();
+    nhanh();
   }
   /* Nhành mai / đào nhỏ ở góc mọi nút, ô kính và ô hình nền. Chừa thanh menu, trình xem hình nền, bảng Xem tất cả,
      nút có thanh % và phần tử có overflow khác visible (sẽ cắt mất hoa), phần tử quá nhỏ. */
@@ -205,7 +173,7 @@
     var th = root.getAttribute("data-theme");
     return th ? th === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
   }
-  /* Hướng A: pháo hoa quanh iPhone (máy tính thêm quanh bảng chúc), nằm sau nội dung; chỉ chạy khi đầu trang đang hiện. */
+  /* Pháo hoa quanh iPhone (máy tính thêm quanh bảng chúc), nằm sau nội dung; chỉ chạy khi đầu trang đang hiện. */
   function fireworks(cv, hero, zones) {
     if (calm) return;
     var ctx = cv.getContext("2d"); if (!ctx) return;
@@ -256,7 +224,7 @@
     go();
   }
 
-  /* Hướng A: vài cánh mai (ít cánh đào) rơi thưa, nằm sau nội dung. */
+  /* Vài cánh mai (ít cánh đào) rơi thưa, nằm sau nội dung. */
   function petals() {
     var cv = document.createElement("canvas"); cv.className = "tet-roi"; cv.setAttribute("aria-hidden", "true");
     document.body.appendChild(cv);
