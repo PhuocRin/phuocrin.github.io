@@ -20,8 +20,13 @@
   function back(mmdd, n) { var x = new Date(Y + "-" + mmdd + "T12:00:00"); x.setDate(x.getDate() - n); return pad(x.getMonth() + 1) + "-" + pad(x.getDate()); }
   if (md >= "12-01") chao = ["Đón năm mới", String(Y)];
   else if (!t || md < back(t[0], 7)) chao = ["Chúc mừng năm mới", String(Y)];
-  else if (md < t[0]) chao = ["Sắp Tết", t[1]];
-  else chao = ["Xuân", t[1] + " an khang"];
+  else if (md < t[0]) chao = ["Sắp Tết rồi", "Xuân " + t[1] + " " + Y];
+  else chao = ["Chúc mừng năm mới", "Xuân " + t[1] + " " + Y];
+  /* Thanh địa chỉ Safari cùng màu nền Tết */
+  function bar() {
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", /dark/.test(m[i].getAttribute("media") || "") ? "#14070a" : "#fbf0e1");
+  }
 
   /* Hoa mai 5 cánh */
   function mai(x, y, s, r) {
@@ -31,8 +36,15 @@
       + '<circle r="2.3" fill="#f07a10"/><g stroke="#c84f0a" stroke-width=".55" stroke-linecap="round">'
       + '<path d="M0 0 1.5-3.3M0 0 3.3-.6M0 0 1.9 2.8M0 0-1.9 2.8M0 0-3.3-.6M0 0-1.5-3.3"/></g></g>';
   }
+  function dao(x, y, s, r) {
+    var p = "";
+    for (var k = 0; k < 5; k++) p += '<path d="M0 0C-4.6-2.4-5.4-8.4-2-10.4c1.1-.6 1.6.6 2 1.6.4-1 .9-2.2 2-1.6C5.4-8.4 4.6-2.4 0 0Z" transform="rotate(' + (k * 72) + ')"/>';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ') rotate(' + (r || 0) + ')"><g fill="url(#tD)" stroke="#e0739a" stroke-width=".45">' + p + '</g>'
+      + '<circle r="2" fill="#c2185b"/><g stroke="#a3124a" stroke-width=".5" stroke-linecap="round"><path d="M0 0 1.2-3.4M0 0 3.3-1M0 0 2 2.8M0 0-2 2.8M0 0-3.3-1M0 0-1.2-3.4"/></g></g>';
+  }
   function nu(x, y, r) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="2.6" ry="3.6" transform="rotate(' + r + ' ' + x + ' ' + y + ')" fill="#ffd23f" stroke="#d99a00" stroke-width=".5"/>'; }
   var DEFS = '<defs><radialGradient id="tM" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#fff6b0"/><stop offset=".55" stop-color="#ffd21f"/><stop offset="1" stop-color="#f6b400"/></radialGradient>'
+    + '<radialGradient id="tD" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#fff2f6"/><stop offset=".6" stop-color="#ffb3cc"/><stop offset="1" stop-color="#f27aa3"/></radialGradient>'
     + '<linearGradient id="tB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4a2a16"/></linearGradient></defs>';
   /* Cành mai vươn lên cạnh iPhone */
   var CANH = '<svg viewBox="0 0 150 170" aria-hidden="true">' + DEFS
@@ -43,6 +55,18 @@
     + mai(54, 96, 1.2, 30) + mai(66, 144, 1, 12) + mai(36, 126, 1.15, -20) + mai(98, 20, .8, 0)
     + nu(140, 4, 20) + nu(112, 34, -10) + nu(90, 58, 30) + nu(20, 54, -30) + nu(76, 150, 50) + nu(44, 110, 10)
     + '</svg>';
+  function goc(kind) {
+    var f = kind === "mai" ? mai : dao;
+    return '<svg viewBox="0 0 320 260" aria-hidden="true">' + DEFS
+      + '<path d="M320 18C262 30 214 58 176 98c-30 32-62 50-104 62-26 8-46 24-62 50" fill="none" stroke="url(#tB)" stroke-width="7" stroke-linecap="round"/>'
+      + '<path d="M232 50c-8-18-6-34 4-46M176 98c18 8 40 10 62 2M120 138c-6-20-2-40 10-56M72 160c4 22 0 46-12 64" fill="none" stroke="url(#tB)" stroke-width="3.6" stroke-linecap="round"/>'
+      + '<g fill="#5fa83a"><path d="M196 86q12-12 26-6-12 13-26 6Z"/><path d="M96 150q6-14 21-14-7 14-21 14Z"/></g>'
+      + f(300, 22, 1.9, 8) + f(262, 34, 1.6, -20) + f(236, 6, 1.4, 14) + f(238, 102, 1.7, 30) + f(206, 72, 1.5, -6)
+      + f(176, 98, 1.8, 20) + f(134, 84, 1.5, -24) + f(124, 136, 1.7, 6) + f(84, 150, 1.6, 40) + f(60, 222, 1.5, -10)
+      + f(40, 188, 1.3, 18) + f(150, 118, 1.1, 0) + f(276, 70, 1.1, 50)
+      + (kind === "mai" ? nu(312, 46, 20) + nu(214, 18, -15) + nu(160, 74, 30) + nu(100, 112, -20) + nu(58, 254, 10) : "")
+      + '</svg>';
+  }
   /* Đèn lồng đỏ, dây treo lắc nhẹ */
   var DEN_L = '<svg viewBox="0 0 48 118" aria-hidden="true"><defs>'
     + '<radialGradient id="tL" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff6a4d"/><stop offset=".55" stop-color="#e01b24"/><stop offset="1" stop-color="#9c0a16"/></radialGradient>'
@@ -53,20 +77,37 @@
     + '<ellipse cx="17" cy="42" rx="5" ry="9" fill="#fff" opacity=".22"/>'
     + '<rect x="15" y="75" width="18" height="6" rx="2" fill="url(#tG)"/><circle cx="24" cy="84" r="2.4" fill="#ffd25a"/>'
     + '<path d="M20 86h8l1 28q-5 3-10 0Z" fill="#e01b24"/><path d="M22 88v24M24 88v25M26 88v24" stroke="#ff7a6a" stroke-width=".6"/></svg>';
-  var ICON = '<svg viewBox="-10 -10 20 20" aria-hidden="true">' + DEFS + mai(0, 0, 1.05, 0) + '</svg>';
+  /* Bao lì xì dán ở góc thẻ Mời cà phê */
+  var LIXI = '<svg viewBox="0 0 60 84" aria-hidden="true"><defs><linearGradient id="tX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3340"/><stop offset="1" stop-color="#b00d1f"/></linearGradient>'
+    + '<linearGradient id="tY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#c48a12"/></linearGradient></defs>'
+    + '<rect x="1" y="1" width="58" height="82" rx="7" fill="url(#tX)"/><path d="M1 8a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7v14Q30 40 1 22Z" fill="#c8101f"/>'
+    + '<path d="M1 22Q30 40 59 22" fill="none" stroke="url(#tY)" stroke-width="1.6"/><circle cx="30" cy="31" r="9" fill="url(#tY)"/>'
+    + '<g transform="translate(30 31) scale(.95)" fill="#c8101f"><ellipse cy="-4.2" rx="2.6" ry="3.6"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(72)"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(144)"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(216)"/><ellipse cy="-4.2" rx="2.6" ry="3.6" transform="rotate(288)"/></g>'
+    + '<g fill="none" stroke="url(#tY)" stroke-width="1.2" opacity=".85"><path d="M10 58q6-6 12 0t12 0 12 0 8 0"/><path d="M10 68q6-6 12 0t12 0 12 0 8 0"/></g>'
+    + '<rect x="4" y="4" width="52" height="76" rx="5" fill="none" stroke="url(#tY)" stroke-width=".9" opacity=".7"/></svg>';
 
   function decor() {
+    bar();
+    var nen = document.createElement("div"); nen.className = "tet-nen"; nen.setAttribute("aria-hidden", "true");
+    nen.innerHTML = '<i class="tet-hv"></i>';
+    document.body.insertBefore(nen, document.body.firstChild);
+    /* cành mai, cành đào lớn chỉ ở đầu trang, cuộn xuống thì đi theo trang (không nằm sau chữ lúc đọc) */
+    var gw = document.createElement("div"); gw.className = "tet-gocs"; gw.setAttribute("aria-hidden", "true");
+    gw.innerHTML = '<div class="tet-goc tet-goc-mai">' + goc("mai") + '</div><div class="tet-goc tet-goc-dao">' + goc("dao") + '</div>';
+    document.body.insertBefore(gw, nen.nextSibling);
+    var cf = document.getElementById("cafe");
+    if (cf) { var lx = document.createElement("div"); lx.className = "tet-lixi"; lx.setAttribute("aria-hidden", "true"); lx.innerHTML = LIXI; cf.appendChild(lx); }
     var st = document.querySelector(".hero .stage"), hero = document.querySelector(".hero");
     if (!st || !hero) return;
     var c = document.createElement("div"); c.className = "tet-canh"; c.innerHTML = CANH; st.appendChild(c);
     ["l", "r"].forEach(function (s) { var e = document.createElement("div"); e.className = "tet-den tet-den-" + s; e.innerHTML = DEN_L; st.appendChild(e); });
-    var p = document.createElement("div"); p.className = "tet-chao";
-    p.innerHTML = '<span class="tet-ico">' + ICON + '</span><span></span><b></b>';
-    p.children[1].textContent = chao[0]; p.children[2].textContent = chao[1];
-    st.appendChild(p);
+    var bn = document.createElement("div"); bn.className = "tet-bang";
+    bn.innerHTML = '<span class="tet-bd tet-bd-l">' + DEN_L + '</span><span class="tet-bt"><b></b><small></small></span><span class="tet-bd tet-bd-r">' + DEN_L + '</span>';
+    bn.querySelector("b").textContent = chao[0]; bn.querySelector("small").textContent = chao[1];
+    hero.insertBefore(bn, hero.firstChild);
     var sky = document.createElement("canvas"); sky.className = "tet-sky"; sky.setAttribute("aria-hidden", "true");
     hero.insertBefore(sky, hero.firstChild);
-    fireworks(sky, hero, st);
+    fireworks(sky, hero, [st, bn]);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decor); else decor();
 
@@ -77,7 +118,7 @@
   }
 
   /* Pháo hoa quanh iPhone đầu trang: chỉ chạy khi đầu trang đang hiện, tab đang mở, không mở trình xem hình nền. */
-  function fireworks(cv, hero, st) {
+  function fireworks(cv, hero, zones) {
     if (calm) return;
     var ctx = cv.getContext("2d"); if (!ctx) return;
     var W = 0, H = 0, R = 1, parts = [], next = 300, seen = true, last = 0, raf = 0;
@@ -89,10 +130,10 @@
       cv.width = Math.round(W * R); cv.height = Math.round(H * R); ctx.setTransform(R, 0, 0, R, 0, 0);
     }
     function burst() {
-      var cr = cv.getBoundingClientRect(), sr = st.getBoundingClientRect();
-      var wide = innerWidth >= 880;
+      var cr = cv.getBoundingClientRect(), z = innerWidth >= 880 && Math.random() < .45 ? zones[1] : zones[0], sr = z.getBoundingClientRect();
+      var wide = innerWidth >= 880 || z === zones[1];
       var x0 = sr.left - cr.left - (wide ? 60 : 0), x1 = sr.right - cr.left + (wide ? 40 : 0);
-      var y0 = sr.top - cr.top + (wide ? -30 : 20), y1 = sr.top - cr.top + sr.height * .55;
+      var y0 = sr.top - cr.top + (wide ? -30 : 20), y1 = sr.top - cr.top + (z === zones[1] ? sr.height + 40 : sr.height * .55);
       var x = x0 + Math.random() * (x1 - x0), y = y0 + Math.random() * (y1 - y0);
       var L = dark() ? COL : COL_S, c = L[Math.random() * L.length | 0], n = 34 + (Math.random() * 14 | 0), sp = 70 + Math.random() * 50;
       for (var i = 0; i < n; i++) {
