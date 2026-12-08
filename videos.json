@@ -1,6 +1,11 @@
 {
  "latest": [
   {
+   "id": "fnE9DAjUX6Y",
+   "title": "iOS 27.3 RC có gì mới?",
+   "published": "2026-12-08T01:35:04+00:00"
+  },
+  {
    "id": "YQV1ZAcZ4-Q",
    "title": "iOS 27.3 beta 3 sau vài ngày?",
    "published": "2026-12-05T07:30:00+00:00"
@@ -24,11 +29,6 @@
    "id": "zUKJQjawdwc",
    "title": "Test sò lạnh memo cx 26 giá 400 cành",
    "published": "2026-11-30T03:15:38+00:00"
-  },
-  {
-   "id": "KadsvW4UFM8",
-   "title": "Cài nhạc chuông dễ ẹt",
-   "published": "2026-11-28T08:30:00+00:00"
   }
  ],
  "tips": [
@@ -338,6 +338,14 @@
     "title": "iOS 27.3 beta 3 sau vài ngày?",
     "kind": "sau",
     "published": "2026-12-05T07:30:00+00:00"
+   }
+  ],
+  "ios 27.3 rc": [
+   {
+    "id": "fnE9DAjUX6Y",
+    "title": "iOS 27.3 RC có gì mới?",
+    "kind": "moi",
+    "published": "2026-12-08T01:35:04+00:00"
    }
   ]
  }
