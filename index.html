@@ -476,6 +476,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 #galFilter.fl{--fl:28px}#galFilter.fr{--fr:36px}
 #galFilter>button{flex:none;white-space:nowrap}
 @media (max-width:460px){#galFilter>button{padding-left:12px;padding-right:12px}}
+.gal-h{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:14px 2px -4px;padding-bottom:8px;border-bottom:1px solid var(--glass-line)}
+.gal-h:first-child{margin-top:0}
+.gal-h b{font:700 15px/1.3 var(--f-body);color:var(--ink);letter-spacing:-.01em}
+.gal-h span{font-size:12.5px;color:var(--muted)}
+.gal-h[hidden]{display:none}
 .gal-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .gal-empty b{color:var(--ink)}
 .gal-empty .gsugg{justify-content:center;margin-top:14px}
@@ -1095,7 +1100,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   /* spatial:true = ní đã thử trên iPhone, lên được Spatial Scene. Cần thêm file <id>_mask.png (trắng = chủ thể nằm trước đồng hồ). clockB = đáy đồng hồ tính theo % chiều cao màn hình, đo từ ảnh chụp màn hình khoá thật của ní (mặc định 45). */
   /* File 4K (_phone, _desktop) nằm trên Cloudflare R2, phẳng một cấp: <id>_phone.jpg, <id>_desktop.jpg. Ảnh xem trước (thumb) và mask vẫn ở repo. */
   var IMG = "https://img.phuocrin.com/";
-  WALLS.forEach(function(w){ var d = "wallpapers/" + w.bo + "/"; ITEMS.kl.push({kind:"img", ai:w.ai, loai:w.loai, tag:w.tag || "", vn:!!w.vn, spatial:!!w.spatial, clockB:w.clockB || 45, mask:w.spatial ? d + w.id + "_mask.png" : "", file:IMG + w.id, src:d + "thumb/" + w.id + "_phone.jpg", dthumb:d + "thumb/" + w.id + "_desktop.jpg", label:w.label, sub:w.sub, ph:w.ph}); });
+  /* Ngày đăng từng bộ (giờ Việt Nam), lấy từ lần đầu ảnh của bộ lên GitHub. Đăng bộ mới thì thêm một dòng ở đầu: bộ thiếu ngày sẽ hiện nhóm "Mới đăng".
+     Bảng "Xem tất cả" chia nhóm theo ngày này; hình đăng trong 7 ngày gần nhất có nhãn "Mới". */
+  var BO_DATE = {
+    "bo-24":"2026-12-05", "bo-23":"2026-12-02", "bo-22":"2026-11-28", "bo-21":"2026-11-27", "bo-20":"2026-11-24", "bo-19":"2026-11-23",
+    "bo-18":"2026-11-17", "bo-17":"2026-10-30", "bo-16":"2026-10-30", "bo-15":"2026-10-30", "bo-14":"2026-10-30", "bo-13":"2026-10-28",
+    "bo-12":"2026-10-24", "bo-11":"2026-10-20", "bo-10":"2026-10-17", "bo-09":"2026-10-17", "bo-08":"2026-10-16", "bo-07":"2026-10-14",
+    "bo-06":"2026-10-14", "bo-05":"2026-10-14", "bo-04":"2026-10-13", "bo-03":"2026-10-13", "bo-02":"2026-10-12", "bo-01":"2026-10-12"
+  };
+  var NEW_DAYS = 7;
+  var TODAY_VN = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  function daysAgo(ymd){ return Math.round((Date.parse(TODAY_VN) - Date.parse(ymd)) / 864e5); }
+  WALLS.forEach(function(w, i){ var d = "wallpapers/" + w.bo + "/", dt = BO_DATE[w.bo] || ""; ITEMS.kl.push({ord:i, date:dt, isNew:!dt || daysAgo(dt) < NEW_DAYS, kind:"img", ai:w.ai, loai:w.loai, tag:w.tag || "", vn:!!w.vn, spatial:!!w.spatial, clockB:w.clockB || 45, mask:w.spatial ? d + w.id + "_mask.png" : "", file:IMG + w.id, src:d + "thumb/" + w.id + "_phone.jpg", dthumb:d + "thumb/" + w.id + "_desktop.jpg", label:w.label, sub:w.sub, ph:w.ph}); });
   PETS.forEach(function(src,i){ ITEMS.bcs.push({kind:"img", ai:true, src:src, label:"Bên Cửa Sổ #"+String(i+1).padStart(2,"0"), sub:PET_META[i][0]+" · "+PET_META[i][1]}); });
 
   /* HÌNH NỀN MỚI NHẤT — mỗi lần đăng video tặng hình nền, chỉ sửa khối này:
@@ -1213,8 +1229,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   var total = ITEMS.kl.length + ITEMS.bcs.length;
   document.getElementById("allCount").textContent = total;
   function setCount(n){ document.getElementById("sheetCount").textContent = n + " hình · bấm vào hình để xem và lưu"; }
+  /* Bảng "Xem tất cả" chia theo ngày đăng (Phước chốt 10/12/2026): mới → cũ đúng thứ tự WALLS (hình ở hero về đúng chỗ của nó),
+     mỗi ngày một dòng tiêu đề; khi lọc hay tìm thì ngày nào không còn hình sẽ ẩn, số hình theo số đang hiện. */
+  var galHeads = [];
+  function dayLabel(ymd){
+    if (!ymd) return "Mới đăng";
+    var n = daysAgo(ymd), p = ymd.split("-");
+    var s = p[2] + "/" + p[1] + "/" + p[0];
+    return n === 0 ? "Hôm nay · " + s : n === 1 ? "Hôm qua · " + s : s;
+  }
+  function buildGal(){
+    var list = ITEMS.kl.slice().sort(function(a, b){ return a.ord - b.ord; }), groups = [];
+    list.forEach(function(it){ var g = groups[groups.length - 1]; if (!g || g.date !== it.date) groups.push(g = {date:it.date, items:[]}); g.items.push(it); });
+    groups.forEach(function(g){
+      var h = document.createElement("div"); h.className = "gal-h";
+      var t = document.createElement("b"); t.textContent = dayLabel(g.date);
+      var c = document.createElement("span"); h.appendChild(t); h.appendChild(c);
+      gal.appendChild(h); var before = gal.querySelectorAll(".wp").length;
+      buildCards(g.items, gal, "kl");
+      h._cards = Array.prototype.slice.call(gal.querySelectorAll(".wp"), before); h._n = c;
+      galHeads.push(h);
+    });
+    buildCards(ITEMS.bcs, gal, "bcs");
+    galHeadsSync(true);
+  }
+  /* chỉ chia ngày ở "Tất cả"; lọc chủ đề hay tìm kiếm thì về lưới liền (mỗi ngày chỉ còn 1–2 hình, chia ra trông thưa) */
+  function galHeadsSync(on){
+    galHeads.forEach(function(h){
+      var n = h._cards.filter(function(c){ return !c.hidden; }).length;
+      h.hidden = !on || !n; h._n.textContent = n + " hình";
+    });
+  }
   function openAll(){
-    if (!galBuilt){ buildCards(ITEMS.kl, gal, "kl"); buildCards(ITEMS.bcs, gal, "bcs"); galBuilt = true; }
+    if (!galBuilt){ buildGal(); galBuilt = true; }
     setCount(gal.querySelectorAll(".wp:not([hidden])").length);
     if (sheet.hidden) pushLv();
     sheet.hidden = false; sheet.scrollTop = 0; document.documentElement.style.overflow = "hidden";
@@ -1253,13 +1300,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     return "linear(" + pts.join(",") + ")";
   })();
   function applyGal(b){
-    var test = typeof b === "function" ? b : function(c){ return match(c, b); };
+    var test = typeof b === "function" ? b : function(c){ return match(c, b); }, heads = typeof b !== "function" && b.dataset.set === "all";
     var cards = Array.prototype.slice.call(gal.querySelectorAll(".wp")), tk = ++galBusy;
     var canAnim = !RM && typeof gal.animate === "function" && sheet.scrollTop < 400;
     if (!canAnim){
       var n0 = 0; cards.forEach(function(c){ var ok = test(c); c.hidden = !ok; if (ok) n0++; });
       if (sheet.scrollTop >= 400) sheet.scrollTop = 0;
-      setCount(n0); emptyState(n0); return;
+      galHeadsSync(heads); setCount(n0); emptyState(n0); return;
     }
     var first = new Map(), leaving = [];
     cards.forEach(function(c){ if (c.hidden) return; var r = c.getBoundingClientRect(); if (inView(r)) first.set(c, r); if (!test(c) && inView(r)) leaving.push(c); });
@@ -1269,7 +1316,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       if (tk !== galBusy) return;
       fade.forEach(function(a){ a.cancel(); });
       var n = 0; cards.forEach(function(c){ var ok = test(c); c.hidden = !ok; if (ok) n++; });
-      setCount(n); emptyState(n);
+      galHeadsSync(heads); setCount(n); emptyState(n);
       var g0 = gal.getBoundingClientRect();
       cards.forEach(function(c){
         if (c.hidden) return; var r = c.getBoundingClientRect(); if (!inView(r)) return;
@@ -1821,7 +1868,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   mPhone.addEventListener("click", function(){ mode = "phone"; applyMode(); });
   mMac.addEventListener("click", function(){ mode = "mac"; applyMode(); });
 
-  function siblings(){ return Array.prototype.filter.call(cur.parentNode.children, function(c){ return !c.hidden; }); }
+  function siblings(){ return Array.prototype.filter.call(cur.parentNode.children, function(c){ return !c.hidden && c.classList.contains("wp"); }); }
   function openCard(card){
     cur = card; var it = cardItem.get(card), my = ++token;
     vname.textContent = it.label; vsub.textContent = it.sub + (it.ai ? " · Hình tạo bằng AI" : "") + (it.spatial ? " · Chiều sâu" : ""); vimg.alt = "Hình nền " + it.label;
