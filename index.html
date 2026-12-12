@@ -879,7 +879,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     {bo:"bo-25", id:"cau-day-vang-hoang-hon", label:"Cầu Dây Văng Hoàng Hôn", sub:"Sông · hoàng hôn tím", loai:"minh-hoa", tag:"thien-nhien", ai:false, vn:true, ph:"946a90,c47a63,584245"},
     {bo:"bo-25", id:"cau-vong-dong-lua", label:"Cầu Vồng Đồng Lúa", sub:"Miền Tây · cầu vồng", loai:"minh-hoa", tag:"thien-nhien", ai:false, vn:true, ph:"91adc1,8f9c73,696947"},
     {bo:"bo-25", id:"xuong-hoa-dien-dien", label:"Xuồng Hoa Điên Điển", sub:"Mùa nước nổi · vàng", loai:"minh-hoa", tag:"thien-nhien con-nguoi", ai:false, vn:true, ph:"a1b594,a2ad75,8e987f"},
-    {bo:"bo-25", id:"cay-don-mua-nuoc-noi", label:"Cây Đơn Mùa Nước Nổi", sub:"Mùa nước nổi · xanh trời", loai:"minh-hoa", tag:"thien-nhien", ai:false, vn:true, ph:"b0d6eb,a6bbbe,97b5b1"},
+    {bo:"bo-25", id:"cay-don-mua-nuoc-noi", label:"Cây Đơn Mùa Nước Nổi", sub:"Mùa nước nổi · xanh trời", loai:"minh-hoa", tag:"thien-nhien", ai:false, vn:true, spatial:true, clockB:49.5, ph:"b0d6eb,a6bbbe,97b5b1"},
     {bo:"bo-24", id:"canh-kinh-mau-dao", label:"Cánh Kính Màu Đào", sub:"Kính · cam đào", loai:"kinh", ai:false, ph:"f7eade,f5ccb1,eec9b4"},
     {bo:"bo-24", id:"khung-kinh-xanh-bang", label:"Khung Kính Xanh Băng", sub:"Kính · xanh băng", loai:"kinh", ai:false, ph:"daebf3,97c8d9,99c1d1"},
     {bo:"bo-24", id:"tam-kinh-cau-vong", label:"Tấm Kính Cầu Vồng", sub:"Kính · cầu vồng nền đen", loai:"kinh", ai:false, ph:"19110c,756330,71734a"},
@@ -1160,7 +1160,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   /* HÌNH NỀN MỚI NHẤT — mỗi lần đăng video tặng hình nền, chỉ sửa khối này:
      set: bộ chứa hình ("kl" hoặc "bcs"), index: vị trí hình trong bộ, video: tên + link video tặng hình */
   /* id: tên file hình trên R2. Có id thì tự tìm vị trí, thêm hình mới vào WALLS không cần sửa index */
-  var LATEST = { set:"kl", id:"song-giay-hoang-hon", index:0, video:{ title:"video mới trên kênh", url:"https://www.youtube.com/@phuocrin/videos" } };
+  var LATEST = { set:"kl", id:"cay-don-mua-nuoc-noi", index:0, video:{ title:"video mới trên kênh", url:"https://www.youtube.com/@phuocrin/videos" } };
   if (LATEST.id){ var li = ITEMS[LATEST.set].findIndex(function(it){ return it.file === IMG + LATEST.id; }); if (li >= 0) LATEST.index = li; }
   var latestItem = ITEMS[LATEST.set].splice(LATEST.index, 1)[0];
   latestItem.isNew = true; latestItem.video = LATEST.video;
