@@ -1,6 +1,16 @@
 {
  "latest": [
   {
+   "id": "6M9ybSyKM-s",
+   "title": "iOS 27.4 beta 1 có gì mới?",
+   "published": "2026-12-16T07:30:32+00:00"
+  },
+  {
+   "id": "nkBzCNZvYWc",
+   "title": "MacOS 27.3 chính thức có gì mới?",
+   "published": "2026-12-16T01:15:19+00:00"
+  },
+  {
    "id": "oiaLksn-P8g",
    "title": "iPadOS 27.3 có gì mới?",
    "published": "2026-12-15T07:00:13+00:00"
@@ -19,16 +29,6 @@
    "id": "WEMiFTAfsa4",
    "title": "Cách thêm mã vạch và mã QR trên iPhone mới nhất",
    "published": "2026-12-10T08:15:27+00:00"
-  },
-  {
-   "id": "fnE9DAjUX6Y",
-   "title": "iOS 27.3 RC có gì mới?",
-   "published": "2026-12-08T01:35:04+00:00"
-  },
-  {
-   "id": "YQV1ZAcZ4-Q",
-   "title": "iOS 27.3 beta 3 sau vài ngày?",
-   "published": "2026-12-05T07:30:00+00:00"
   }
  ],
  "tips": [
@@ -368,6 +368,22 @@
     "title": "iPadOS 27.3 có gì mới?",
     "kind": "moi",
     "published": "2026-12-15T07:00:13+00:00"
+   }
+  ],
+  "ios 27.4 beta": [
+   {
+    "id": "6M9ybSyKM-s",
+    "title": "iOS 27.4 beta 1 có gì mới?",
+    "kind": "moi",
+    "published": "2026-12-16T07:30:32+00:00"
+   }
+  ],
+  "macos 27.3": [
+   {
+    "id": "nkBzCNZvYWc",
+    "title": "MacOS 27.3 chính thức có gì mới?",
+    "kind": "moi",
+    "published": "2026-12-16T01:15:19+00:00"
    }
   ]
  }
