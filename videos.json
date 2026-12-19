@@ -1,6 +1,11 @@
 {
  "latest": [
   {
+   "id": "jJJeEYHDrGQ",
+   "title": "iOS 27.3 sau 4 ngày?",
+   "published": "2026-12-19T08:30:19+00:00"
+  },
+  {
    "id": "6M9ybSyKM-s",
    "title": "iOS 27.4 beta 1 có gì mới?",
    "published": "2026-12-16T07:30:32+00:00"
@@ -24,11 +29,6 @@
    "id": "MA_mEC2Oz0o",
    "title": "iOS 27.3 RC sau vài ngày?",
    "published": "2026-12-12T07:00:25+00:00"
-  },
-  {
-   "id": "WEMiFTAfsa4",
-   "title": "Cách thêm mã vạch và mã QR trên iPhone mới nhất",
-   "published": "2026-12-10T08:15:27+00:00"
   }
  ],
  "tips": [
@@ -360,6 +360,12 @@
     "title": "iOS 27.3 chính thức có gì mới? Vá 137 lỗi bảo mật",
     "kind": "moi",
     "published": "2026-12-15T01:00:27+00:00"
+   },
+   {
+    "id": "jJJeEYHDrGQ",
+    "title": "iOS 27.3 sau 4 ngày?",
+    "kind": "sau",
+    "published": "2026-12-19T08:30:19+00:00"
    }
   ],
   "ipados 27.3": [
