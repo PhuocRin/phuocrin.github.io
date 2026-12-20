@@ -1,6 +1,21 @@
 {
  "latest": [
   {
+   "id": "I29oYr5acJE",
+   "title": "live stream chia sẽ về iOS 27.3 chính thức và phím tắt tự động hoá",
+   "published": "2026-12-20T09:24:20+00:00"
+  },
+  {
+   "id": "wBEiCEjp2Lk",
+   "title": "Phuoc rin",
+   "published": "2026-12-20T09:09:43+00:00"
+  },
+  {
+   "id": "39iol7SrAPI",
+   "title": "iOS 27.4 beta 1 sau vài ngày?",
+   "published": "2026-12-20T06:30:00+00:00"
+  },
+  {
    "id": "jJJeEYHDrGQ",
    "title": "iOS 27.3 sau 4 ngày?",
    "published": "2026-12-19T08:30:19+00:00"
@@ -14,21 +29,6 @@
    "id": "nkBzCNZvYWc",
    "title": "MacOS 27.3 chính thức có gì mới?",
    "published": "2026-12-16T01:15:19+00:00"
-  },
-  {
-   "id": "oiaLksn-P8g",
-   "title": "iPadOS 27.3 có gì mới?",
-   "published": "2026-12-15T07:00:13+00:00"
-  },
-  {
-   "id": "MUjbKromzDU",
-   "title": "iOS 27.3 chính thức có gì mới? Vá 137 lỗi bảo mật",
-   "published": "2026-12-15T01:00:27+00:00"
-  },
-  {
-   "id": "MA_mEC2Oz0o",
-   "title": "iOS 27.3 RC sau vài ngày?",
-   "published": "2026-12-12T07:00:25+00:00"
   }
  ],
  "tips": [
@@ -382,6 +382,12 @@
     "title": "iOS 27.4 beta 1 có gì mới?",
     "kind": "moi",
     "published": "2026-12-16T07:30:32+00:00"
+   },
+   {
+    "id": "39iol7SrAPI",
+    "title": "iOS 27.4 beta 1 sau vài ngày?",
+    "kind": "sau",
+    "published": "2026-12-20T06:30:00+00:00"
    }
   ],
   "macos 27.3": [
