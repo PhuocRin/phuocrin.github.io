@@ -298,10 +298,10 @@ details p{margin:0;padding:0 16px 14px;color:var(--muted);font-size:15px}
     <ol class="steps">
       <li><span>Vào <b>Cài đặt → Quyền riêng tư &amp; Bảo mật → Phân tích &amp; Cải tiến</b>, bật <b>Chia sẻ phân tích iPhone</b>. Mới bật lần đầu thì chờ khoảng 24 giờ để iPhone tạo file.</span></li>
       <li><span>Chạy <b>Rin Xem Pin</b> → chọn <b>Đọc chi tiết</b>. Trong danh sách hiện ra, mở file <b>Analytics-năm-tháng-ngày</b> mới nhất.</span></li>
-      <li><span>Bấm <b>Chia sẻ</b> → chọn <b>Rin Xem Pin</b>. iPhone hiện dung lượng tối đa, số lần sạc và mAh hiện tại.</span></li>
+      <li><span>Bấm <b>Chia sẻ</b> → chọn <b>Rin Xem Pin</b>. iPhone hiện % Apple tính, % tính theo mAh, số lần sạc và mAh hiện tại.</span></li>
     </ol>
     <p>Phím tắt đọc file ngay trên máy, không gửi đi đâu. Còn mục Chia sẻ phân tích iPhone là gửi dữ liệu phân tích cho Apple, xem xong các bạn tắt lại cũng được.</p>
-    <p>Số % lấy từ file nên có thể lệch vài điểm so với Cài đặt. Từ iPhone 15 trở lên, <b>Cài đặt → Pin → Tình trạng pin</b> có sẵn số lần sạc.</p>
+    <p><b>Tính theo mAh</b> là lấy sức chứa hiện tại chia cho mức đầy cao nhất pin từng ghi. Đây là cách tính của cộng đồng, chỉ để ước tính, nên có thể thấp hơn số trong Cài đặt. Từ iPhone 15 trở lên, <b>Cài đặt → Pin → Tình trạng pin</b> có sẵn số lần sạc.</p>
   </section>
 
   <section class="guide glass" id="hoi-dap">
@@ -348,10 +348,10 @@ details p{margin:0;padding:0 16px 14px;color:var(--muted);font-size:15px}
       video:"KadsvW4UFM8",
       link:"https://www.icloud.com/shortcuts/7ba1c30650bd4c24aa24847983443e3b" },
     { id:"rin-xem-pin", icon:"khoepin", nhom:"tien-ich", name:"Rin Xem Pin", tag:"Mới · Mình làm",
-      desc:"Xem dung lượng pin còn bao nhiêu %, đã sạc bao nhiêu lần và sức chứa hiện tại bao nhiêu mAh. Hợp nhất với iPhone 14 trở về trước, vì Cài đặt không hiện số lần sạc.",
+      desc:"Xem dung lượng pin còn bao nhiêu % theo Apple và theo mAh, đã sạc bao nhiêu lần, còn chứa được bao nhiêu mAh. Hợp nhất với iPhone 14 trở về trước, vì Cài đặt không hiện số lần sạc.",
       chips:["% pin","Số lần sạc","mAh"],
       buoc:"xem-pin", buocTen:"Cách mình sử dụng",
-      link:"https://www.icloud.com/shortcuts/cbdca8c8d3f74ba397bf518a2e01f356" },
+      link:"https://www.icloud.com/shortcuts/70a5024b1d0540c78c33bec022b1ec54" },
     { id:"rin-bao-tien", icon:"tien", nhom:"tien-ich", name:"Rin Báo Tiền", tag:"Mới · Mình làm", ios:"27",
       desc:"Có tiền chuyển vào, app ngân hàng hiện thông báo là iPhone đọc to \u201cBạn nhận được … đồng\u201d. Chỉ đọc số tiền vào, không đọc số dư. Thêm xong phải tự gắn mục Tự động hoá với app ngân hàng của bạn một lần thì mới chạy.",
       chips:["App ngân hàng","Đọc số tiền vào","Tự động hoá"],
