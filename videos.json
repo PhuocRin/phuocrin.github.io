@@ -1,6 +1,11 @@
 {
  "latest": [
   {
+   "id": "S4DPgJ3Y9qE",
+   "title": "Cảnh báo cập nhật iPhone",
+   "published": "2026-12-24T07:00:31+00:00"
+  },
+  {
    "id": "Ji3vmxwwsKY",
    "title": "iOS 27.4 beta 1 v2 phát hành",
    "published": "2026-12-23T06:45:21+00:00"
@@ -24,14 +29,14 @@
    "id": "wBEiCEjp2Lk",
    "title": "Phuoc rin",
    "published": "2026-12-20T09:09:43+00:00"
-  },
-  {
-   "id": "39iol7SrAPI",
-   "title": "iOS 27.4 beta 1 sau vài ngày?",
-   "published": "2026-12-20T06:30:00+00:00"
   }
  ],
  "tips": [
+  {
+   "id": "S4DPgJ3Y9qE",
+   "title": "Cảnh báo cập nhật iPhone",
+   "published": "2026-12-24T07:00:31+00:00"
+  },
   {
    "id": "WEMiFTAfsa4",
    "title": "Cách thêm mã vạch và mã QR trên iPhone mới nhất",
@@ -86,11 +91,6 @@
    "id": "WbIsKA2jzoA",
    "title": "Cách mình đưa mã QR ra màn hình khoá (Siêu tiện lợi cho Shipper!)",
    "published": "2026-08-13T07:30:31+00:00"
-  },
-  {
-   "id": "ymHpOZN6SAA",
-   "title": "9 Mẹo iOS Ẩn Giúp Bạn Dùng iPhone Nhanh Gấp 2 Lần",
-   "published": "2026-08-05T02:30:11+00:00"
   }
  ],
  "review": [
