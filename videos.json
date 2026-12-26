@@ -1,6 +1,11 @@
 {
  "latest": [
   {
+   "id": "Swk82vgr05E",
+   "title": "iOS 27.3.1 sau 4 ngày?",
+   "published": "2026-12-26T06:30:09+00:00"
+  },
+  {
    "id": "S4DPgJ3Y9qE",
    "title": "Cảnh báo cập nhật iPhone",
    "published": "2026-12-24T07:00:31+00:00"
@@ -24,11 +29,6 @@
    "id": "I29oYr5acJE",
    "title": "live stream chia sẽ về iOS 27.3 chính thức và phím tắt tự động hoá",
    "published": "2026-12-20T17:52:48+00:00"
-  },
-  {
-   "id": "wBEiCEjp2Lk",
-   "title": "Phuoc rin",
-   "published": "2026-12-20T09:09:43+00:00"
   }
  ],
  "tips": [
@@ -416,6 +416,12 @@
     "title": "iOS 27.3.1 chính thức có gì mới?",
     "kind": "moi",
     "published": "2026-12-22T01:15:26+00:00"
+   },
+   {
+    "id": "Swk82vgr05E",
+    "title": "iOS 27.3.1 sau 4 ngày?",
+    "kind": "sau",
+    "published": "2026-12-26T06:30:09+00:00"
    }
   ]
  }
