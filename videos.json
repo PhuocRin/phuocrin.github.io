@@ -1,9 +1,14 @@
 {
  "latest": [
   {
+   "id": "Zu50n4Ga1C0",
+   "title": "IPadOS 27.3.1 sau 6 ngày?",
+   "published": "2026-12-28T07:15:01+00:00"
+  },
+  {
    "id": "_TUYyOgzTAQ",
    "title": "chia sẽ về iOS 27.3.1 và tặng quà phím tắt",
-   "published": "2026-12-27T11:06:19+00:00"
+   "published": "2026-12-28T02:14:07+00:00"
   },
   {
    "id": "CWyRE7jvb6c",
@@ -24,11 +29,6 @@
    "id": "Ji3vmxwwsKY",
    "title": "iOS 27.4 beta 1 v2 phát hành",
    "published": "2026-12-23T06:45:21+00:00"
-  },
-  {
-   "id": "iuYh2KTBp9M",
-   "title": "iOS 27.3.1 chính thức có gì mới?",
-   "published": "2026-12-22T01:15:26+00:00"
   }
  ],
  "tips": [
@@ -428,6 +428,14 @@
     "title": "iOS 27.3.1 sau 4 ngày?",
     "kind": "sau",
     "published": "2026-12-26T06:30:09+00:00"
+   }
+  ],
+  "ipados 27.3.1": [
+   {
+    "id": "Zu50n4Ga1C0",
+    "title": "IPadOS 27.3.1 sau 6 ngày?",
+    "kind": "sau",
+    "published": "2026-12-28T07:15:01+00:00"
    }
   ]
  }
