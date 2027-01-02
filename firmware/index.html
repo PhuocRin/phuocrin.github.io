@@ -495,6 +495,8 @@ footer a{color:var(--muted)}
     var mac = state.fam === "Mac";
     $("mac-cai").hidden = !mac; $("ha-cap").hidden = mac; $("cach-cai").hidden = mac;
   }
+  // Chỉ hiện bản có link tải trên server Apple: dữ liệu có bị sửa bậy thì link lạ cũng không lên trang
+  function onlyApple(list){ return (list || []).filter(function(r){ return r && /^https:\/\/updates\.cdn-apple\.com\//.test(r.url || ""); }); }
   function loadDevice(){
     guides();
     var id = state.dev; if (!id) return;
@@ -505,7 +507,7 @@ footer a{color:var(--muted)}
     $("list").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
     fetch("d/" + encodeURIComponent(id) + ".json", { cache: "no-cache" })
       .then(function(r){ if (!r.ok) throw r.status; return r.json(); })
-      .then(function(j){ if (state.dev !== id) return; state.data = j; render(); downStatus(); })
+      .then(function(j){ if (state.dev !== id) return; j.release = onlyApple(j.release); j.beta = onlyApple(j.beta); state.data = j; render(); downStatus(); })
       .catch(function(){ $("list").innerHTML = '<div class="empty glass">Chưa tải được danh sách. Các bạn thử tải lại trang giúp mình nha.</div>'; });
   }
 
