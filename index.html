@@ -837,6 +837,36 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   var ITEMS = { kl: [], bcs: [] };
   /* HÌNH NỀN — mỗi hình có 4 file trong wallpapers/<bo>/: <id>_phone.jpg, <id>_desktop.jpg và thumb/<id>_phone.jpg, thumb/<id>_desktop.jpg */
   var WALLS = [
+    {bo:"bo-26", id:"de-con-om-nhanh-mai", label:"Dê Con Ôm Nhành Mai", sub:"Tết Đinh Mùi · hồng đỏ", loai:"minh-hoa", tag:"dong-vat de-thuong le-tet", ai:false, ph:"b26855,b88068,b37967"},
+    {bo:"bo-26", id:"thuyen-hoa-cho-noi-tet", label:"Thuyền Hoa Chợ Nổi Tết", sub:"Miền Tây · chợ hoa Tết", loai:"minh-hoa", tag:"thien-nhien con-nguoi le-tet", ai:false, vn:true, ph:"d7d0ce,afa480,757966"},
+    {bo:"bo-26", id:"noi-banh-tet-dem-giao-thua", label:"Nồi Bánh Tét Đêm Giao Thừa", sub:"Tết · bếp lửa đêm", loai:"minh-hoa", tag:"le-tet dong-vat", ai:false, vn:true, ph:"152b4a,434540,6d543b"},
+    {bo:"bo-26", id:"de-ho-phach", label:"Dê Hổ Phách", sub:"Tết Đinh Mùi · hổ phách đỏ", loai:"minh-hoa", tag:"dong-vat le-tet", ai:false, ph:"210e0b,4e2615,521d17"},
+    {bo:"bo-26", id:"hoa-mai-dong-suong", label:"Hoa Mai Đọng Sương", sub:"Hoa mai · vàng tươi", loai:"minh-hoa", tag:"thien-nhien le-tet", ai:false, vn:true, ph:"938f5b,af9a2a,5b5b2e"},
+    {bo:"bo-26", id:"ao-dai-duong-mai", label:"Áo Dài Đường Mai", sub:"Tết · áo dài đỏ", loai:"minh-hoa", tag:"con-nguoi thien-nhien le-tet", ai:false, vn:true, ph:"d4d0ad,a69848,9b8156"},
+    {bo:"bo-26", id:"nha-xua-san-mai", label:"Nhà Xưa Sân Mai", sub:"Tết · mai vàng sân gạch", loai:"minh-hoa", tag:"thien-nhien le-tet", ai:false, vn:true, ph:"c0b87e,8e7d5b,a27853"},
+    {bo:"bo-26", id:"cho-mai-ve-tet", label:"Chở Mai Về Tết", sub:"Miền Tây · hoàng hôn", loai:"minh-hoa", tag:"thien-nhien con-nguoi le-tet", ai:false, vn:true, ph:"d2a3a1,9b7f48,927863"},
+    {bo:"bo-26", id:"vuon-cuc-mam-xoi", label:"Vườn Cúc Mâm Xôi", sub:"Miền Tây · làng hoa Tết", loai:"minh-hoa", tag:"thien-nhien le-tet", ai:false, vn:true, ph:"80bbe0,a5a474,737a5d"},
+    {bo:"bo-26", id:"chuyen-xe-ve-que-an-tet", label:"Chuyến Xe Về Quê Ăn Tết", sub:"Tết · đường về nhà", loai:"minh-hoa", tag:"xe con-nguoi thien-nhien le-tet", ai:false, vn:true, ph:"e2b39d,ac955c,927659"},
+    {bo:"bo-26", id:"pho-co-den-long-dem", label:"Phố Cổ Đèn Lồng Đêm", sub:"Phố cổ · đèn lồng", loai:"minh-hoa", tag:"le-tet dong-vat", ai:false, vn:true, ph:"3b373d,7b5c3f,665342"},
+    {bo:"bo-26", id:"ban-lang-mua-dao", label:"Bản Làng Mùa Đào", sub:"Vùng cao · hồng đào", loai:"minh-hoa", tag:"thien-nhien le-tet", ai:false, vn:true, ph:"c4a5ab,9d9690,716c51"},
+    {bo:"bo-26", id:"giao-thua-ben-song", label:"Giao Thừa Bên Sông", sub:"Tết · pháo hoa đêm", loai:"minh-hoa", tag:"con-nguoi le-tet", ai:false, vn:true, ph:"2e2b3a,755953,4b423f"},
+    {bo:"bo-26", id:"lan-con-don-xuan", label:"Lân Con Đón Xuân", sub:"Tết · đỏ vàng", loai:"minh-hoa", tag:"de-thuong le-tet", ai:false, vn:true, ph:"601614,a76146,70231a"},
+    {bo:"bo-26", id:"banh-chung-banh-tet-dua-hau", label:"Bánh Chưng Bánh Tét Dưa Hấu", sub:"Tết · cam đào", loai:"minh-hoa", tag:"de-thuong le-tet", ai:false, vn:true, ph:"edb286,b9976b,d3b68d"},
+    {bo:"bo-26", id:"cun-ngu-hien-nha-tet", label:"Cún Ngủ Hiên Nhà Tết", sub:"Tết · nắng vàng", loai:"minh-hoa", tag:"dong-vat de-thuong le-tet", ai:false, vn:true, ph:"9b8861,9b7d4e,9d7757"},
+    {bo:"bo-26", id:"dao-may-ngay-tet", label:"Đảo Mây Ngày Tết", sub:"Tết · hồng tím", loai:"minh-hoa", tag:"ky-ao le-tet", ai:false, ph:"d6b1a8,b08763,b08a84"},
+    {bo:"bo-26", id:"dao-kinh", label:"Đào Kính", sub:"Hoa đào kính · hồng tím", loai:"kinh", tag:"thien-nhien le-tet", ai:false, ph:"b1a8b3,b099a4,918593"},
+    {bo:"bo-26", id:"li-xi-kinh", label:"Lì Xì Kính", sub:"Tết · đỏ viền vàng", loai:"kinh", tag:"le-tet", ai:false, ph:"7f2d2d,862b27,631416"},
+    {bo:"bo-26", id:"dong-tien-kinh", label:"Đồng Tiền Kính", sub:"Tết · vàng hổ phách", loai:"kinh", tag:"le-tet", ai:false, ph:"36190e,87592a,5a3c21"},
+    {bo:"bo-26", id:"phao-hoa-kinh", label:"Pháo Hoa Kính", sub:"Giao thừa · xanh đêm", loai:"kinh", tag:"le-tet", ai:false, ph:"101421,5b4941,1f1724"},
+    {bo:"bo-26", id:"den-long-kinh", label:"Đèn Lồng Kính", sub:"Tết · đỏ ấm", loai:"kinh", tag:"le-tet", ai:false, ph:"34140e,6b2c1f,270908"},
+    {bo:"bo-26", id:"lua-do-hoa-mai", label:"Lụa Đỏ Hoa Mai", sub:"Tết · đỏ viền vàng", loai:"kinh", tag:"le-tet", ai:false, ph:"721e1f,742825,541715"},
+    {bo:"bo-26", id:"mai-vang-sau-kinh", label:"Mai Vàng Sau Kính", sub:"Tết · kính mờ vàng kem", loai:"kinh", tag:"thien-nhien le-tet", ai:false, ph:"e5dac3,dcc891,d1be98"},
+    {bo:"bo-26", id:"hoa-dao-tham", label:"Hoa Đào Thắm", sub:"Hoa đào · hồng đậm", loai:"minh-hoa", tag:"thien-nhien le-tet", ai:false, vn:true, ph:"d1bcb8,b57d80,84655b"},
+    {bo:"bo-26", id:"phao-hoa-ben-song", label:"Pháo Hoa Bến Sông", sub:"Giao thừa · vàng đêm", loai:"minh-hoa", tag:"le-tet", ai:false, ph:"1e1c22,413c3e,25201d"},
+    {bo:"bo-26", id:"mam-ngu-qua", label:"Mâm Ngũ Quả", sub:"Tết miền Nam · đỏ trầm", loai:"minh-hoa", tag:"le-tet", ai:false, vn:true, ph:"5e1e19,67381e,5e4c29"},
+    {bo:"bo-26", id:"den-long-do-dem-xuan", label:"Đèn Lồng Đỏ Đêm Xuân", sub:"Tết · đỏ ấm", loai:"minh-hoa", tag:"le-tet", ai:false, vn:true, ph:"50200c,af3b1c,46250c"},
+    {bo:"bo-26", id:"doi-man-trang", label:"Đồi Mận Trắng", sub:"Vùng cao · hoa mận", loai:"minh-hoa", tag:"thien-nhien le-tet", ai:false, vn:true, ph:"b5ad9b,82795b,63562e"},
+    {bo:"bo-26", id:"tra-tet-mut-gung", label:"Trà Tết Mứt Gừng", sub:"Tết · nắng sớm", loai:"minh-hoa", tag:"le-tet", ai:false, vn:true, ph:"3b2b1c,523d25,634e37"},
     {bo:"bo-25", id:"gat-lua-dong-vang", label:"Gặt Lúa Đồng Vàng", sub:"Việt Nam · đồng lúa chín", loai:"minh-hoa", tag:"thien-nhien con-nguoi", ai:false, vn:true, ph:"88b3cc,a6995d,957d38"},
     {bo:"bo-25", id:"cho-noi-binh-minh", label:"Chợ Nổi Bình Minh", sub:"Miền Tây · chợ nổi", loai:"minh-hoa", tag:"thien-nhien con-nguoi", ai:false, vn:true, ph:"e2c0b2,baa079,837155"},
     {bo:"bo-25", id:"nha-san-ven-song", label:"Nhà Sàn Ven Sông", sub:"Miền Tây · nắng vàng", loai:"minh-hoa", tag:"thien-nhien", ai:false, vn:true, ph:"98bac7,777a63,76866b"},
@@ -1146,7 +1176,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   /* Ngày đăng từng bộ (giờ Việt Nam), lấy từ lần đầu ảnh của bộ lên GitHub. Đăng bộ mới thì thêm một dòng ở đầu: bộ thiếu ngày sẽ hiện nhóm "Mới đăng".
      Bảng "Xem tất cả" chia nhóm theo ngày này; hình đăng trong 7 ngày gần nhất có nhãn "Mới". */
   var BO_DATE = {
-    "bo-25":"2026-12-11", "bo-24":"2026-12-05", "bo-23":"2026-12-02", "bo-22":"2026-11-28", "bo-21":"2026-11-27", "bo-20":"2026-11-24", "bo-19":"2026-11-23",
+    "bo-26":"2027-01-02", "bo-25":"2026-12-11", "bo-24":"2026-12-05", "bo-23":"2026-12-02", "bo-22":"2026-11-28", "bo-21":"2026-11-27", "bo-20":"2026-11-24", "bo-19":"2026-11-23",
     "bo-18":"2026-11-17", "bo-17":"2026-10-30", "bo-16":"2026-10-30", "bo-15":"2026-10-30", "bo-14":"2026-10-30", "bo-13":"2026-10-28",
     "bo-12":"2026-10-24", "bo-11":"2026-10-20", "bo-10":"2026-10-17", "bo-09":"2026-10-17", "bo-08":"2026-10-16", "bo-07":"2026-10-14",
     "bo-06":"2026-10-14", "bo-05":"2026-10-14", "bo-04":"2026-10-13", "bo-03":"2026-10-13", "bo-02":"2026-10-12", "bo-01":"2026-10-12"
